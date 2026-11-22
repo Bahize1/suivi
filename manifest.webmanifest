@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "CalcNote Faysal",
-  "short_name": "CalcNote Faysal",
+  "name": "Faysal Interconnex",
+  "short_name": "Interconnex",
   "description": "Feuille de pesée : poids additionnés par lot, prix, montant et écart avec le poids déclaré.",
   "lang": "fr",
   "start_url": "./",
