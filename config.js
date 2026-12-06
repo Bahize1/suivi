@@ -14,6 +14,8 @@ window.FCN_WEB={
   kk:{key:"32a0072d48f01561fc34769a0fd5c59d8da10499",sandbox:false},
   /* SebPay : premier essai reel (pack de 5 credits). Retirer cette ligne ou mettre false pour l'eteindre. */
   sebpay:true,
-  /* Le site s'ouvre sur les operations ; le Marche reste accessible par le bouton du bas. */
-  start:"ops"
+  /* Marche : base Supabase SEPAREE (projet Faysal-Interconnex-Marche). Cle publique aussi. Retirer cette ligne = retour a l'essai fictif. */
+  mk:{url:"https://iqgoupnrjshhxdobqunl.supabase.co",anon:"sb_publishable_yuw-YfSiRu_qQWKhhKF9jg__Fc9EcUA"},
+  /* Le site s'ouvre sur le Marche ; les operations restent accessibles par le bouton du bas. */
+  start:"mk"
 };
