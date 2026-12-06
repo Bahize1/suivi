@@ -1006,6 +1006,11 @@ body.mw-on .toast{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto}
 html{overflow-x:hidden}
 img,svg,video,canvas{max-width:100%}
 
+/* bandeau « hors ligne » : discret, en haut ; vert quelques secondes au retour du réseau */
+.off-bar{position:sticky;top:0;z-index:30;padding:7px 14px;background:#8a5a00;color:#fff;font-size:13px;font-weight:600;line-height:1.3;text-align:center}
+.off-bar.on{background:#1d6b3a}
+.off-bar[hidden]{display:none}
+
 /* ===== 5.0.0 · Marché : étal de marché (essai) ===== */
 :root{--mk-riz-t:#EFE3B5;--mk-riz-i:#6B5316;--mk-soja-t:#D3E0B0;--mk-soja-i:#3F5A1B;--mk-acajou-t:#F4CFA0;--mk-acajou-i:#8A4B0F;--mk-mais-t:#F8E27A;--mk-mais-i:#7A5A00;--mk-autre-t:#E3D6C6;--mk-autre-i:#5A4636;--mk-a0-t:#F4CFA0;--mk-a0-i:#8A4B0F;--mk-a1-t:#D3E0B0;--mk-a1-i:#3F5A1B;--mk-a2-t:#CFE0F2;--mk-a2-i:#1F4F8F;--mk-a3-t:#EBD3E8;--mk-a3-i:#7A2E74;--mk-a4-t:#F7D4CF;--mk-a4-i:#9B2D20;--mk-k-porteur-t:#F4CFA0;--mk-k-porteur-i:#8A4B0F;--mk-k-transitaire-t:#CFE0F2;--mk-k-transitaire-i:#1F4F8F;--mk-k-peseur-t:#D3E0B0;--mk-k-peseur-i:#3F5A1B; --mk-awn2:color-mix(in srgb,var(--accent) 30%,var(--paper))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mk-riz-t:#3F3716;--mk-riz-i:#EBD98F;--mk-soja-t:#2E3C17;--mk-soja-i:#BFD68A;--mk-acajou-t:#4A2F12;--mk-acajou-i:#F2B877;--mk-mais-t:#4A3E0A;--mk-mais-i:#F5DC5E;--mk-autre-t:#33291F;--mk-autre-i:#D8C7B3;--mk-a0-t:#4A2F12;--mk-a0-i:#F2B877;--mk-a1-t:#2E3C17;--mk-a1-i:#BFD68A;--mk-a2-t:#1B3350;--mk-a2-i:#9CC3F0;--mk-a3-t:#3E1F3B;--mk-a3-i:#E3B2DD;--mk-a4-t:#4A1F1A;--mk-a4-i:#F2AAA0;--mk-k-porteur-t:#4A2F12;--mk-k-porteur-i:#F2B877;--mk-k-transitaire-t:#1B3350;--mk-k-transitaire-i:#9CC3F0;--mk-k-peseur-t:#2E3C17;--mk-k-peseur-i:#BFD68A;}}
@@ -1025,6 +1030,8 @@ img,svg,video,canvas{max-width:100%}
 .mk-essai{display:inline-block;padding:3px 11px;border-radius:99px;background:rgba(255,255,255,.1);color:var(--on-band-mute);font:600 12px var(--f-body)}
 .mk-hero .icon-btn{background:rgba(255,255,255,.12);border-color:transparent;color:var(--on-band)}
 .mk-demo{border-style:dashed;margin-top:6px}
+.mk-acct{margin:6px 2px 0;font-size:13px}
+.mk-acct .link{padding:2px 4px}
 .mk-demo[open]{padding-bottom:12px;display:flex;flex-direction:column;gap:8px}
 .mk-demo summary{font-size:14px}
 
@@ -1132,6 +1139,7 @@ img,svg,video,canvas{max-width:100%}
 .mk-phadd{min-height:96px;width:96px;padding:6px;font-size:12px;line-height:1.2}
 .mk-warn{margin:0;padding:10px 12px;border:1px dashed var(--warn);border-radius:12px;color:var(--warn);font:600 14px/1.4 var(--f-body)}
 .mk-vph{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:6px}
+.mk-vph .act-row{align-self:stretch}
 .mk-vph img{width:100%;max-width:280px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 .mk-vimgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .mk-vimgs figure{margin:0;min-width:0}
@@ -1195,6 +1203,7 @@ textarea.txt-in{resize:vertical;min-height:84px;font-family:inherit}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 
+<div id="offBar" class="off-bar" role="status" aria-live="polite" hidden></div>
 <div id="home" class="wrap">
   <div class="hero">
     <div class="hero-top">
@@ -1220,8 +1229,8 @@ textarea.txt-in{resize:vertical;min-height:84px;font-family:inherit}
 </div>
 
 <nav class="bnav" id="bnav" aria-label="Navigation">
-  <button type="button" id="bnOps" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h3M13 12h3M8 16h3M13 16h3"/></svg><span data-i18n="nav_ops"></span></button>
   <button type="button" id="bnMk" class="bn-mk"><span class="mk-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 5 4h14l1.5 5.5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.5 0 2.8 2.8 0 0 0 6 0 2.8 2.8 0 0 0 5.5 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4.5h4V20"/></svg></span><span>Marché</span></button>
+  <button type="button" id="bnOps" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h3M13 12h3M8 16h3M13 16h3"/></svg><span data-i18n="nav_ops"></span></button>
   <button type="button" id="bnTrack"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="nav_track"></span></button>
   <button type="button" id="bnOffers" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg><span data-i18n="nav_offers"></span></button>
   <button type="button" id="bnSet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--paper)"/><circle cx="15" cy="12" r="2" fill="var(--paper)"/><circle cx="8" cy="18" r="2" fill="var(--paper)"/></svg><span data-i18n="nav_set"></span></button>
@@ -1361,7 +1370,7 @@ textarea.txt-in{resize:vertical;min-height:84px;font-family:inherit}
 
 <script>
 (function(){try{
-var VER='v5.0.0.0',Q={},sent=0,boxed=false,last=null;
+var VER='v5.0.0.3',Q={},sent=0,boxed=false,last=null;
 function h53(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
 function off(){try{return localStorage.getItem('fcn_nolog')==='1'}catch(e){return false}}
 function plat(){try{return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?'android':'web'}catch(e){return 'web'}}
@@ -1432,6 +1441,7 @@ window.__fcnReport=report;
     sub:["carnet de pesée","weighing notebook","littafin awo","دفتر الوزن"],
     hello:["Bonjour","Hello","Sannu","مرحباً"],
     newop:["Nouvelle opération","New operation","Sabon aiki","عملية جديدة"],
+    op_blank_gone:["Opération vide non conservée","Empty operation not kept","",""],
     myops:["Mes opérations","My operations","Ayyukana na","عملياتي"],
     home:["Accueil","Home","Gida","الرئيسية"],
     settings:["Paramètres","Settings","Saituna","الإعدادات"],
@@ -1517,14 +1527,15 @@ window.__fcnReport=report;
     st_profile:["Profil","Profile","Bayanin mutum","الملف الشخصي"],
     ob_title:["Bienvenue","Welcome","Barka da zuwa","مرحبًا"],
     ob_hint:["Ces informations seront remplies automatiquement à chaque opération. Vous pourrez les modifier dans les Paramètres.","This information will be filled in automatically for every operation. You can change it later in Settings.","Za a cika wannan bayanin kai tsaye a kowane aiki. Za ka iya canza shi a Saituna.","ستُملأ هذه المعلومات تلقائيًا في كل عملية. يمكنك تعديلها لاحقًا من الإعدادات."],
-    ob_name_t:["Ton nom","Your name","Sunanka","اسمك"],
-    ob_name_h:["Ce nom et ce numéro seront remplis automatiquement comme peseur dans chaque opération. Tu pourras les changer dans les Paramètres.","This name and number will be filled in automatically as weigher in every operation. You can change them in Settings.","Za a cika wannan suna da lambar kai tsaye a matsayin mai auna a kowane aiki. Za ka iya canza su a Saituna.","سيُملأ هذا الاسم والرقم تلقائيًا كوزّان في كل عملية. يمكنك تغييرهما من الإعدادات."],
-    ob_lang_h:["Choisis ta langue. Tu pourras la changer plus tard dans les Paramètres.","Choose your language. You can change it later in Settings.","Zaɓi harshenka. Za ka iya canza shi daga baya a Saituna.","اختر لغتك. يمكنك تغييرها لاحقًا من الإعدادات."],
+    ob_name_t:["Votre nom","Your name","Sunanka","اسمك"],
+    ob_name_h:["Ce nom et ce numéro seront remplis automatiquement comme peseur dans chaque opération. Vous pourrez les changer dans les Paramètres.","This name and number will be filled in automatically as weigher in every operation. You can change them in Settings.","Za a cika wannan suna da lambar kai tsaye a matsayin mai auna a kowane aiki. Za ka iya canza su a Saituna.","سيُملأ هذا الاسم والرقم تلقائيًا كوزّان في كل عملية. يمكنك تغييرهما من الإعدادات."],
+    ob_lang_h:["Choisissez votre langue. Vous pourrez la changer plus tard dans les Paramètres.","Choose your language. You can change it later in Settings.","Zaɓi harshenka. Za ka iya canza shi daga baya a Saituna.","اختر لغتك. يمكنك تغييرها لاحقًا من الإعدادات."],
     ob_need:["Entrez votre nom pour continuer.","Enter your name to continue.","Shigar da sunanka don ci gaba.","أدخل اسمك للمتابعة."],
     ob_start:["Commencer","Start","Fara","ابدأ"],
     st_phone:["Votre numéro de téléphone","Your phone number","Lambar wayarka","رقم هاتفك"],
     st_name:["Votre nom","Your name","Sunanka","اسمك"],
-    st_choosePhoto:["Choisir une photo","Choose a photo","Zaɓi hoto","اختيار صورة"],
+    st_choosePhoto:["Choisir dans la galerie","Choose from gallery","Zaɓi daga gallery","اختيار من المعرض"],
+    st_takePhoto:["Prendre une photo","Take a photo","Ɗauki hoto","التقاط صورة"],
     st_removePhoto:["Retirer la photo","Remove photo","Cire hoto","إزالة الصورة"],
     st_lang:["Langue","Language","Harshe","اللغة"],
     st_theme:["Thème","Theme","Jigo","المظهر"],
@@ -1681,7 +1692,10 @@ window.__fcnReport=report;
   var app=load();
   var state=app.ops.filter(function(o){return o.id===app.active})[0];
   var ents={}, timer;
-  function save(){clearTimeout(timer);timer=setTimeout(function(){try{if(app.view==='op'&&state) state.updated=Date.now(); localStorage.setItem(KEY2,JSON.stringify(app))}catch(e){}},250)}
+  /* correctif brouillon : si le téléphone refuse l'écriture (espace plein), on le dit au lieu de perdre les saisies en silence */
+  var saveWarnAt=0;
+  function saveWarn(){var n=Date.now(); if(n-saveWarnAt<15000) return; saveWarnAt=n; try{toast(t('st_full'))}catch(e){}}
+  function save(){clearTimeout(timer);timer=setTimeout(function(){try{if(app.view==='op'&&state) state.updated=Date.now(); localStorage.setItem(KEY2,JSON.stringify(app))}catch(e){saveWarn()}},250)}
   var find=function(id){return state.lots.filter(function(l){return l.id===id})[0]};
   function opLabel(o){var s=(o.title||'').trim(); return s||(t('operation')+' '+(app.ops.indexOf(o)+1))}
   function opCalc(o){var kg=0,amt=0; o.lots.forEach(function(l){var s=sum(lotNums(l)); kg+=s; var q=lotCalc(l,s),f=inCur(q,tcur(o)); if(f!==null) amt+=f}); return {kg:r2(kg),amt:amt,cur:tcur(o),lots:o.lots.length}}
@@ -1760,9 +1774,32 @@ window.__fcnReport=report;
       return '<button class="tab" type="button" role="tab" data-op="'+o.id+'" aria-selected="'+(o===state)+'">'+esc(opLabel(o))+'</button>';
     }).join('')+'<button class="tab add" type="button" data-newtab="1" aria-label="'+esc(t('newop'))+'">+</button>';
   }
-  function goHome(){closeKp(); renderHome(); showView('home'); save()}
+  /* ---------- opération vide : créée puis quittée sans rien saisir ---------- */
+  /* Seule une opération qui n'a QUE les champs de base est « vide » : une opération reliée au compte, un brouillon, un lien ou un paiement a d'autres champs et n'est jamais touchée. Il en reste toujours au moins une. */
+  var OPK={id:1,title:1,buyer:1,place:1,truck:1,driver:1,driverTel:1,weigher:1,weigherTel:1,perLine:1,created:1,updated:1,lots:1,prod:1};
+  var LTK={id:1,name:1,declared:1,price:1,lines:1,where:1};
+  function opBlank(o){
+    var k; if(!o||o.example) return false;
+    for(k in o) if(!OPK[k]) return false;
+    if(['buyer','place','truck','driver','driverTel'].some(function(f){return String(o[f]||'').trim()})) return false;
+    var ti=String(o.title||'').trim();
+    if(ti&&!TX.loadingOf.some(function(p){return ti.indexOf(p+' ')===0&&/^(\d[\d\/.\- ]*|\d{1,2}\s+\S+\s+\d{4})$/.test(ti.slice(p.length+1).trim())})) return false;
+    return (o.lots||[]).every(function(l){
+      for(var j in l) if(!LTK[j]) return false;
+      return !String(l.name||'').trim()&&!String(l.declared||'').trim()&&!String(l.price||'').trim()&&!String(l.where||'').trim()&&!(l.lines||[]).some(function(x){return String(x.text||'').trim()});
+    });
+  }
+  function dropBlank(o,say){
+    if(!o||app.ops.length<2||!opBlank(o)) return false;
+    app.ops=app.ops.filter(function(x){return x!==o});
+    if(state===o){state=app.ops[0]; app.active=state.id}
+    if(say){try{toast(t('op_blank_gone'))}catch(e){}}
+    return true;
+  }
+  function goHome(){closeKp(); dropBlank(state,app.view==='op'); renderHome(); showView('home'); save()}
   function openOp(id){
     var o=app.ops.filter(function(x){return x.id===id})[0]; if(!o) return;
+    if(state&&state!==o) dropBlank(state,app.view==='op');
     closeKp(); state=o; app.active=id; render(); renderTabs(); showView('op'); save();
     var sel=$('.tab[aria-selected="true"]'); if(sel&&sel.scrollIntoView) sel.scrollIntoView({inline:'center',block:'nearest'});
   }
@@ -2355,7 +2392,7 @@ window.__fcnReport=report;
     return '<section class="sbox">'+
       '<label class="srow"><span style="flex:1 1 100%">'+esc(t('st_name'))+'</span><input class="txt-in" id="setName" autocomplete="name" value="'+esc(P.name)+'"></label>'+
       '<label class="srow"><span style="flex:1 1 100%">'+esc(t('st_phone'))+'</span><input class="txt-in" id="setPhone" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(P.phone)+'"></label>'+
-      '<div class="srow"><div class="avatar sm">'+avatarInner()+'</div><button class="btn" type="button" data-s="photo">'+esc(t('st_choosePhoto'))+'</button>'+(P.photo?'<button class="btn" type="button" data-s="nophoto">'+esc(t('st_removePhoto'))+'</button>':'')+'</div>'+
+      '<div class="srow"><div class="avatar sm">'+avatarInner()+'</div><div style="display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0"><button class="btn" type="button" data-s="photocam">'+esc(t('st_takePhoto'))+'</button><button class="btn" type="button" data-s="photo">'+esc(t('st_choosePhoto'))+'</button>'+(P.photo?'<button class="btn" type="button" data-s="nophoto">'+esc(t('st_removePhoto'))+'</button>':'')+'</div></div>'+
       '<input type="file" id="photoFile" accept="image/*" hidden></section>';
   }
   function pageFonts(){
@@ -2424,7 +2461,7 @@ window.__fcnReport=report;
     if(b.dataset.colreset){delete app.set.colors[b.dataset.colreset]; applyStyle(); save(); refreshSettings(); return}
     if(b.dataset.flreset){app.set.fonts[b.dataset.flreset]={s:1,c:''}; applyStyle(); save(); refreshSettings(); return}
     var a=b.dataset.s;
-    if(a==='photo') $('#photoFile').click();
+    if(a==='photo'||a==='photocam'){var pf=$('#photoFile'); pf.value=''; if(a==='photocam') pf.setAttribute('capture','user'); else pf.removeAttribute('capture'); pf.click()}  /* caméra directe (capture) ou galerie */
     else if(a==='nophoto'){app.profile.photo=''; save(); renderHome(); refreshSettings()}
     else if(a==='export') saveBackup(true);
     else if(a==='import') $('#importFile').click();
@@ -2498,6 +2535,8 @@ window.__fcnReport=report;
   /* ---------- Première utilisation ---------- */
   var onbEl=$('#onb');
   var onbMode='lang',onbCb=null;
+  /* 5.0.0.0 : sur une appli neuve (nouvelle installation), on peut retrouver son profil, ses opérations et ses fournisseurs en se connectant, sans rien ressaisir */
+  function obAcct(){return '<p class="ob-hint" style="margin-top:14px">'+esc(t('ob_acct_h'))+'</p><button class="btn" type="button" id="obAcct" style="width:100%">'+esc(t('ob_acct'))+'</button>'}
   function onbHTML(){
     var P=app.profile,langSec='<section class="sbox"><h3 class="sec">'+esc(t('st_lang'))+'</h3><div class="seg">'+LANGS.map(function(l){return '<button type="button" data-oblang="'+l+'" aria-pressed="'+(lang===l)+'">'+LANGNAME[l]+'</button>'}).join('')+'</div></section>';
     if(onbMode==='name') return '<div class="sheet-in"><div class="sheet-head"><h2>'+esc(t('ob_name_t'))+'</h2></div>'+
@@ -2507,10 +2546,11 @@ window.__fcnReport=report;
       '<p class="ob-note"><b>'+esc(t('ob_bk_t'))+'</b><br>'+esc(t('ob_bk'))+'</p>'+
       '<p class="ob-err" id="obErr" hidden>'+esc(t('ob_need'))+'</p>'+
       '<button class="btn primary big-btn" type="button" id="obGo" style="width:100%;margin-top:6px">'+esc(t('ob_start'))+'</button>'+
+      obAcct()+
       '<button class="btn" type="button" id="obNo" style="width:100%">'+esc(t('cancel'))+'</button></div>';
     return '<div class="sheet-in"><div class="sheet-head"><h2>'+esc(t('ob_title'))+'</h2></div>'+
       '<p class="ob-hint">'+esc(t('ob_lang_h'))+'</p>'+langSec+
-      '<button class="btn primary big-btn" type="button" id="obGo" style="width:100%;margin-top:6px">'+esc(t('ob_start'))+'</button></div>';
+      '<button class="btn primary big-btn" type="button" id="obGo" style="width:100%;margin-top:6px">'+esc(t('ob_start'))+'</button>'+obAcct()+'</div>';
   }
   function openOnb(){closeKp(); onbEl.innerHTML=onbHTML(); onbEl.hidden=false; onbEl.scrollTop=0}
   onbEl.addEventListener('click',function(e){
@@ -2519,6 +2559,9 @@ window.__fcnReport=report;
       var n=$('#obName',onbEl), ph=$('#obPhone',onbEl);
       if(n) app.profile.name=n.value; if(ph) app.profile.phone=ph.value;
       lang=b.dataset.oblang; app.set.lang=lang; save(); applyStatic(); renderHome(); renderTabs(); render(); onbEl.innerHTML=onbHTML();
+    } else if(b.id==='obAcct'){
+      onbEl.hidden=true; onbCb=null; openSettings(); setPage='sync'; refreshSettings();
+      setTimeout(function(){var ab=$('#acctBox'); if(ab) ab.scrollIntoView({block:'start'})},80);
     } else if(b.id==='obNo'){
       onbEl.hidden=true; onbCb=null;
     } else if(b.id==='obGo'&&onbMode==='lang'){
@@ -2534,7 +2577,7 @@ window.__fcnReport=report;
 
     /* ---------- Extras : exports, corbeille, aide, à propos, démarrage ---------- */
   var DEV={name:'Bah Amadou Faïçal',phone:'0160771445',intl:'2290160771445'};
-  var VERSION='v5.0.0.0';
+  var VERSION='v5.0.0.3';
   var DEVPHOTO='data:image/jpeg;base64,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';
   Object.assign(TX,{
     pdf:["PDF","PDF","PDF","PDF"],
@@ -3023,6 +3066,10 @@ window.__fcnReport=report;
     draft_on:["Enregistrer en brouillon","Save as draft","Ajiye a matsayin daftari","حفظ كمسودة"],
     draft_off:["Marquer comme terminé","Mark as done","Alama a matsayin an gama","وضع علامة منتهي"],
     draft_saved:["Brouillon enregistré","Draft saved","An ajiye daftari","تم حفظ المسودة"],
+    as_remote:["copie du compte","account copy","",""],
+    ob_acct:["J'ai déjà un compte : me connecter","I already have an account: sign in","",""],
+    ob_acct_h:["Retrouvez votre profil, vos opérations et vos fournisseurs sans rien ressaisir.","Get your profile, operations and suppliers back without retyping.","",""],
+    st_full:["Le téléphone refuse d'enregistrer : espace plein. Vos dernières saisies ne sont pas gardées. Libérez de la place.","The phone refuses to save: storage full. Your latest entries are not kept. Free some space.","",""],
     draft_done:["Opération terminée","Operation done","An gama","اكتملت العملية"],
     s_files:["Rechercher une opération…","Search operations…","Nemo aiki…","ابحث عن عملية…"],
     s_in:["Rechercher dans l'opération…","Search in this operation…","Nemo a cikin aikin…","ابحث في هذه العملية…"],
@@ -3233,8 +3280,8 @@ window.__fcnReport=report;
       if(!app.sec.bio){var bb=BA(); if(!bb){toast('Plugin empreinte absent de cet APK');return}
         var okB=function(){app.sec.bio=true;save();refreshSettings()};
         var errB=function(e){var c=String(e&&(e.code||e.message)||'erreur'); if(/cancel/i.test(c)) return; toast('Empreinte : '+c)};
-        toast('Pose ton doigt sur le capteur…');
-        bioAuth({reason:'Faysal Interconnex',cancelTitle:t('cancel'),allowDeviceCredential:false,androidTitle:'Faysal Interconnex',androidSubtitle:'Confirme ton identité'}).then(okB,function(e){
+        toast('Posez votre doigt sur le capteur…');
+        bioAuth({reason:'Faysal Interconnex',cancelTitle:t('cancel'),allowDeviceCredential:false,androidTitle:'Faysal Interconnex',androidSubtitle:'Confirmez votre identité'}).then(okB,function(e){
           var c=String(e&&(e.code||e.message)||''); if(/cancel/i.test(c)) return;
           bioAuth({reason:'Faysal Interconnex',cancelTitle:t('cancel'),allowDeviceCredential:true,androidTitle:'Faysal Interconnex'}).then(okB,errB)})}
       else{app.sec.bio=false;save();refreshSettings()}
@@ -3257,8 +3304,8 @@ window.__fcnReport=report;
 
   /* --- Brouillon --- */
   $('#doDraft').addEventListener('click',function(){
-    if(!state.draft){state.draft=true;save();toast(t('draft_saved'));goHome()}
-    else{state.draft=false;save();toast(t('draft_done'));syncExtraUI()}
+    if(!state.draft){state.draft=true;state.updated=Date.now();save();toast(t('draft_saved'));goHome()}
+    else{state.draft=false;state.updated=Date.now();save();toast(t('draft_done'));syncExtraUI()}
   });
 
   /* --- Recherche --- */
@@ -3961,7 +4008,7 @@ window.__fcnReport=report;
   });
   Object.assign(IC,{bill:'<path d="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2"/>'});
 
-  var BILL=!!(window.FCN_WEB&&FCN_WEB.billing===true), PAYON=false; /* 5.0.0 : FedaPay retiré, aucun paiement par cet intermédiaire, quelle que soit la configuration */
+  var BILL=!!(window.FCN_WEB&&FCN_WEB.billing===true), PAYON=!!(BILL&&window.FCN_WEB&&FCN_WEB.sebpay===true); /* 5.0.0 : FedaPay retiré. Seul SebPay peut encaisser, et il reste ÉTEINT tant que config.js ne contient pas sebpay:true (à ajouter seulement après un premier essai réel réussi) */
   var MANCFG=(window.FCN_WEB&&FCN_WEB.man===false)?null:Object.assign({name:'Bah Amadou Faïçal',nums:[['MTN','0153474856'],['Moov','0160771445'],['Celtiis','0140197058']]},(window.FCN_WEB&&typeof FCN_WEB.man==='object')?FCN_WEB.man:{}), MANON=!!(BILL&&MANCFG);
   app.bill=Object.assign({ent:null,t:0,pays:[]},app.bill||{});
   function loggedIn(){return !!(app.acct&&app.acct.at)}
@@ -4032,12 +4079,13 @@ window.__fcnReport=report;
       if(ok) toast(t('bl_synced')+' '+ok); else if(manual) toast(t('bl_sync_ko'));
     },function(e){syncing=false; if(manual) toast(acErr(e))});
   }
-  var setSession0=setSession; setSession=function(j){setSession0(j); setTimeout(function(){refreshEnt().then(billSync)},60)};
+  var setSession0=setSession; setSession=function(j){setSession0(j); setTimeout(function(){refreshEnt().then(billSync).then(sebCheck)},60)};
   window.addEventListener('online',function(){billUI();billSync()});
   window.addEventListener('offline',function(){billUI()});
 
   /* --- paiements (confirmés par le serveur uniquement) --- */
   function openUrl(u){var w=null; try{w=window.open(u,'_blank')}catch(e){} if(!w) location.href=u}
+  var payFail=function(){};  /* échec avant l'ouverture de la page de paiement : la fenêtre blanche préparée est refermée (définie plus bas) */
   var payT=0;
   function fetchPayments(){
     if(!BILL||!loggedIn()||!syReady()||!online()) return Promise.resolve();
@@ -4049,23 +4097,35 @@ window.__fcnReport=report;
       if(news||changed){refreshEnt().then(billSync)}
     },function(){});
   }
-  function watchPay(){clearInterval(payT); var n=0; payT=setInterval(function(){n++; if(n>72){clearInterval(payT);return} fetchPayments(); refreshEnt()},5000)}
+  /* SebPay : le serveur relit la session chez SebPay et ne crédite qu'une fois ; ici on lui demande seulement « mon paiement est-il passé ? » */
+  function sebCheck(){
+    var id=app.bill&&app.bill.sebId; if(!PAYON||!id||!loggedIn()||!online()) return Promise.resolve();
+    return ensureTok().then(function(tok){
+      return fetch(sbBase()+'/functions/v1/sebpay/check',{method:'POST',headers:sbHead(tok),body:JSON.stringify({id:id})}).then(function(r){return r.json()});
+    }).then(function(j){
+      if(j&&(j.status==='confirmed'||j.status==='failed')){app.bill.sebId=null; save(); return fetchPayments().then(function(){return refreshEnt()}).then(billSync)}
+    },function(){});
+  }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&app.bill&&app.bill.sebId){sebCheck(); fetchPayments()} });
+  function watchPay(){clearInterval(payT); var n=0; payT=setInterval(function(){n++; if(n>72){clearInterval(payT);return} fetchPayments(); refreshEnt(); if(n%2===0) sebCheck()},5000)}
   function startPay(kind){
     if(!loggedIn()){toast(t('ac_need'));return}
     if(!PAYON){toast(t('bl_pay_off'));return}
     if(!online()){toast(t('bl_online_need'));return}
     ensureTok().then(function(tok){
-      return fetch(sbBase()+'/functions/v1/pay-create',{method:'POST',headers:sbHead(tok),body:JSON.stringify({kind:kind})})
+      return fetch(sbBase()+'/functions/v1/sebpay/create',{method:'POST',headers:sbHead(tok),body:JSON.stringify({kind:kind})})
         .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url) throw new Error(j.error||('HTTP '+r.status)); return j})});
-    }).then(function(j){openUrl(j.url); toast(t('bl_pay_wait')); setTimeout(fetchPayments,1500); watchPay()},function(e){toast(acErr(e))});
+    }).then(function(j){app.bill.sebId=j.id||null; save(); openUrl(j.url); toast(t('bl_pay_wait')); setTimeout(fetchPayments,1500); watchPay()},function(e){payFail(); toast(acErr(e))});
   }
+  /* retour du client sur le site après la page SebPay : …?pay=ok | ko | wait (le serveur a déjà relu le paiement) */
+  setTimeout(function(){try{var m=/[?&]pay=(ok|ko|wait)(?:&|$|#)/.exec(location.search); if(m){toast(t(m[1]==='ok'?'bl_pay_ok':m[1]==='ko'?'bl_pay_ko':'bl_pay_wait')); history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}},1200);
   pg.addEventListener('click',function(e){
     var b=e.target.closest('[data-gpspay]'); if(!b||!lv.code) return;
     if(!PAYON){toast(t('bl_pay_off'));return}
     b.disabled=true;
-    fetch(sbBase()+'/functions/v1/pay-create',{method:'POST',headers:sbHead(''),body:JSON.stringify({kind:'gps',rcode:lv.code})})
+    fetch(sbBase()+'/functions/v1/sebpay/create',{method:'POST',headers:sbHead(''),body:JSON.stringify({kind:'gps',rcode:lv.code})})
       .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url) throw new Error(j.error||('HTTP '+r.status)); return j})})
-      .then(function(j){lv.paying=true;openUrl(j.url);liveDraw()},function(er){b.disabled=false;toast(er.message)});
+      .then(function(j){lv.paying=true;openUrl(j.url);liveDraw()},function(er){payFail();b.disabled=false;toast(er.message)});
   });
 
   /* --- écran Crédits et abonnement (réglages) --- */
@@ -4156,12 +4216,15 @@ window.__fcnReport=report;
   /* --- enregistrement définitif et correction --- */
   if(BILL){
     bFin.addEventListener('click',function(){
-      if(state.reg!=='validated'){toast(t('bl_final_need')); try{billSync(true)}catch(x){} return}
-      if(!loggedIn()||!online()){toast(t('bl_online_need'));return}
-      arm(bFin,t('bl_final_conf'),function(){
-        pushNow().then(function(){return rpc('op_lock',{p_op:sidOf(state)})}).then(function(ok){
-          if(ok){state.locked=true;state.draft=false;save();billUI();toast(t('bl_final_ok'))}
-        },function(e){toast(acErr(e))});
+      /* v5.0.1 : « Clôturer le chargement » : contrôles et confirmation chiffrée d'abord (12d-cloture.js), puis les vérifications du compte */
+      clotureAsk(state,function(){
+        if(state.reg!=='validated'){toast(t('bl_final_need')); try{billSync(true)}catch(x){} return}
+        if(!loggedIn()||!online()){toast(t('bl_online_need'));return}
+        buyAsk(state,function(){
+          pushNow().then(function(){return rpc('op_lock',{p_op:sidOf(state)})}).then(function(ok){
+            if(ok){state.locked=true;state.draft=false;save();billUI();toast(t('bl_final_ok'))}
+          },function(e){toast(acErr(e))});
+        });
       });
     });
     bFix.addEventListener('click',function(){
@@ -4230,6 +4293,9 @@ window.__fcnReport=report;
     bl_pay_back_btn:["Fermer cette page","Close this page","",""],
     bl_pay_title:["Paiement","Payment","",""],
     vc_title:["Saisie vocale","Voice entry","",""],
+    aw_title:["Écran toujours allumé","Screen always on","",""],
+    aw_sw:["Garder l'écran allumé dans l'appli","Keep the screen on while in the app","",""],
+    aw_hint:["Tant que l'appli est ouverte au premier plan, l'écran ne s'éteint pas tout seul. Il s'éteint normalement dès que vous quittez l'appli ou verrouillez le téléphone. Cela consomme plus de batterie.","While the app is open in the foreground, the screen does not switch itself off. It turns off normally as soon as you leave the app or lock the phone. This uses more battery.","",""],
     vc_sw:["Activer la saisie vocale","Enable voice entry","",""],
     vc_hint:["Quand elle est activée, un micro apparaît sur le clavier de saisie. Touchez-le, puis dites par exemple « douze plus quinze plus huit », puis « ajouter ». Dites « virgule » pour les décimales et « efface » pour retirer la dernière pesée.","When enabled, a microphone appears on the keypad. Tap it, then say for example “twelve plus fifteen plus eight”, then “add”. French works best.","",""],
     vc_net:["La reconnaissance vocale de Google demande souvent une connexion internet.","Google speech recognition often needs an internet connection.","",""],
@@ -4369,6 +4435,7 @@ window.__fcnReport=report;
       clearTimeout(payWinT); payWinT=setTimeout(function(){try{if(PAYWIN){PAYWIN.close();PAYWIN=null}}catch(e){}},30000);
     }
   }
+  payFail=function(){clearTimeout(payWinT); try{if(PAYWIN){PAYWIN.close();PAYWIN=null}}catch(e){}};
   openUrl=function(u){
     var B=CPL('Browser');
     if(NATV&&B&&B.open){ B.open({url:u}).catch(function(){location.href=u}); return }
@@ -4526,6 +4593,18 @@ window.__fcnReport=report;
   });
   vcUI();
 
+  /* --- Écran toujours allumé dans toute l'appli (réglage activé par défaut ; le système éteint l'écran dès qu'on quitte l'appli) --- */
+  Object.assign(IC,{awake:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'});
+  SMENU.splice(5,0,['awake','aw_title']);
+  SFN.awake=function(){
+    return '<section class="sbox">'+swHTML('awake',t('aw_sw'),app.set.awake!==false)+'<p class="ob-hint">'+esc(t('aw_hint'))+'</p></section>';
+  };
+  setBody.addEventListener('click',function(e){
+    var b=e.target.closest('[data-sw="awake"]'); if(!b) return;
+    app.set.awake=!(app.set.awake!==false); save(); awake('app',app.set.awake); refreshSettings();
+  });
+  awake('app',app.set.awake!==false);
+
   /* --- Télécharger l'application Android depuis le site --- */
   (function(){
     if(NATV||VW||DW||location.protocol==='file:') return;
@@ -4665,8 +4744,8 @@ window.__fcnReport=report;
     cx_note:["Nom ou motif","Name or reason","Suna ko dalili",""],
     cx_save:["Enregistrer","Save","Ajiye",""],
     cx_none:["Rien pour le moment.","Nothing yet.","Babu komai yanzu.",""],
-    cx_bad_amt:["Entre un montant valide.","Enter a valid amount.","Shigar da adadi mai kyau.",""],
-    cx_no_sup:["Ajoute d'abord un fournisseur dans l'opération.","Add a supplier in the operation first.","Da farko ƙara mai kaya a cikin aikin.",""],
+    cx_bad_amt:["Entrez un montant valide.","Enter a valid amount.","Shigar da adadi mai kyau.",""],
+    cx_no_sup:["Ajoutez d'abord un fournisseur dans l'opération.","Add a supplier in the operation first.","Da farko ƙara mai kaya a cikin aikin.",""],
     cx_c_sup:["Fournisseur","Supplier","Mai kaya",""],
     cx_c_trans:["Transitaire","Freight agent","Mai jigilar kaya",""],
     cx_c_pes:["Peseur","Weigher","Mai auna",""],
@@ -4675,7 +4754,7 @@ window.__fcnReport=report;
     cx_synced:["Synchronisé","Synced","An daidaita",""],
     cx_pending:["En attente d'envoi","Waiting to sync","Ana jiran aikawa",""],
     cx_offline:["Enregistré sur ce téléphone","Saved on this phone","An ajiye a wannan waya",""],
-    cx_login_hint:["Connecte-toi pour retrouver tes données sur tous tes appareils.","Log in to find your data on all your devices.","Shiga don samun bayananka a duk na'urorinka.",""],
+    cx_login_hint:["Connectez-vous pour retrouver vos données sur tous vos appareils.","Log in to find your data on all your devices.","Shiga don samun bayananka a duk na'urorinka.",""],
     db_btn:["Dû fournisseurs","Supplier debts","Masu kaya",""],
     db_title:["Fournisseurs","Suppliers","Masu kaya",""],
     db_sub:["Ce qu'ils ont livré et ce qu'il reste à payer","What they delivered and what is still to pay","Abin da suka kawo da abin da ya rage a biya",""],
@@ -4717,7 +4796,7 @@ window.__fcnReport=report;
     pt_xls:["Excel","Excel","Excel",""],
     pt_copy:["Copier","Copy","Kwafa",""],
     pt_link:["Lien en lecture seule pour le grossiste","Read-only link for the wholesaler","Hanyar karantawa kawai ga dillalin jumla","رابط للقراءة فقط لتاجر الجملة"],
-    pt_link_need:["Connecte-toi pour créer un lien.","Log in to create a link.","Shiga don ƙirƙirar hanya.",""],
+    pt_link_need:["Connectez-vous pour créer un lien.","Log in to create a link.","Shiga don ƙirƙirar hanya.",""],
     pt_link_ok:["Lien prêt. Il se met à jour à chaque nouvel envoi.","Link ready. It updates each time you share again.","Hanyar a shirye take. Tana sabuntawa a kowane sabon aikawa.",""],
     pt_link_msg:["Point de l'opération","Operation report","Bayanin aikin",""],
     pt_view_title:["Point de l'opération","Operation report","Bayanin aikin",""],
@@ -4761,7 +4840,7 @@ window.__fcnReport=report;
       var inp;
       if(f.type==='select') inp='<select class="txt-in" id="cf_'+f.id+'">'+f.opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===f.value?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>';
       else if(f.type==='date') inp='<input class="txt-in" id="cf_'+f.id+'" type="date" value="'+esc(f.value||'')+'">';
-      else inp='<input class="txt-in" id="cf_'+f.id+'" '+(f.type==='amount'?'inputmode="numeric" ':'')+'autocomplete="off" value="'+esc(f.value||'')+'" placeholder="'+esc(f.ph||'')+'">';
+      else inp='<input class="txt-in" id="cf_'+f.id+'" '+(f.type==='amount'?'inputmode="numeric" ':(f.type==='decimal'?'inputmode="decimal" ':''))+'autocomplete="off" value="'+esc(f.value||'')+'" placeholder="'+esc(f.ph||'')+'">';
       return '<label class="srow" id="cr_'+f.id+'"><span style="flex:1 1 100%">'+esc(f.label)+'</span>'+inp+'</label>';
     }).join('');
   }
@@ -5048,16 +5127,30 @@ window.__fcnReport=report;
   app.asy=Object.assign({since:0,pushed:{},ok:0},app.asy||{}); if(!app.asy.pushed||typeof app.asy.pushed!=='object') app.asy.pushed={};
   ['acct_push','acct_pull','inv_create','inv_meta','inv_list','inv_revoke','inv_accept','inv_mine','pes_push','pes_pull','pt_publish','pt_revoke','admin_dash'].forEach(function(f){AUTHFN[f]=1});
   var asyBusy=false,asyT=0;
+  /* correctif brouillon : empreinte du contenu d'une opération (sans l'heure de modification) ; sert à savoir si des changements faits ici n'ont pas encore été envoyés */
+  if(!app.asy.h||typeof app.asy.h!=='object') app.asy.h={};
+  function asySig(o){
+    var s=JSON.stringify(o,function(k,v){return k==='updated'?undefined:v}),h=5381;
+    for(var i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0;
+    return h+'.'+s.length;
+  }
+  function asyDirty(o){
+    var h=app.asy.h[o.id];
+    if(h===undefined) return (o.updated||0)>(app.asy.pushed[o.id]||0);
+    return h!==asySig(o);
+  }
+  function asyMark(o){app.asy.h[o.id]=asySig(o)}
   function asyReady(){return !!(loggedIn()&&syReady()&&online()&&!document.body.classList.contains('viewer'))}
   function asyKick(ms){clearTimeout(asyT); asyT=setTimeout(asyRun,ms==null?4000:ms)}
   function asyRun(){
     if(asyBusy||!asyReady()) return;
     asyBusy=true;
+    app.ops.forEach(function(o){if(app.asy.h[o.id]===undefined&&(o.updated||0)<=(app.asy.pushed[o.id]||0)) asyMark(o)});
     asyPull().then(asyPush).then(function(){app.asy.ok=Date.now(); try{localStorage.setItem(KEY2,JSON.stringify(app))}catch(e){}},function(){}).then(function(){asyBusy=false; try{var ab=document.getElementById('acctBox'); if(ab&&!setEl.hidden&&typeof acctHTML==='function') ab.outerHTML=acctHTML()}catch(e){} if(!pg.hidden&&pg.dataset.k==='cash') repage('cash')});
   }
   function asyPush(){
-    var P=app.asy.pushed,ids={},items=[];
-    app.ops.forEach(function(o){ids[o.id]=1; if(o.example) return; if((o.updated||0)>(P[o.id]||0)) items.push({id:o.id,data:o,t:o.updated||Date.now()})});
+    var P=app.asy.pushed,ids={},items=[],SG={};
+    app.ops.forEach(function(o){ids[o.id]=1; if(o.example) return; if((o.updated||0)>(P[o.id]||0)) {SG[o.id]=asySig(o); items.push({id:o.id,data:o,t:o.updated||Date.now()})}});
     Object.keys(P).forEach(function(id){if(!ids[id]&&P[id]>=0&&id.indexOf('__')!==0) items.push({id:id,data:null,deleted:true,t:Date.now()})});
     if(typeof bookOut==='function'){var bi=bookOut(); if(bi) items.push(bi)}
     if(typeof profOut==='function'){var pi=profOut(); if(pi) items.push(pi)}
@@ -5066,7 +5159,7 @@ window.__fcnReport=report;
     return chunks.reduce(function(p,ch){
       return p.then(function(){
         return rpc('acct_push',{p_items:ch,p_ver:VERSION,p_plat:(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?'android':'web'}).then(function(){
-          ch.forEach(function(x){if(x.id==='__book'){app.asy.bookT=Math.max(app.asy.bookT||0,x.t); return} if(x.id==='__prof'){if(typeof profDone==='function') profDone(x); return} if(x.deleted) delete P[x.id]; else P[x.id]=x.t});
+          ch.forEach(function(x){if(x.id==='__book'){app.asy.bookT=Math.max(app.asy.bookT||0,x.t); return} if(x.id==='__prof'){if(typeof profDone==='function') profDone(x); return} if(x.deleted){delete P[x.id]; delete app.asy.h[x.id]} else {P[x.id]=x.t; if(SG[x.id]) app.asy.h[x.id]=SG[x.id]}});
         });
       });
     },Promise.resolve());
@@ -5081,14 +5174,22 @@ window.__fcnReport=report;
           if(it.id==='__prof'){if(typeof profIn==='function') profIn(it); return}
           var i=-1; app.ops.forEach(function(o,k){if(o.id===it.id) i=k});
           if(it.deleted){
+            /* correctif brouillon : une opération qui a des changements faits ici et pas encore envoyés (un brouillon fait hors connexion, par exemple) n'est jamais supprimée par le compte : on la garde et on la renvoie */
+            if(i>=0&&asyDirty(app.ops[i])){app.ops[i].updated=Math.max(Date.now(),(it.t||0)+1); delete app.asy.pushed[it.id]; ch=true; return}
             if(i>=0&&(app.ops[i].updated||0)<=it.t){var o=app.ops[i]; toTrash('op',o,'',opLabel(o)); app.ops.splice(i,1); if(!app.ops.length) app.ops.push(makeOp()); if(state===o){state=app.ops[0]; app.active=state.id} ch=true}
-            app.asy.pushed[it.id]=it.t; if(i<0) delete app.asy.pushed[it.id];
+            app.asy.pushed[it.id]=it.t; if(i<0){delete app.asy.pushed[it.id]; delete app.asy.h[it.id]}
             return;
           }
           if(!it.data||typeof it.data!=='object'||!Array.isArray(it.data.lots)) return;
-          if(i<0){if(app.asy.pushed[it.id]>=0) return; it.data.id=it.id; app.ops.push(it.data); app.asy.pushed[it.id]=it.t; ch=true}
+          if(i<0){if(app.asy.pushed[it.id]>=0) return; it.data.id=it.id; app.ops.push(it.data); app.asy.pushed[it.id]=it.t; asyMark(it.data); ch=true}
           else if(it.t>(app.ops[i].updated||0)){
-            var old=app.ops[i]; it.data.id=it.id; app.ops[i]=it.data; if(state===old) state=it.data; app.asy.pushed[it.id]=it.t; ch=true;
+            var old=app.ops[i]; it.data.id=it.id;
+            if(asyDirty(old)){
+              /* correctif brouillon : changements locaux pas encore envoyés : ils gagnent ; la copie du compte, si elle est différente, va dans la corbeille */
+              if(asySig(it.data)!==asySig(old)) toTrash('op',it.data,'',((it.data.title||'').trim()||t('operation'))+' ('+t('as_remote')+')');
+              old.updated=Math.max(Date.now(),it.t+1); ch=true; return;
+            }
+            app.ops[i]=it.data; if(state===old) state=it.data; app.asy.pushed[it.id]=it.t; asyMark(it.data); ch=true;
           }
         });
         if(ch){
@@ -5116,7 +5217,7 @@ window.__fcnReport=report;
      ===================================================================== */
   Object.assign(TX,{
     rl_title:["Nouvelle opération","New operation","Sabon aiki",""],
-    rl_ask:["Tu fais cette opération en tant que :","You are doing this operation as:","Kana yin wannan aikin a matsayin:",""],
+    rl_ask:["Vous faites cette opération en tant que :","You are doing this operation as:","Kana yin wannan aikin a matsayin:",""],
     rl_op:["Opérateur","Operator","Mai gudanarwa",""],
     rl_op_d:["Je joue tous les rôles : caisse, pesées, fournisseurs, camion et suivi.","I play every role: cash, weighing, suppliers, truck and tracking.","Ina yin dukkan ayyuka: akwatin kuɗi, awo, masu kaya, mota da bin diddigi.",""],
     rl_buy:["Acheteur","Buyer","Mai siya",""],
@@ -5132,17 +5233,17 @@ window.__fcnReport=report;
     rl_credit:["1 crédit est utilisé par opération, payé par le patron. Un peseur invité n'a pas besoin de crédit.","1 credit is used per operation, paid by the boss. An invited weigher needs no credit.","Ana amfani da kiredit 1 a kowane aiki, shugaba ne ke biya. Mai auna da aka gayyata ba ya buƙatar kiredit.",""],
     rl_never:["Ne plus demander (toujours Opérateur)","Do not ask again (always Operator)","Kada a sake tambaya (koyaushe Mai gudanarwa)",""],
     rl_code_pes:["Code d'invitation du patron","Boss invitation code","Lambar gayyata ta shugaba",""],
-    rl_code_pes_h:["Entre le code reçu, par exemple PES-4K7M.","Enter the code you received, for example PES-4K7M.","Shigar da lambar da ka karɓa, misali PES-4K7M.",""],
+    rl_code_pes_h:["Entrez le code reçu, par exemple PES-4K7M.","Enter the code you received, for example PES-4K7M.","Shigar da lambar da ka karɓa, misali PES-4K7M.",""],
     rl_code_view:["Lien ou code reçu","Link or code received","Hanya ko lambar da aka karɓa",""],
-    rl_code_view_h:["Colle le lien ou le code que le patron t'a envoyé.","Paste the link or code the boss sent you.","Liƙa hanyar ko lambar da shugaba ya aiko maka.",""],
+    rl_code_view_h:["Collez le lien ou le code que le patron vous a envoyé.","Paste the link or code the boss sent you.","Liƙa hanyar ko lambar da shugaba ya aiko maka.",""],
     rl_open:["Ouvrir","Open","Buɗe",""],
-    rl_need_login:["Connecte-toi d'abord (Réglages, Compte).","Log in first (Settings, Account).","Da farko shiga (Saituna, Asusu).",""],
+    rl_need_login:["Connectez-vous d'abord (Réglages, Compte).","Log in first (Settings, Account).","Da farko shiga (Saituna, Asusu).",""],
     rl_bad_code:["Code invalide ou déjà utilisé.","Invalid or already used code.","Lamba ba daidai ba ce ko an riga an yi amfani da ita.",""],
     rl_bad_link:["Lien ou code non reconnu.","Link or code not recognised.","Ba a gane hanyar ko lambar ba.",""],
     rl_joined:["Opération du patron ajoutée.","Boss operation added.","An ƙara aikin shugaba.",""],
     rl_banner:["Opération de","Operation of","Aikin",""],
     rl_banner_d:["Les montants, la caisse et les crédits ne sont pas visibles ici.","Amounts, cash and credits are not visible here.","Ba a ganin adadin kuɗi, akwatin kuɗi da kiredit a nan.",""],
-    rl_off:["Invitation retirée par le patron : tes données restent sur ce téléphone.","Invitation withdrawn by the boss: your data stays on this phone.","Shugaba ya cire gayyatar: bayananka suna nan a wannan waya.",""],
+    rl_off:["Invitation retirée par le patron : vos données restent sur ce téléphone.","Invitation withdrawn by the boss: your data stays on this phone.","Shugaba ya cire gayyatar: bayananka suna nan a wannan waya.",""],
     rs_title:["Rôles et équipe","Roles and team","Ayyuka da ƙungiya",""],
     rs_ask:["Demander le rôle avant chaque opération","Ask for the role before each operation","Tambayi aiki kafin kowane aiki",""],
     rs_join:["Rejoindre comme peseur (code)","Join as weigher (code)","Shiga a matsayin mai auna (lamba)",""],
@@ -5156,7 +5257,7 @@ window.__fcnReport=report;
     tm_wa:["Envoyer sur WhatsApp","Send on WhatsApp","Aika ta WhatsApp",""],
     tm_copy:["Copier","Copy","Kwafa",""],
     tm_share:["Code peseur Faysal Interconnex :","Faysal Interconnex weigher code:","Lambar mai auna ta Faysal Interconnex:",""],
-    tm_how:["Installe l'appli, connecte-toi, touche Nouvelle opération, choisis Peseur et entre ce code.","Install the app, log in, tap New operation, choose Weigher and enter this code.","Sauke manhajar, shiga, danna Sabon aiki, zaɓi Mai auna kuma shigar da wannan lambar.",""],
+    tm_how:["Installez l'appli, connectez-vous, touchez Nouvelle opération, choisissez Peseur et entrez ce code.","Install the app, log in, tap New operation, choose Weigher and enter this code.","Sauke manhajar, shiga, danna Sabon aiki, zaɓi Mai auna kuma shigar da wannan lambar.",""],
     tm_list:["Peseurs de cette opération","Weighers on this operation","Masu auna na wannan aikin",""],
     tm_wait:["En attente d'acceptation","Waiting for acceptance","Ana jiran karɓa",""],
     tm_on:["Actif","Active","Yana aiki",""],
@@ -5164,7 +5265,7 @@ window.__fcnReport=report;
     tm_weighs:["pesées","weighings","awo",""],
     tm_revoke:["Retirer","Withdraw","Cire",""],
     tm_refresh:["Actualiser","Refresh","Sabunta",""],
-    tm_need:["Connecte-toi pour inviter un peseur.","Log in to invite a weigher.","Shiga don gayyatar mai auna.",""],
+    tm_need:["Connectez-vous pour inviter un peseur.","Log in to invite a weigher.","Shiga don gayyatar mai auna.",""],
     tm_sees:["Un peseur voit seulement ses propres pesées et les noms des fournisseurs. Jamais l'argent, les dettes ou les crédits. Ses pesées et ses prix arrivent ici et s'ajoutent à l'opération.","A weigher only sees their own weighings and the supplier names. Never the money, debts or credits. Their weighings and prices arrive here and are added to the operation.","Mai auna yana ganin awonsa da sunayen masu kaya kawai. Ba ya ganin kuɗi, bashi ko kiredit. Awonsa da farashinsa suna zuwa nan kuma ana ƙara su a cikin aikin.",""],
     tm_added:["Ajouté par les peseurs","Added by weighers","Masu auna ne suka ƙara",""],
     tm_none:["Aucun peseur invité pour cette opération.","No weigher invited on this operation.","Babu mai auna da aka gayyata don wannan aikin.",""],
@@ -5572,12 +5673,12 @@ window.__fcnReport=report;
      Rien n'est accordé par l'appli : le serveur relit la transaction chez Kkiapay.
      ===================================================================== */
   Object.assign(TX,{
-    pm_title:["Choisis le moyen de paiement","Choose how to pay","Zaɓi hanyar biyan kuɗi",""],
+    pm_title:["Choisissez le moyen de paiement","Choose how to pay","Zaɓi hanyar biyan kuɗi",""],
     pm_kkia:["Kkiapay","Kkiapay","Kkiapay",""],
     pm_kkia_d:["Mobile Money et cartes bancaires","Mobile Money and bank cards","Mobile Money da katin banki",""],
     kk_wait:["Vérification du paiement…","Checking the payment…","Ana tabbatar da biyan kuɗi…",""],
     kk_bad:["Paiement annulé ou refusé.","Payment cancelled or declined.","An soke biyan kuɗi ko an ƙi.",""],
-    kk_load:["Impossible de charger Kkiapay. Vérifie ta connexion.","Could not load Kkiapay. Check your connection.","Ba a iya loda Kkiapay ba. Duba haɗinka.",""],
+    kk_load:["Impossible de charger Kkiapay. Vérifiez votre connexion.","Could not load Kkiapay. Check your connection.","Ba a iya loda Kkiapay ba. Duba haɗinka.",""],
     pm_mn:["Naira (Nigeria)","Naira (Nigeria)","Naira (Najeriya)",""],
     pm_mn_d:["Carte, virement ou USSD en naira","Card, bank transfer or USSD in naira","Katin banki, canja wuri ko USSD a naira",""],
     mn_title:["Paiement en naira","Payment in naira","Biyan kuɗi a naira",""],
@@ -5788,7 +5889,13 @@ window.__fcnReport=report;
     bk_buy:["Prix de référence par kg (facultatif)","Reference price per kg (optional)","Farashin kwatance a kowane kg (zaɓi)","سعر مرجعي للكيلوغرام (اختياري)"],
     pay_price:["Prix au kg de ce paiement","Price per kg for this payment","Farashi a kowane kg na wannan biya","سعر الكيلوغرام لهذه الدفعة"],
     pay_kg_prev:["= %1 kg réglés","= %1 kg settled","= kg %1 an biya","= %1 كغ مسددة"],
-    pay_need_price:["Indique le prix au kg : les kg livrés sont réglés au prix de chaque paiement.","Enter the price per kg: delivered kg are settled at the price of each payment.","Shigar da farashi a kowane kg: ana biyan kg da aka kawo bisa farashin kowane biya.","أدخل سعر الكيلوغرام: تُسدَّد الكيلوغرامات المسلّمة بسعر كل دفعة."],
+    pay_need_price:["Indiquez le prix au kg : les kg livrés sont réglés au prix de chaque paiement.","Enter the price per kg: delivered kg are settled at the price of each payment.","Shigar da farashi a kowane kg: ana biyan kg da aka kawo bisa farashin kowane biya.","أدخل سعر الكيلوغرام: تُسدَّد الكيلوغرامات المسلّمة بسعر كل دفعة."],
+    mw_need_price:["Indiquez le prix d'achat au kg : il est fixé dès la livraison et ne change plus.","Enter the purchase price per kg: it is fixed at delivery and never changes.","",""],
+    buy_ask_t:["Prix d'achat avant validation","Purchase price before validation","",""],
+    buy_ask_d:["Indiquez le prix d'achat au kg de chaque fournisseur livré. Il est fixé pour cette livraison : un changement de prix plus tard ne la touche pas.","Enter the purchase price per kg for each supplier delivered. It is fixed for this delivery: a later price change does not affect it.","",""],
+    buy_ask_ok:["Fixer le prix et continuer","Fix the price and continue","",""],
+    buy_last:["dernier prix payé : %1","last price paid: %1","",""],
+    buy_bad:["Indiquez le prix au kg de chaque fournisseur.","Enter the price per kg for each supplier.","",""],
     bk_settled_kg:["Réglé","Settled","An biya","المسدّد"],
     bk_rest_kg:["Reste à régler","Left to settle","Saura a biya","المتبقي للتسوية"],
     bk_unpriced:["prix fixé au paiement","price set at payment","ana saita farashi a lokacin biya","السعر يُحدَّد عند الدفع"],
@@ -5813,8 +5920,8 @@ window.__fcnReport=report;
     bk_same_n:["Non, nouveau","No, new","A'a, sabo",""],
     bk_state:["Décompte de fin de campagne","End of campaign statement","Takardar ƙarshen lokaci",""],
     bk_tot:["Total","Total","Jimilla",""],
-    bk_bad_amt:["Entre un montant valide.","Enter a valid amount.","Shigar da adadi mai kyau.",""],
-    bk_bad_nm:["Écris le nom du fournisseur.","Write the supplier name.","Rubuta sunan mai kaya.",""],
+    bk_bad_amt:["Entrez un montant valide.","Enter a valid amount.","Shigar da adadi mai kyau.",""],
+    bk_bad_nm:["Écrivez le nom du fournisseur.","Write the supplier name.","Rubuta sunan mai kaya.",""],
     bk_pl:["Solde","Balance","Saura",""],
     stk_name:["Stock","Stock","Kayan ajiya",""],
     stk_title:["Stock du magasin","Store stock","Kayan ajiya na shago",""],
@@ -5850,7 +5957,7 @@ window.__fcnReport=report;
     pc_chg:["Changer de produit","Change product","Canja kaya",""],
     mw_lbl:["Poids (ex. 52 + 48,5 + 50)","Weights (e.g. 52 + 48.5 + 50)","Nauyi (misali 52 + 48.5 + 50)",""],
     mw_tot:["Total","Total","Jimilla",""],
-    mw_bad:["Écris au moins un poids.","Enter at least one weight.","Rubuta aƙalla nauyi ɗaya.",""],
+    mw_bad:["Écrivez au moins un poids.","Enter at least one weight.","Rubuta aƙalla nauyi ɗaya.",""],
     mw_man:["Livraison manuelle","Manual delivery","Isarwa da hannu",""],
     mw_add:["+ Livraison manuelle","+ Manual delivery","+ Isarwa da hannu",""],
     mw_out:["+ Sortie manuelle","+ Manual exit","+ Fita da hannu",""],
@@ -6121,6 +6228,29 @@ window.__fcnReport=report;
     });
   }
   function pcTag(){return pcView!==null?' · '+pcLbl(pcView):''}
+  /* Prix d'achat des livraisons d'une opération : DEMANDÉ avant la validation, puis FIXÉ sur le lot.
+     Un changement de prix ultérieur ne touche plus cette livraison (elle est comptée en argent, kg × prix). */
+  function buyMissing(o){
+    var G={},R=[];
+    if(!o||o.example) return R;
+    (o.lots||[]).forEach(function(l){
+      var s=sum(lotNums(l))>0?lotSup(l):null; if(!s||buyPrice(o,l)!==null) return;
+      if(!G[s.id]){G[s.id]={s:s,lots:[],kg:0}; R.push(G[s.id])}
+      G[s.id].lots.push(l); G[s.id].kg+=sum(lotNums(l));
+    });
+    return R;
+  }
+  function buyAsk(o,cb){
+    var L=buyMissing(o); if(!L.length){cb(); return}
+    var F=L.map(function(g,i){var lp=supLastPrice(g.s); return {id:'b'+i,label:g.s.name+' · '+fmt(r2(g.kg))+' kg',type:'decimal',value:'',ph:lp!==null?t('buy_last').replace('%1',fmt(lp)):''}});
+    var d=cxForm(t('buy_ask_t'),F,function(v){
+      var P=[],i,p;
+      for(i=0;i<L.length;i++){p=numOrNull(v['b'+i]); if(!(p>0)){toast(t('buy_bad')); return false} P.push(p)}
+      L.forEach(function(g,k){g.lots.forEach(function(l){l.buy=P[k]})});
+      touch(o); cb();
+    },t('buy_ask_ok'));
+    var h=d&&d.querySelector('h3'); if(h) h.insertAdjacentHTML('afterend','<p class="ob-hint">'+esc(t('buy_ask_d'))+'</p>');
+  }
   /* dernier prix au kg utilise pour payer ce fournisseur (paiements de la page fournisseur et de la caisse) */
   function supLastPrice(s){
     var best=null;
@@ -6136,8 +6266,8 @@ window.__fcnReport=report;
      Les livraisons a prix fixe (anciennes operations, livraisons manuelles avec prix) restent comptees en argent. */
   function supCalc(s,cid,cat){
     if(cat===undefined) cat=pcView;
-    var dl=[],pays=[],kg=0,fixedDue=0,pm=0,spMoney=0,spKg=0,uKg=0,lastP=null,lastD=-1;
-    function priced(a,pp,d,sg){spMoney+=sg*a; spKg+=sg*a/pp; if(sg>0&&d>=lastD){lastD=d;lastP=pp}}
+    var dl=[],pays=[],kg=0,fixedDue=0,pm=0,spMoney=0,spKg=0,uKg=0,lastP=null,lastD=-1,ev=[];
+    function priced(a,pp,d,sg){spMoney+=sg*a; spKg+=sg*a/pp; ev.push({d:d,a:a,p:pp,sg:sg}); if(sg>0&&d>=lastD){lastD=d;lastP=pp}}
     app.ops.forEach(function(o){
       if(o.example||campOf(o)!==cid||(cat!==null&&pcOf(o)!==cat)) return;
       o.lots.forEach(function(l){
@@ -6169,10 +6299,34 @@ window.__fcnReport=report;
       else {pm+=sg*a; pays.push({d:p.d,a:sg*a,n:p.n||'',tel:p.tel||'',src:'bk',id:p.id,r:sg<0})}
     });
     dl.sort(function(a,b){return (a.o.created||0)-(b.o.created||0)}); pays.sort(function(a,b){return a.d-b.d});
-    var remKg=r2(uKg-spKg),refP=lastP!==null?lastP:numOrNull(s.buy),pricedBal=0,unk=false;
-    if(Math.abs(remKg)>0.0001){ if(refP!==null) pricedBal=Math.round(remKg*refP); else unk=true }
-    var due=fixedDue+spMoney+pricedBal,paid=pm+spMoney;
-    return {dl:dl,pays:pays,kg:r2(kg),due:due,paid:paid,bal:due-paid,unk:unk,uKg:r2(uKg),spKg:r2(spKg),remKg:remKg,refP:refP};
+    /* Ce qui est conclu ne bouge plus. Chaque paiement règle d'abord les kg livrés sans prix, à SON prix ;
+       ce qui dépasse reste une avance, gardée à son propre prix. Seuls les kg livrés et pas encore payés
+       suivent le dernier prix payé. Un changement de prix ne touche donc jamais les kg déjà réglés
+       ni les livraisons à prix fixe.
+       Un remboursement reçu rend de l'ARGENT : il retire d'abord de l'avance (aux prix où elle a été versée),
+       puis seulement ce qui avait été réglé. Il ne crée jamais de kg « fantômes » et ne dépend pas de son prix. */
+    ev.sort(function(x,y){return x.d-y.d});
+    var cap=uKg,mKg=0,mMoney=0,cKg=0,cMoney=0,late=[];
+    function payIn(e){
+      var k=e.a/e.p,m=Math.min(k,cap>0?cap:0);
+      mKg+=m; mMoney+=m*e.p; cap-=m; cKg+=k-m; cMoney+=(k-m)*e.p;
+    }
+    function payBack(e,again){
+      var x=e.a,y,kk;
+      y=Math.min(x,cMoney); if(y>0){cKg-=cKg*y/cMoney; cMoney-=y; x-=y}
+      if(x>0.005&&mKg>0.0000001){y=Math.min(x,mMoney); kk=Math.min(mKg,x/e.p); mKg-=kk; mMoney-=y; cap+=kk; x-=y}
+      if(cMoney<0.005){cMoney=0; cKg=0}
+      if(mMoney<0.005||mKg<0.0000001){mMoney=0; mKg=0; cap=uKg}
+      if(x>0.5&&!again) late.push({a:x,p:e.p});
+    }
+    ev.forEach(function(e){ if(e.sg>0) payIn(e); else payBack(e,false) });
+    late.forEach(function(e){payBack(e,true)});  /* remboursement daté avant le versement : on le rejoue une fois tous les versements pris en compte */
+    spKg=mKg+cKg;
+    var openKg=r2(uKg-mKg),remKg=r2(uKg-spKg),refP=lastP!==null?lastP:numOrNull(s.buy),pricedBal=0,unk=false,
+        remP=remKg<0&&cKg>0.0001?cMoney/cKg:refP;
+    if(openKg>0.0001){ if(refP!==null) pricedBal=Math.round(openKg*refP); else unk=true }
+    var due=fixedDue+Math.round(mMoney)+pricedBal,paid=pm+spMoney;
+    return {dl:dl,pays:pays,kg:r2(kg),due:due,paid:paid,bal:due-paid,unk:unk,uKg:r2(uKg),spKg:r2(spKg),remKg:remKg,refP:refP,remP:remP};
   }
   function campTotals(cid){
     var due=0,paid=0,owe=0,adv=0;
@@ -6328,7 +6482,7 @@ window.__fcnReport=report;
     if(!c.pays.length) add('—');
     c.pays.forEach(function(p){add(rowTxt('  '+fdate(p.d)+(p.r?' · '+t('bk_ref_lbl'):'')+(p.p?' · '+fmt(p.p)+'/kg = '+fmt(p.kgs)+' kg':'')+(p.n?' · '+p.n:'')+(p.tel?' · '+p.tel:''),fmt(p.a)))});
     add('');
-    add(rowTxt(t('bk_kg'),fmt(c.kg)+' kg')); if(c.uKg>0||c.spKg){add(rowTxt(t('bk_settled_kg'),fmt(c.spKg)+' kg')); add(rowTxt(t('bk_rest_kg'),fmt(c.remKg)+' kg'+(c.refP!==null?' × '+fmt(c.refP):'')))} add(rowTxt(t('bk_due'),fmt(c.due))); add(rowTxt(t('bk_paid'),fmt(c.paid)));
+    add(rowTxt(t('bk_kg'),fmt(c.kg)+' kg')); if(c.uKg>0||c.spKg){add(rowTxt(t('bk_settled_kg'),fmt(c.spKg)+' kg')); add(rowTxt(t('bk_rest_kg'),fmt(c.remKg)+' kg'+(c.remP!==null?' × '+fmt(c.remP):'')))} add(rowTxt(t('bk_due'),fmt(c.due))); add(rowTxt(t('bk_paid'),fmt(c.paid)));
     add(rowTxt(t('bk_bal'),balLbl(c.bal,s)),true,11);
     if(c.unk) add(t('bk_noprice'));
     var R=[['Faysal Interconnex'],[s.name,s.tel||''],[campName(cid),fdate()],[],[t('bk_deliv')]];
@@ -6399,7 +6553,7 @@ window.__fcnReport=report;
       '<section class="sbox"><div class="cx-top"><span>'+(s.tel?'<b dir="ltr">'+esc(s.tel)+'</b>':'')+'</span>'+balPill(c.bal,s)+'</div>'+
         (numOrNull(s.buy)!==null?'<div class="lv-r"><span>'+esc(t('bk_buy'))+'</span><b>'+fmt(numOrNull(s.buy))+' / kg</b></div>':'')+
         '<div class="lv-r"><span>'+esc(t('bk_kg'))+'</span><b>'+fmt(c.kg)+' kg</b></div>'+
-        ((c.uKg>0||c.spKg)?'<div class="lv-r"><span>'+esc(t('bk_settled_kg'))+'</span><b>'+fmt(c.spKg)+' kg</b></div><div class="lv-r"><span>'+esc(t('bk_rest_kg'))+'</span><b>'+fmt(c.remKg)+' kg'+(c.refP!==null?' × '+fmt(c.refP):'')+'</b></div>':'')+
+        ((c.uKg>0||c.spKg)?'<div class="lv-r"><span>'+esc(t('bk_settled_kg'))+'</span><b>'+fmt(c.spKg)+' kg</b></div><div class="lv-r"><span>'+esc(t('bk_rest_kg'))+'</span><b>'+fmt(c.remKg)+' kg'+(c.remP!==null?' × '+fmt(c.remP):'')+'</b></div>':'')+
         '<div class="lv-r"><span>'+esc(t('bk_due'))+'</span><b>'+fmt(c.due)+'</b></div>'+
         '<div class="lv-r"><span>'+esc(t('bk_paid'))+'</span><b>'+fmt(c.paid)+'</b></div>'+
         (c.unk?'<p class="ob-hint">'+esc(t('bk_noprice'))+'</p>':'')+
@@ -6499,8 +6653,9 @@ window.__fcnReport=report;
     });
   }
   function manForm(s){
-    wForm(t('mw_man')+' · '+s.name,[{id:'c',label:t('pc_prod'),type:'select',opts:pcList().map(function(c){return [c,c]}),value:pcView!==null&&pcView?pcView:PC_DEF[0]},{id:'p',label:t('stk_price'),type:'amount'},{id:'d',label:t('bk_date'),type:'date',value:isoToday()},{id:'n',label:t('stk_note')}],function(kg,v,w){
-      BK().man.push({id:'m'+uid()+uid(),sup:s.id,camp:viewCamp(),prod:v.c||'',kg:kg,w:w,p:amtNum(v.p),d:isoToTs(v.d),n:String(v.n||'').trim(),u:Date.now()});
+    wForm(t('mw_man')+' · '+s.name,[{id:'c',label:t('pc_prod'),type:'select',opts:pcList().map(function(c){return [c,c]}),value:pcView!==null&&pcView?pcView:PC_DEF[0]},{id:'p',label:t('stk_price'),type:'decimal',ph:(supLastPrice(s)!==null?t('buy_last').replace('%1',fmt(supLastPrice(s))):'')},{id:'d',label:t('bk_date'),type:'date',value:isoToday()},{id:'n',label:t('stk_note')}],function(kg,v,w){
+      var pr=numOrNull(v.p); if(!(pr>0)){toast(t('mw_need_price')); return false}
+      BK().man.push({id:'m'+uid()+uid(),sup:s.id,camp:viewCamp(),prod:v.c||'',kg:kg,w:w,p:pr,d:isoToTs(v.d),n:String(v.n||'').trim(),u:Date.now()});
       bkTouch(); repage(pg.dataset.k);
     });
   }
@@ -6664,7 +6819,7 @@ window.__fcnReport=report;
     cl_none:["Aucun grossiste pour le moment.","No wholesaler yet.","Babu dillalin jumla tukuna.","لا يوجد تاجر جملة حتى الآن."],
     cl_nm:["Nom du grossiste","Name of wholesaler","Sunan dillalin jumla","اسم تاجر الجملة"],
     cl_tel:["Numéro de téléphone","Phone number","Lambar waya",""],
-    cl_bad_nm:["Écris le nom du grossiste.","Write the wholesaler's name.","Rubuta sunan dillalin jumla.","اكتب اسم تاجر الجملة."],
+    cl_bad_nm:["Écrivez le nom du grossiste.","Write the wholesaler's name.","Rubuta sunan dillalin jumla.","اكتب اسم تاجر الجملة."],
     cl_truck:["Camion","Truck","Mota",""],
     cl_want:["Demande (tonnes)","Request (tonnes)","Buƙata (tan)",""],
     cl_want_set:["Demande de la campagne","Campaign request","Buƙatar lokacin sayayya",""],
@@ -6687,15 +6842,15 @@ window.__fcnReport=report;
     cl_amount:["Montant (FCFA)","Amount (FCFA)","Adadi (FCFA)",""],
     cl_date:["Date","Date","Kwanan wata",""],
     cl_note:["Note (facultatif)","Note (optional)","Bayani (zaɓi)",""],
-    cl_bad_amt:["Entre un montant valide.","Enter a valid amount.","Shigar da adadi mai kyau.",""],
+    cl_bad_amt:["Entrez un montant valide.","Enter a valid amount.","Shigar da adadi mai kyau.",""],
     cl_edit:["Modifier","Edit","Gyara",""],
     cl_del:["Supprimer","Delete","Share",""],
     cl_del_no:["Ce grossiste a des opérations ou de l'argent : impossible de le supprimer.","This wholesaler has operations or money: it cannot be deleted.","Wannan dillalin jumla yana da aiki ko kuɗi: ba za a iya share shi ba.","لدى تاجر الجملة هذا عمليات أو أموال: لا يمكن حذفه."],
     cl_link:["Créer ou mettre à jour le lien pour le grossiste","Create or update the wholesaler's link","Ƙirƙiri ko sabunta hanyar dillalin jumla","إنشاء أو تحديث رابط تاجر الجملة"],
     cl_link_ok:["Lien prêt. Il se met à jour tout seul quand le téléphone est connecté.","Link ready. It updates by itself when the phone is online.","Hanyar a shirye. Tana sabuntawa da kanta idan waya tana kan layi.",""],
-    cl_link_need:["Connecte-toi pour créer un lien.","Log in to create a link.","Shiga don ƙirƙirar hanya.",""],
-    cl_link_msg:["Suivi de ton chargement","Your loading status","Bin diddigin lodinka",""],
-    cl_note_pub:["Tu vois le total chargé, les camions et l'argent. Aucun fournisseur n'apparaît ici.","You see the total loaded, trucks and money. No supplier appears here.","Kana ganin jimillar lodi, motoci da kuɗi. Babu mai kaya a nan.",""],
+    cl_link_need:["Connectez-vous pour créer un lien.","Log in to create a link.","Shiga don ƙirƙirar hanya.",""],
+    cl_link_msg:["Suivi de votre chargement","Your loading status","Bin diddigin lodinka",""],
+    cl_note_pub:["Vous voyez le total chargé, les camions et l'argent. Aucun fournisseur n'apparaît ici.","You see the total loaded, trucks and money. No supplier appears here.","Kana ganin jimillar lodi, motoci da kuɗi. Babu mai kaya a nan.",""],
     cl_state_done:["Chargé","Loaded","An lodi",""],
     cl_state_now:["En cours","In progress","Ana yi",""],
     cl_state_empty:["Pas encore pesé","Not weighed yet","Ba a auna ba tukuna",""],
@@ -7388,7 +7543,7 @@ window.__fcnReport=report;
     mn_sav:["Enregistrer","Save","Ajiye",""],
     mn_act:["Actions","Actions","Ayyuka",""],
     mn_other:["Autres","Other","Sauran",""],
-    mn_final_off:["Connecte-toi et attends la validation de l'opération pour l'enregistrer définitivement.","Log in and wait for the operation to be validated to save it as final.","",""]
+    mn_final_off:["Connectez-vous et attendez la validation de l'opération pour l'enregistrer définitivement.","Log in and wait for the operation to be validated to save it as final.","",""]
   });
   (function(){
     var op=$('#opview'), mn=$('#mn'), panel=$('#mnPanel'), box=$('#eoBox'); if(!op||!mn||!panel||!box) return;
@@ -7399,7 +7554,7 @@ window.__fcnReport=report;
     /* enregistrer : terminer + sauvegarde */
     if(!document.getElementById('doFinal')){
       var fb=document.createElement('button'); fb.id='doFinal'; fb.type='button'; fb.className='btn wide primary'; fb.setAttribute('data-ic','check'); fb.textContent=t('bl_final');
-      fb.addEventListener('click',function(){toast(t('mn_final_off'))});
+      fb.addEventListener('click',function(){clotureAsk(state,function(){buyAsk(state,function(){toast(t('mn_final_off'))})})});
       var row=$('.eo-row',G[0]); if(row) row.insertBefore(fb,row.firstChild);
     }
     P.save.appendChild(G[0]);
@@ -7538,7 +7693,7 @@ window.__fcnReport=report;
   Object.assign(TX,{
     st_w:["Pesées","Weighings","Awo",""],
     st_code:["Code fournisseur Faysal Interconnex :","Faysal Interconnex supplier code:","Lambar mai kawo ta Faysal Interconnex:",""],
-    st_how:["Dans l'appli : Nouvelle opération, puis Fournisseur, et entre ce code pour voir ton chargement.","In the app: New operation, then Supplier, and enter this code to see your loading.","A cikin manhajar: Sabon aiki, sannan Mai kawo, shigar da wannan lambar.",""],
+    st_how:["Dans l'appli : Nouvelle opération, puis Fournisseur, et entrez ce code pour voir votre chargement.","In the app: New operation, then Supplier, and enter this code to see your loading.","A cikin manhajar: Sabon aiki, sannan Mai kawo, shigar da wannan lambar.",""],
     st_refresh:["Actualiser","Refresh","Sabunta",""]
   });
   (function(){
@@ -7560,12 +7715,112 @@ window.__fcnReport=report;
   applyStatic();
 
   /* =====================================================================
+     Clôturer le chargement : un seul bouton final, qui contrôle puis verrouille.
+     - Contrôles : plaque du camion, chauffeur, acheteur, au moins une pesée.
+     - Rien ne bloque : « Compléter » ou « Clôturer quand même ».
+     - Les mêmes contrôles passent avant Imprimer, PDF, Excel et Copier (ces actions verrouillent aussi).
+     - « Brouillon » et la sauvegarde d'une seule opération ne sont plus dans le menu (sauvegarde complète : Réglages).
+     ===================================================================== */
+  Object.assign(TX,{
+    bl_final:["Clôturer le chargement","Close the loading","",""],
+    bl_final_ok:["Chargement clôturé","Loading closed","",""],
+    bl_locked:["Clôturé : champs verrouillés","Closed: fields locked","",""],
+    bl_locked_pub:["Clôturé par le peseur.","Closed by the weigher.","",""],
+    bl_fix_ok:["Correction autorisée et journalisée. Pensez à clôturer de nouveau.","Correction allowed and logged. Remember to close the loading again.","",""],
+    mn_final_off:["Connectez-vous et attendez la validation de l'opération pour la clôturer.","Log in and wait for the operation to be validated to close it.","",""],
+    eo_fin:["Fin du chargement","End of the loading","",""],
+    cl_title:["Clôturer le chargement","Close the loading","",""],
+    cl_missing:["Il manque : %1.","Missing: %1.","",""],
+    cl_m_truck:["plaque du camion","truck registration","",""],
+    cl_m_driver:["chauffeur","driver","",""],
+    cl_m_buyer:["acheteur","buyer","",""],
+    cl_m_weigh:["au moins une pesée","at least one weighing","",""],
+    cl_w1:["pesée","weighing","",""],
+    cl_wN:["pesées","weighings","",""],
+    cl_ask:["Clôturer : %1 ? Les champs seront verrouillés.","Close: %1? The fields will be locked.","",""],
+    cl_go:["Clôturer","Close","",""],
+    cl_anyway:["Clôturer quand même","Close anyway","",""],
+    cl_fix:["Compléter","Complete","",""],
+    cl_x_t:["Avant de continuer","Before you continue","",""],
+    cl_x_note:["Imprimer, exporter ou copier verrouille le chargement.","Printing, exporting or copying locks the loading.","",""],
+    cl_x_go:["Continuer quand même","Continue anyway","",""]
+  });
+  function clCount(o){
+    var n=0,kg=0;
+    (o.lots||[]).forEach(function(l){var a=lotNums(l); n+=a.length; kg+=sum(a)});
+    return {n:n,kg:r2(kg)};
+  }
+  function clMissing(o){
+    var m=[]; if(!o) return m;
+    if(!String(o.truck||'').trim()) m.push({k:'truck',t:t('cl_m_truck')});
+    if(!String(o.driver||'').trim()) m.push({k:'driver',t:t('cl_m_driver')});
+    if(!String(o.buyer||'').trim()) m.push({k:'buyer',t:t('cl_m_buyer')});
+    if(clCount(o).n<1) m.push({k:'weigh',t:t('cl_m_weigh')});
+    return m;
+  }
+  /* « Compléter » : ouvre les détails du chargement et place le curseur sur le premier champ manquant */
+  function clFocus(m){
+    var f=m.filter(function(x){return x.k!=='weigh'})[0];
+    if(!f){var L=$('#lots'); if(L&&L.scrollIntoView){try{L.scrollIntoView({block:'start'})}catch(e){}} return}
+    var trip=$('.band .trip'); if(trip&&trip.classList.contains('trip-off')){var tg=$('#tripTg'); if(tg) tg.click()}
+    var e=$('#'+f.k); if(!e) return;
+    try{e.scrollIntoView({block:'center'})}catch(x){}
+    setTimeout(function(){try{e.focus()}catch(x){}},80);
+  }
+  /* mode 'close' : clôture du chargement ; mode 'export' : imprimer, exporter ou copier */
+  function clDialog(o,mode,go){
+    if(document.querySelector('.cl-dlg')) return;
+    var m=clMissing(o), c=clCount(o), ex=mode==='export';
+    var say=c.n+' '+pl(c.n,'cl_w1','cl_wN')+', '+fmt(c.kg)+' kg';
+    var h='<h3>'+esc(t(ex?'cl_x_t':'cl_title'))+'</h3>';
+    var first=true;
+    var p=function(txt,b){var s='<p class="ob-hint"'+(first?' style="margin-top:0"':'')+'>'+(b?'<b>':'')+esc(txt)+(b?'</b>':'')+'</p>'; first=false; return s};
+    if(m.length) h+=p(t('cl_missing').replace('%1',m.map(function(x){return x.t}).join(', ')),true);
+    if(ex) h+=p(t('cl_x_note')); else h+=p(t('cl_ask').replace('%1',say));
+    var goLbl=t(ex?'cl_x_go':(m.length?'cl_anyway':'cl_go'));
+    h+='<div class="act-row">'+(m.length
+      ? '<button class="btn primary" type="button" id="clNo">'+esc(t('cl_fix'))+'</button><button class="btn" type="button" id="clGo">'+esc(goLbl)+'</button>'
+      : '<button class="btn primary" type="button" id="clGo">'+esc(goLbl)+'</button><button class="btn" type="button" id="clNo">'+esc(t('cancel'))+'</button>')+'</div>';
+    var d=dlg(h,function(d){
+      d.classList.add('cl-dlg');
+      d.querySelector('#clNo').onclick=function(){d.remove(); if(m.length) clFocus(m)};
+      d.querySelector('#clGo').onclick=function(){d.remove(); go()};
+    });
+    return d;
+  }
+  /* point d'entrée des deux boutons « Clôturer » (compte et essai) */
+  function clotureAsk(o,go){ if(!o) return; clDialog(o,'close',go) }
+
+  /* Imprimer, PDF, Excel, Copier : mêmes contrôles avant (ils verrouillent le chargement) */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('#doPrint,#doPdf,#doXls,#doCopy'); if(!b) return;
+    if(b.dataset.clOk){delete b.dataset.clOk; return}
+    var o=state; if(!o||o.example||b.disabled||(BILL&&(o.locked||o.reg==='prov'))) return;
+    if(!clMissing(o).length) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    clDialog(o,'export',function(){b.dataset.clOk='1'; b.click()});
+  },true);
+
+  /* Menu « Enregistrer » : un seul bouton. Brouillon et sauvegarde d'une opération sont retirés de l'écran (la sauvegarde complète reste dans Réglages) */
+  (function(){
+    var f=$('#doFinal'); if(f){f.setAttribute('data-i18n','bl_final'); f.textContent=t('bl_final')}   /* bouton créé plus tôt avec l'ancien texte : suit la langue */
+    var d=$('#doDraft'); if(d) d.hidden=true;
+    var s=$('#doSave'); if(!s) return;
+    s.hidden=true;
+    var g=s.closest&&s.closest('.eo-g');
+    if(g&&!g.querySelector('button:not([hidden])')) g.hidden=true;
+  })();
+
+  /* =====================================================================
      5.0.0 · MARCHÉ — version d'ESSAI
      Annonces (offres et demandes) et prestataires (porteurs, transitaires, peseurs).
      Toutes les données sont FICTIVES et restent dans ce téléphone : rien n'est envoyé à un serveur.
      La version réelle remplacera seulement ce fichier (stockage Supabase) ; les écrans restent les mêmes.
      ===================================================================== */
-  var MK_DEMO=true, MK_KEY='fcn.mk.essai.3';
+  /* Mode réel : actif seulement si la configuration (config.js) donne l'adresse et la clé PUBLIQUE du projet Supabase du Marché.
+     Sans cela, l'application reste en mode essai (données fictives dans ce téléphone). */
+  var MKC=(function(){var c=window.FCN_WEB&&FCN_WEB.mk; if(!c||!c.url||!c.anon) return null; var u=String(c.url).trim().replace(/\/+$/,''),k=String(c.anon).trim(); if(!(/^https:\/\//.test(u)||/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(u))||/VOTRE/i.test(u+k)) return null; /* https obligatoire, sauf l'ordinateur de développement (tests) */ return {url:u,anon:k}})();
+  var MK_REAL=!!MKC, MK_DEMO=!MK_REAL, MK_KEY='fcn.mk.essai.3';
   var MK_DEPTS=[
     ['Alibori',['Banikoara','Gogounou','Kandi','Karimama','Malanville','Ségbana']],
     ['Atacora',['Boukoumbé','Cobly','Kérou','Kouandé','Matéri','Natitingou','Péhunco','Tanguiéta','Toucountouna']],
@@ -7643,7 +7898,7 @@ window.__fcnReport=report;
     return '';
   }
   var MK_WHY=[['avance','Demande d\'avance ou de frais'],['faux','Faux profil'],['prix','Prix trompeur'],['interdit','Contenu interdit'],['autre','Autre raison']];
-  var MK_TERMS_V='2026-11-essai';
+  var MK_TERMS_V=MK_REAL?'2026-11':'2026-11-essai';
   var MK_LIM={active:5,perDay:3,contacts:20,firstPending:3,days:30,reportsHide:3};
   function mkProdName(c){var r=MK_PRODS.filter(function(x){return x[0]===c})[0]; return r?r[1]:c}
   function mkKindName(c){var r=MK_KINDS.filter(function(x){return x[0]===c})[0]; return r?r[1]:c}
@@ -7693,14 +7948,21 @@ window.__fcnReport=report;
       clog:{d:'',n:0},pub:{d:'',n:0}};
   }
   var MKD=null;
-  function mkSave(){try{localStorage.setItem(MK_KEY,JSON.stringify(MKD))}catch(e){}}
+  /* en mode réel, rien du Marché (membres, annonces, numéros) n'est gardé dans le téléphone */
+  function mkSave(){if(MK_REAL) return; try{localStorage.setItem(MK_KEY,JSON.stringify(MKD))}catch(e){}}
+  function mkBlank(){
+    return {v:1,role:'member',terms:null,
+      me:{id:'me',joined:false,name:'',kinds:[],dept:'',commune:'',quartier:'',prods:[],det:{},bio:'',wa:'',tel:'',verified:false,vOk:false,ask:false,refused:false,vdoc:null,vAt:0,vType:'',avail:null,pubN:0,approved:true},
+      users:[],ann:[],blocked:[],blockedN:{},reports:[],clog:{d:'',n:0},pub:{d:'',n:0},adm:{ads:[],reports:[],verifs:[]}};
+  }
   function mkLoad(){
+    if(MK_REAL){MKD=mkBlank(); return}
     var s=null; try{s=JSON.parse(localStorage.getItem(MK_KEY)||'null')}catch(e){}
     MKD=(s&&s.v===1&&s.ann)?s:mkSeed();
     if(!MKD.me.name&&app&&app.profile&&app.profile.name) MKD.me.name=app.profile.name;
     if(!MKD.me.det) MKD.me.det={};
   }
-  function mkReset(){try{localStorage.removeItem(MK_KEY)}catch(e){} MKD=null; mkLoad(); mkSave()}
+  function mkReset(){if(MK_REAL) return; try{localStorage.removeItem(MK_KEY)}catch(e){} MKD=null; mkLoad(); mkSave()}
   function mkToday(){return new Date().toISOString().slice(0,10)}
   function mkUser(id){return id==='me'?MKD.me:MKD.users.filter(function(u){return u.id===id})[0]}
   function mkIsV(){return MKD.role!=='member'||!!MKD.me.vOk}
@@ -7784,7 +8046,7 @@ window.__fcnReport=report;
   }
 
   /* ---------- contact : réservé aux membres vérifiés, 20 par jour ---------- */
-  var MKREV={};
+  var MKREV={}, MKTEL={}; /* MKTEL : numéros affichés pendant cette ouverture (mode réel) ; jamais enregistrés */
   function mkReveal(who){
     if(!mkIsV()) return 'locked';
     if(MKREV[who]) return '';
@@ -7792,7 +8054,7 @@ window.__fcnReport=report;
     if(MKD.clog.n>=MK_LIM.contacts) return 'limit';
     MKD.clog.n++; MKREV[who]=true; mkSave(); return '';
   }
-  function mkTel(u){return String(u.tel||u.wa||'').replace(/\D/g,'')}
+  function mkTel(u){return String((MK_REAL&&MKTEL[u.id])||u.tel||u.wa||'').replace(/\D/g,'')}
   function mkTelShow(u){return mkTel(u).replace(/(\d{2})(?=\d)/g,'$1 ')}
 
   /* ---------- signalement, blocage, vérification, modération ---------- */
@@ -7815,9 +8077,10 @@ window.__fcnReport=report;
     else u.refused=true;
     u.vdoc=null; u.ask=false; mkSave();
   }
-  function mkAdmPending(){return MKD.ann.filter(function(a){return a.status==='pending'})}
+  function mkAdmPending(){return MK_REAL?MKD.adm.ads:MKD.ann.filter(function(a){return a.status==='pending'})}
   function mkAdmReports(){return MKD.reports.filter(function(r){return r.state==='open'})}
   function mkAdmUsers(){
+    if(MK_REAL) return MKD.users.filter(function(u){return u.ask&&u.vdoc});
     var L=MKD.users.filter(function(u){return !u.verified&&!u.refused&&u.ask&&u.vdoc});
     if(MKD.me.ask&&MKD.me.vdoc&&!MKD.me.vOk&&!MKD.me.refused) L.push(MKD.me);
     return L;
@@ -7850,6 +8113,470 @@ window.__fcnReport=report;
 /* Illustration du bandeau du Marché : foule d'un marché, étals, paniers sur la tête, échange d'un sac de marchandise contre des billets.
    Générée par foule/gen.py (hors du projet) ; décorative, cachée aux lecteurs d'écran. */
 var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><radialGradient id="mkfg" cx="72%" cy="10%" r="70%"><stop offset="0" stop-color="#F2B544" stop-opacity=".30"/><stop offset="1" stop-color="#F2B544" stop-opacity="0"/></radialGradient><linearGradient id="mkfs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs><rect width="390" height="84" fill="url(#mkfg)"/><g opacity=".42"><g><rect x="22.0" y="24.0" width="2" height="70.0" fill="#6B4A30"/><rect x="92.0" y="24.0" width="2" height="70.0" fill="#6B4A30"/><rect x="19.0" y="14.0" width="13.3" height="9" fill="#E8650F"/><path d="M19.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#E8650F"/><rect x="32.0" y="14.0" width="13.3" height="9" fill="#F4E4C6"/><path d="M32.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#F4E4C6"/><rect x="45.0" y="14.0" width="13.3" height="9" fill="#E8650F"/><path d="M45.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#E8650F"/><rect x="58.0" y="14.0" width="13.3" height="9" fill="#F4E4C6"/><path d="M58.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#F4E4C6"/><rect x="71.0" y="14.0" width="13.3" height="9" fill="#E8650F"/><path d="M71.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#E8650F"/><rect x="84.0" y="14.0" width="13.3" height="9" fill="#F4E4C6"/><path d="M84.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#F4E4C6"/><rect x="21.0" y="44.0" width="74.0" height="3" fill="#8A6038"/><path d="M31.0 44.0 q9 -13 18 0z" fill="#EFE3B5"/><path d="M49.0 44.0 q9 -13 18 0z" fill="#F8E27A"/><path d="M67.0 44.0 q9 -13 18 0z" fill="#D3E0B0"/></g><g><rect x="156.0" y="20.0" width="2" height="74.0" fill="#6B4A30"/><rect x="234.0" y="20.0" width="2" height="74.0" fill="#6B4A30"/><rect x="153.0" y="10.0" width="14.6" height="9" fill="#F2B544"/><path d="M153.0 19.0 a7.2 5.5 0 0 0 14.6 0z" fill="#F2B544"/><rect x="167.3" y="10.0" width="14.6" height="9" fill="#F4E4C6"/><path d="M167.3 19.0 a7.2 5.5 0 0 0 14.6 0z" fill="#F4E4C6"/><rect x="181.7" y="10.0" width="14.6" height="9" fill="#F2B544"/><path d="M181.7 19.0 a7.2 5.5 0 0 0 14.6 0z" fill="#F2B544"/><rect x="196.0" y="10.0" width="14.6" height="9" fill="#F4E4C6"/><path d="M196.0 19.0 a7.2 5.5 0 0 0 14.6 0z" fill="#F4E4C6"/><rect x="210.3" y="10.0" width="14.6" height="9" fill="#F2B544"/><path d="M210.3 19.0 a7.2 5.5 0 0 0 14.6 0z" fill="#F2B544"/><rect x="224.7" y="10.0" width="14.6" height="9" fill="#F4E4C6"/><path d="M224.7 19.0 a7.2 5.5 0 0 0 14.6 0z" fill="#F4E4C6"/><rect x="155.0" y="40.0" width="82.0" height="3" fill="#8A6038"/><path d="M167.0 40.0 q9 -13 18 0z" fill="#F4CFA0"/><path d="M187.0 40.0 q9 -13 18 0z" fill="#EFE3B5"/><path d="M207.0 40.0 q9 -13 18 0z" fill="#F8E27A"/></g><g><rect x="298.0" y="24.0" width="2" height="70.0" fill="#6B4A30"/><rect x="368.0" y="24.0" width="2" height="70.0" fill="#6B4A30"/><rect x="295.0" y="14.0" width="13.3" height="9" fill="#7FA05B"/><path d="M295.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#7FA05B"/><rect x="308.0" y="14.0" width="13.3" height="9" fill="#F4E4C6"/><path d="M308.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#F4E4C6"/><rect x="321.0" y="14.0" width="13.3" height="9" fill="#7FA05B"/><path d="M321.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#7FA05B"/><rect x="334.0" y="14.0" width="13.3" height="9" fill="#F4E4C6"/><path d="M334.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#F4E4C6"/><rect x="347.0" y="14.0" width="13.3" height="9" fill="#7FA05B"/><path d="M347.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#7FA05B"/><rect x="360.0" y="14.0" width="13.3" height="9" fill="#F4E4C6"/><path d="M360.0 23.0 a6.5 5.5 0 0 0 13.3 0z" fill="#F4E4C6"/><rect x="297.0" y="44.0" width="74.0" height="3" fill="#8A6038"/><path d="M307.0 44.0 q9 -13 18 0z" fill="#D3E0B0"/><path d="M325.0 44.0 q9 -13 18 0z" fill="#F4CFA0"/><path d="M343.0 44.0 q9 -13 18 0z" fill="#EFE3B5"/></g></g><g opacity=".55"><rect x="-1.6" y="64.4" width="15.2" height="29.6" rx="6.4" fill="#E58A4A"/><circle cx="6.0" cy="58.7" r="4.7" fill="#7A4A2B"/><path d="M1.2 57.3 a4.8 4.2 0 0 1 9.6 0z" fill="#F4E4C6"/><rect x="18.4" y="60.6" width="17.1" height="33.4" rx="7.2" fill="#E8650F"/><circle cx="27.0" cy="54.3" r="5.3" fill="#B97B4A"/><ellipse cx="27.0" cy="47.9" rx="10.1" ry="2.9" fill="#B9854A"/><path d="M19.0 46.6 a8.0 6.6 0 0 1 15.9 0z" fill="#F4CFA0"/><rect x="39.2" y="63.7" width="15.6" height="30.3" rx="6.5" fill="#7FA05B"/><circle cx="47.0" cy="57.8" r="4.8" fill="#94623C"/><path d="M41.9 56.8 a5.1 4.6 0 0 1 10.2 0 z" fill="#F4E4C6"/><circle cx="51.6" cy="54.7" r="1.8" fill="#F4E4C6"/><rect x="56.3" y="59.9" width="17.5" height="34.1" rx="7.3" fill="#D9A21B"/><circle cx="65.0" cy="53.4" r="5.4" fill="#8D5A36"/><path d="M59.3 52.2 a5.7 5.2 0 0 1 11.4 0 z" fill="#E58A4A"/><circle cx="70.2" cy="49.9" r="2.1" fill="#E58A4A"/><rect x="77.0" y="62.9" width="16.0" height="31.1" rx="6.7" fill="#B5527A"/><circle cx="85.0" cy="57.0" r="5.0" fill="#A66A3F"/><ellipse cx="85.0" cy="54.7" rx="8.7" ry="1.9" fill="#D8B56A"/><path d="M80.5 54.7 a4.5 4.0 0 0 1 8.9 0z" fill="#D8B56A"/><rect x="93.1" y="59.1" width="17.9" height="34.9" rx="7.5" fill="#F4E4C6"/><circle cx="102.0" cy="52.5" r="5.5" fill="#7A4A2B"/><path d="M96.3 50.9 a5.7 5.0 0 0 1 11.3 0z" fill="#F4E4C6"/><rect x="114.8" y="62.1" width="16.3" height="31.9" rx="6.9" fill="#C4472F"/><circle cx="123.0" cy="56.1" r="5.1" fill="#B97B4A"/><ellipse cx="123.0" cy="50.0" rx="9.6" ry="2.8" fill="#B9854A"/><path d="M115.4 48.7 a7.6 6.3 0 0 1 15.2 0z" fill="#EFE3B5"/><rect x="134.9" y="58.3" width="18.2" height="35.7" rx="7.7" fill="#5E9C8A"/><circle cx="144.0" cy="51.7" r="5.7" fill="#94623C"/><path d="M138.1 50.4 a5.9 5.4 0 0 1 11.9 0 z" fill="#E58A4A"/><circle cx="149.4" cy="48.0" r="2.2" fill="#E58A4A"/><rect x="150.6" y="61.4" width="16.7" height="32.6" rx="7.0" fill="#F2B544"/><circle cx="159.0" cy="55.2" r="5.2" fill="#8D5A36"/><path d="M153.5 54.0 a5.5 4.9 0 0 1 10.9 0 z" fill="#F4E4C6"/><circle cx="163.9" cy="51.8" r="2.0" fill="#F4E4C6"/><rect x="223.4" y="64.4" width="15.2" height="29.6" rx="6.4" fill="#4E8BB5"/><circle cx="231.0" cy="58.7" r="4.7" fill="#A66A3F"/><ellipse cx="231.0" cy="56.6" rx="8.3" ry="1.8" fill="#D8B56A"/><path d="M226.8 56.6 a4.2 3.8 0 0 1 8.5 0z" fill="#D8B56A"/><rect x="238.4" y="60.6" width="17.1" height="33.4" rx="7.2" fill="#E58A4A"/><circle cx="247.0" cy="54.3" r="5.3" fill="#7A4A2B"/><path d="M241.6 52.7 a5.4 4.8 0 0 1 10.8 0z" fill="#F4E4C6"/><rect x="260.2" y="63.7" width="15.6" height="30.3" rx="6.5" fill="#E8650F"/><circle cx="268.0" cy="57.8" r="4.8" fill="#B97B4A"/><ellipse cx="268.0" cy="52.0" rx="9.2" ry="2.7" fill="#B9854A"/><path d="M260.7 50.8 a7.3 6.0 0 0 1 14.5 0z" fill="#F8E27A"/><rect x="280.3" y="59.9" width="17.5" height="34.1" rx="7.3" fill="#7FA05B"/><circle cx="289.0" cy="53.4" r="5.4" fill="#94623C"/><path d="M283.3 52.2 a5.7 5.2 0 0 1 11.4 0 z" fill="#F4E4C6"/><circle cx="294.2" cy="49.9" r="2.1" fill="#F4E4C6"/><rect x="297.0" y="62.9" width="16.0" height="31.1" rx="6.7" fill="#D9A21B"/><circle cx="305.0" cy="57.0" r="5.0" fill="#8D5A36"/><path d="M299.8 55.9 a5.2 4.7 0 0 1 10.4 0 z" fill="#E58A4A"/><circle cx="309.7" cy="53.7" r="1.9" fill="#E58A4A"/><rect x="317.1" y="59.1" width="17.9" height="34.9" rx="7.5" fill="#B5527A"/><circle cx="326.0" cy="52.5" r="5.5" fill="#A66A3F"/><ellipse cx="326.0" cy="50.1" rx="9.7" ry="2.1" fill="#D8B56A"/><path d="M321.0 50.1 a5.0 4.4 0 0 1 10.0 0z" fill="#D8B56A"/><rect x="333.8" y="62.1" width="16.3" height="31.9" rx="6.9" fill="#F4E4C6"/><circle cx="342.0" cy="56.1" r="5.1" fill="#7A4A2B"/><path d="M336.8 54.6 a5.2 4.6 0 0 1 10.4 0z" fill="#F4E4C6"/><rect x="354.9" y="58.3" width="18.2" height="35.7" rx="7.7" fill="#C4472F"/><circle cx="364.0" cy="51.7" r="5.7" fill="#B97B4A"/><ellipse cx="364.0" cy="44.9" rx="10.8" ry="3.1" fill="#B9854A"/><path d="M355.5 43.5 a8.5 7.1 0 0 1 17.0 0z" fill="#D3E0B0"/><rect x="375.6" y="61.4" width="16.7" height="32.6" rx="7.0" fill="#5E9C8A"/><circle cx="384.0" cy="55.2" r="5.2" fill="#94623C"/><path d="M378.5 54.0 a5.5 4.9 0 0 1 10.9 0 z" fill="#E58A4A"/><circle cx="388.9" cy="51.8" r="2.0" fill="#E58A4A"/></g><g opacity=".85"><rect x="4.7" y="53.7" width="20.5" height="40.3" rx="8.6" fill="#4E8BB5"/><circle cx="15.0" cy="46.4" r="6.4" fill="#A66A3F"/><ellipse cx="15.0" cy="43.5" rx="11.2" ry="2.4" fill="#D8B56A"/><path d="M9.3 43.5 a5.7 5.1 0 0 1 11.5 0z" fill="#D8B56A"/><rect x="32.4" y="48.4" width="23.2" height="45.6" rx="9.7" fill="#E8650F"/><circle cx="44.0" cy="40.2" r="7.2" fill="#B97B4A"/><ellipse cx="44.0" cy="31.6" rx="13.7" ry="4.0" fill="#B9854A"/><path d="M33.2 29.8 a10.8 9.0 0 0 1 21.6 0z" fill="#F4CFA0"/><rect x="57.0" y="50.7" width="22.0" height="43.3" rx="9.3" fill="#D9A21B"/><circle cx="68.0" cy="42.8" r="6.8" fill="#8D5A36"/><path d="M60.8 41.3 a7.2 6.5 0 0 1 14.4 0 z" fill="#E58A4A"/><circle cx="74.5" cy="38.4" r="2.6" fill="#E58A4A"/><rect x="87.5" y="53.0" width="20.9" height="41.0" rx="8.8" fill="#F4E4C6"/><circle cx="98.0" cy="45.5" r="6.5" fill="#7A4A2B"/><path d="M91.4 43.5 a6.6 5.8 0 0 1 13.2 0z" fill="#F4E4C6"/><rect x="108.2" y="47.6" width="23.6" height="46.4" rx="9.9" fill="#5E9C8A"/><circle cx="120.0" cy="39.3" r="7.3" fill="#94623C"/><path d="M112.3 37.7 a7.7 7.0 0 0 1 15.4 0 z" fill="#E58A4A"/><circle cx="127.0" cy="34.6" r="2.8" fill="#E58A4A"/><rect x="133.8" y="49.9" width="22.4" height="44.1" rx="9.4" fill="#4E8BB5"/><circle cx="145.0" cy="42.0" r="7.0" fill="#A66A3F"/><ellipse cx="145.0" cy="38.8" rx="12.2" ry="2.6" fill="#D8B56A"/><path d="M138.7 38.8 a6.3 5.6 0 0 1 12.5 0z" fill="#D8B56A"/><rect x="237.4" y="52.2" width="21.3" height="41.8" rx="8.9" fill="#E8650F"/><circle cx="248.0" cy="44.6" r="6.6" fill="#B97B4A"/><ellipse cx="248.0" cy="36.7" rx="12.6" ry="3.6" fill="#B9854A"/><path d="M238.1 35.0 a9.9 8.3 0 0 1 19.8 0z" fill="#F8E27A"/><rect x="253.0" y="46.9" width="23.9" height="47.1" rx="10.1" fill="#D9A21B"/><circle cx="265.0" cy="38.4" r="7.4" fill="#8D5A36"/><path d="M257.2 36.8 a7.8 7.1 0 0 1 15.6 0 z" fill="#E58A4A"/><circle cx="272.1" cy="33.6" r="2.8" fill="#E58A4A"/><rect x="283.6" y="49.2" width="22.8" height="44.8" rx="9.6" fill="#F4E4C6"/><circle cx="295.0" cy="41.1" r="7.1" fill="#7A4A2B"/><path d="M287.8 39.0 a7.2 6.4 0 0 1 14.4 0z" fill="#F4E4C6"/><rect x="307.2" y="51.5" width="21.7" height="42.5" rx="9.1" fill="#5E9C8A"/><circle cx="318.0" cy="43.7" r="6.7" fill="#94623C"/><path d="M310.9 42.2 a7.1 6.4 0 0 1 14.1 0 z" fill="#E58A4A"/><circle cx="324.4" cy="39.4" r="2.6" fill="#E58A4A"/><rect x="338.7" y="53.7" width="20.5" height="40.3" rx="8.6" fill="#4E8BB5"/><circle cx="349.0" cy="46.4" r="6.4" fill="#A66A3F"/><ellipse cx="349.0" cy="43.5" rx="11.2" ry="2.4" fill="#D8B56A"/><path d="M343.3 43.5 a5.7 5.1 0 0 1 11.5 0z" fill="#D8B56A"/><rect x="360.4" y="48.4" width="23.2" height="45.6" rx="9.7" fill="#E8650F"/><circle cx="372.0" cy="40.2" r="7.2" fill="#B97B4A"/><ellipse cx="372.0" cy="31.6" rx="13.7" ry="4.0" fill="#B9854A"/><path d="M361.2 29.8 a10.8 9.0 0 0 1 21.6 0z" fill="#F4CFA0"/></g><rect x="134.7" y="43.5" width="26.6" height="52.5" rx="11.2" fill="#E8650F"/><circle cx="148.0" cy="34.3" r="8.3" fill="#B97B4A"/><path d="M139.6 31.8 a8.4 7.4 0 0 1 16.9 0z" fill="#F4E4C6"/><rect x="231.1" y="45.0" width="25.8" height="51.0" rx="10.9" fill="#7FA05B"/><circle cx="244.0" cy="36.0" r="8.0" fill="#94623C"/><path d="M235.6 34.3 a8.4 7.6 0 0 1 16.9 0 z" fill="#F4E4C6"/><circle cx="251.6" cy="30.8" r="3.0" fill="#F4E4C6"/><path d="M157.0 52.5 L179.0 39.5" stroke="#B97B4A" stroke-width="6" stroke-linecap="round"/><path d="M235.0 53.5 L214.0 41.5" stroke="#94623C" stroke-width="6" stroke-linecap="round"/><path d="M180.0 12.5 q-11 1 -11 14 q0 12 11 14 q11 -2 11 -14 q0 -13 -11 -14z" fill="#D9B77A"/><path d="M180.0 13.0 l-6 -6 h12z" fill="#B9854A"/><rect x="174.0" y="13.3" width="12" height="2.4" rx="1.2" fill="#8A6038"/><g transform="rotate(-12 214.0 26.5)"><rect x="204.0" y="21.0" width="20" height="11" rx="1.8" fill="#BFE0A4"/><rect x="204.0" y="21.0" width="20" height="11" rx="1.8" fill="none" stroke="#5F8F47" stroke-width="1.1"/><circle cx="214.0" cy="26.5" r="3" fill="#5F8F47"/></g><g transform="rotate(7 217.0 31.5)"><rect x="207.0" y="26.0" width="20" height="11" rx="1.8" fill="#E9F2C9"/><rect x="207.0" y="26.0" width="20" height="11" rx="1.8" fill="none" stroke="#5F8F47" stroke-width="1.1"/><circle cx="217.0" cy="31.5" r="3" fill="#5F8F47"/></g><g fill="none" stroke="#F2B544" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M191.0 22.5 h12 m-4 -3.4 l4 3.4 l-4 3.4"/><path d="M203.0 30.5 h-12 m4 -3.4 l-4 3.4 l4 3.4"/></g><rect x="6.7" y="43.5" width="26.6" height="52.5" rx="11.2" fill="#B5527A"/><circle cx="20.0" cy="34.3" r="8.3" fill="#A66A3F"/><ellipse cx="20.0" cy="24.3" rx="15.7" ry="4.5" fill="#B9854A"/><path d="M7.6 22.3 a12.4 10.3 0 0 1 24.8 0z" fill="#D3E0B0"/><rect x="40.2" y="49.6" width="23.6" height="46.4" rx="9.9" fill="#C4472F"/><circle cx="52.0" cy="41.3" r="7.3" fill="#B97B4A"/><path d="M44.3 39.7 a7.7 7.0 0 0 1 15.4 0 z" fill="#F4E4C6"/><circle cx="59.0" cy="36.6" r="2.8" fill="#F4E4C6"/><rect x="327.5" y="46.6" width="25.1" height="49.4" rx="10.5" fill="#D9A21B"/><circle cx="340.0" cy="37.8" r="7.8" fill="#8D5A36"/><ellipse cx="340.0" cy="34.3" rx="13.6" ry="3.0" fill="#D8B56A"/><path d="M333.0 34.3 a7.0 6.2 0 0 1 14.0 0z" fill="#D8B56A"/><rect x="357.3" y="42.0" width="27.4" height="54.0" rx="11.5" fill="#5E9C8A"/><circle cx="371.0" cy="32.5" r="8.5" fill="#94623C"/><path d="M362.3 29.9 a8.7 7.6 0 0 1 17.3 0z" fill="#F4E4C6"/><rect y="62" width="390" height="22" fill="url(#mkfs)"/></svg>';
+
+  /* =====================================================================
+     5.0.1 · MARCHÉ — mode RÉEL : compte du Marché, échanges avec le serveur, stockage des photos.
+     Actif seulement si config.js donne FCN_WEB.mk = {url, anon} (adresse et clé PUBLIQUE du projet Supabase du Marché).
+     Sans cette configuration, ce fichier ne sert à rien : l'application reste en mode essai.
+     Aucune clé secrète ici. La protection vient des comptes et des règles de la base (voir supabase/marche/*.sql).
+     Rien du Marché (membres, annonces, numéros) n'est gardé dans le téléphone, sauf la session de connexion.
+     ===================================================================== */
+  var MKR={st:'init',sess:null,mode:'in',mail:'',info:'',busy:false,hy:false,err:'',t:0,chg:false,rp:null,purging:false,blobs:{}};
+  var MK_SK='fcn.mk.sess.1';
+  var MK_ERR={
+    net:'Pas de connexion. Vérifiez votre réseau et réessayez.',
+    auth:'Votre session du Marché a expiré. Reconnectez-vous.',
+    terms:'Acceptez d\'abord les conditions du marché.',
+    name:'Indiquez votre nom affiché (2 caractères au moins).',
+    zone:'Choisissez votre département et votre commune.',
+    limit_active:'Limite atteinte : '+MK_LIM.active+' annonces actives. Retirez-en une.',
+    limit_day:'Limite atteinte : '+MK_LIM.perDay+' publications par jour.',
+    limit_contacts:'Limite atteinte : '+MK_LIM.contacts+' contacts par jour.',
+    locked:'Réservé aux membres vérifiés.',
+    dup:'Vous avez déjà signalé cet élément.',
+    forbidden:'Action non autorisée.',
+    notfound:'Élément introuvable (peut-être déjà supprimé).',
+    bad_category:'Choisissez votre catégorie.',
+    bad_answers:'Vérifiez les réponses du formulaire.',
+    bad_phone:'Numéro de téléphone invalide (8 à 15 chiffres).',
+    bad_ad:'Vérifiez les informations de l\'annonce (quantité, prix, date).',
+    bad_file:'Photo refusée. Choisissez-en une autre.',
+    too_big:'Photo trop lourde. Choisissez-en une autre.',
+    invalid_credentials:'Adresse e-mail ou mot de passe incorrect.',
+    user_already_exists:'Cette adresse a déjà un compte : connectez-vous.',
+    email_exists:'Cette adresse a déjà un compte : connectez-vous.',
+    weak_password:'Mot de passe trop faible : 8 caractères au moins.',
+    email_not_confirmed:'Confirmez d\'abord votre adresse : ouvrez l\'e-mail reçu, puis connectez-vous.',
+    over_request_rate_limit:'Trop de tentatives. Patientez quelques minutes.',
+    over_email_send_rate_limit:'Trop d\'e-mails envoyés. Patientez quelques minutes.',
+    signup_disabled:'La création de compte est fermée pour le moment.',
+    validation_failed:'Adresse e-mail invalide.'
+  };
+  function mkMsg(e){var c=(e&&e.message)||''; return MK_ERR[c]||('Le serveur a refusé la demande ('+String(c).slice(0,40)+'). Réessayez.')}
+  function mkRnd(){var a=new Uint8Array(12); try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<a.length;i++) a[i]=Math.floor(Math.random()*256)} return [].map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+  function mkBlob(d){var p=String(d).split(','),m=/^data:([^;,]+)/.exec(p[0]),b=atob(p[1]||''),n=b.length,u=new Uint8Array(n); for(var i=0;i<n;i++) u[i]=b.charCodeAt(i); return new Blob([u],{type:m?m[1]:'image/jpeg'})}
+  function mkTs(s){var n=s?new Date(s).getTime():0; return isFinite(n)?n:0}
+  function mkPhBase(){return MKC.url+'/storage/v1/object/public/mk-photos/'}
+  function mkPhUrl(p){return mkPhBase()+p}
+  function mkPhPath(u){var b=mkPhBase(); return String(u).indexOf(b)===0?String(u).slice(b.length):''}
+
+  /* ---------- session de connexion (propre au Marché) ---------- */
+  function mkSessLoad(){try{var s=JSON.parse(localStorage.getItem(MK_SK)||'null'); if(s&&s.access_token&&s.refresh_token&&s.uid) MKR.sess=s}catch(e){}}
+  function mkSessSet(s){MKR.sess=s||null; try{if(s) localStorage.setItem(MK_SK,JSON.stringify(s)); else localStorage.removeItem(MK_SK)}catch(e){}}
+  function mkSessFrom(d,mail){return {access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||(Math.floor(Date.now()/1000)+(d.expires_in||3600)),uid:(d.user&&d.user.id)||'',email:(d.user&&d.user.email)||mail||''}}
+  function mkLogoutLocal(){
+    mkSessSet(null); MKD=mkBlank(); MKR.st='out'; MKR.chg=false; MKR.err=''; MKR.t=0;
+    for(var k in MKREV) delete MKREV[k]; for(var j in MKTEL) delete MKTEL[j];
+    Object.keys(MKR.blobs).forEach(function(p){try{URL.revokeObjectURL(MKR.blobs[p])}catch(e){}}); MKR.blobs={};
+    MKS.form=null; MKS.vf=null; MKS.jf=null; MKS.jk=''; MKS.stack=[]; MKS.v='list'; MKS.id='';
+  }
+  function mkLogout(){
+    var tok=MKR.sess&&MKR.sess.access_token;
+    if(tok){try{fetch(MKC.url+'/auth/v1/logout',{method:'POST',headers:mkHdr(tok)}).catch(function(){})}catch(e){}}
+    mkLogoutLocal();
+  }
+
+  /* ---------- requêtes ---------- */
+  function mkHdr(tok,x){
+    var h={apikey:MKC.anon};
+    if(tok) h.Authorization='Bearer '+tok; else if(/^eyJ/.test(MKC.anon)) h.Authorization='Bearer '+MKC.anon;
+    if(x) for(var k in x) h[k]=x[k];
+    return h;
+  }
+  function mkCode(d,st){
+    if(d&&typeof d==='object'){
+      if(typeof d.message==='string'&&/^[a-z_]{2,24}$/.test(d.message)) return d.message;
+      if(typeof d.error_code==='string'&&d.error_code) return d.error_code;
+      var tx=String(d.msg||d.message||d.error_description||d.error||'').toLowerCase();
+      if(/invalid login|invalid_grant/.test(tx)) return 'invalid_credentials';
+      if(/already (been )?registered|already exists/.test(tx)) return 'user_already_exists';
+      if(/not confirmed/.test(tx)) return 'email_not_confirmed';
+      if(/password/.test(tx)&&/(least|short|weak)/.test(tx)) return 'weak_password';
+      if(/rate limit|too many/.test(tx)) return 'over_request_rate_limit';
+    }
+    if(st===413) return 'too_big';
+    return 'http_'+st;
+  }
+  function mkRefresh(){
+    if(MKR.rp) return MKR.rp;
+    var s=MKR.sess; if(!s) return Promise.reject(new Error('auth'));
+    MKR.rp=fetch(MKC.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:mkHdr(null,{'Content-Type':'application/json'}),body:JSON.stringify({refresh_token:s.refresh_token})}).then(function(r){
+      return r.text().then(function(tx){
+        var d=null; try{d=JSON.parse(tx)}catch(e){}
+        if(r.ok&&d&&d.access_token){mkSessSet(mkSessFrom(d,s.email)); return}
+        if(r.status>=400&&r.status<500){mkLogoutLocal(); throw new Error('auth')}
+        throw new Error('net');
+      });
+    },function(){throw new Error('net')}).then(function(x){MKR.rp=null; return x},function(e){MKR.rp=null; throw e});
+    return MKR.rp;
+  }
+  /* o : anon (sans session), raw (corps brut), type (type du corps brut), blob (réponse en fichier), ms (délai maximum) */
+  function mkReq(method,path,body,o){
+    o=o||{};
+    if(typeof navigator!=='undefined'&&navigator.onLine===false) return Promise.reject(new Error('net'));
+    var pre=(!o.anon&&MKR.sess&&MKR.sess.expires_at-60<Date.now()/1000)?mkRefresh():Promise.resolve();
+    return pre.then(function(){
+      var tok=(!o.anon&&MKR.sess)?MKR.sess.access_token:'',ac=window.AbortController?new AbortController():null,
+          to=ac?setTimeout(function(){ac.abort()},o.ms||30000):0,
+          h=mkHdr(tok,o.raw?{'Content-Type':o.type||'application/octet-stream'}:(body==null?null:{'Content-Type':'application/json'}));
+      return fetch(MKC.url+path,{method:method,headers:h,body:body==null?undefined:(o.raw?body:JSON.stringify(body)),signal:ac?ac.signal:undefined}).then(function(r){
+        if(r.status===401&&tok&&!o.again){clearTimeout(to); o.again=1; return mkRefresh().then(function(){return mkReq(method,path,body,o)})}
+        if(o.blob&&r.ok) return r.blob().then(function(x){clearTimeout(to); return x});
+        return r.text().then(function(tx){
+          clearTimeout(to);
+          var d=null; try{d=tx?JSON.parse(tx):null}catch(e){d=null}
+          if(!r.ok){var er=new Error(mkCode(d,r.status)); er.status=r.status; throw er}
+          return d;
+        });
+      },function(){clearTimeout(to); throw new Error('net')});
+    });
+  }
+  function mkRpc(name,args){return mkReq('POST','/rest/v1/rpc/'+name,args||{})}
+
+  /* ---------- connexion et création de compte ---------- */
+  function mkAuth(kind,mail,pw){
+    var p=kind==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';
+    return mkReq('POST',p,{email:mail,password:pw},{anon:true}).then(function(d){
+      if(d&&d.access_token){mkSessSet(mkSessFrom(d,mail)); return 'ok'}
+      return 'confirm';
+    });
+  }
+
+  /* ---------- lecture des données du serveur ---------- */
+  function mkUserRow(r){
+    return {id:r.id,name:r.name,kinds:[r.kind],dept:r.dept,commune:r.commune,quartier:r.quartier||'',prods:r.prods||[],det:r.det||{},bio:r.bio||'',
+      verified:!!r.verified,vAt:mkTs(r.verified_at),vType:r.verified_doc||'',
+      avail:(r.avail_until&&mkTs(r.avail_until)>Date.now())?{place:r.avail_place||'',until:mkTs(r.avail_until)}:null,
+      tel:'',wa:'',created:mkTs(r.created_at),approved:r.approved!==false,ask:false,refused:false,suspended:r.status==='suspended',vdoc:null};
+  }
+  function mkAdRow(r,uid){
+    return {id:r.id,by:r.owner===uid?'me':r.owner,kind:r.kind,prod:r.prod,qty:r.qty,price:r.price,dept:r.dept,commune:r.commune,quartier:r.quartier||'',
+      avail:mkTs(r.avail+'T12:00:00'),notes:r.notes||'',ph:(r.ph||[]).map(mkPhUrl),status:r.status,created:mkTs(r.created_at),exp:mkTs(r.expires_at),
+      hidden:!!r.hidden,rep:[],note:r.note||''};
+  }
+  function mkApply(me,ms,as,bl,q){
+    var D=mkBlank(),uid=me.uid,M=me.member,m=D.me,users=[];
+    D.role=me.is_admin?'admin':'member';
+    if(M){
+      m.joined=true; m.name=M.name; m.kinds=[M.kind]; m.dept=M.dept; m.commune=M.commune; m.quartier=M.quartier||''; m.prods=M.prods||[]; m.det=M.det||{}; m.bio=M.bio||'';
+      m.wa=m.tel=me.phone||''; m.verified=m.vOk=!!M.verified; m.vAt=mkTs(M.verified_at); m.vType=M.verified_doc||'';
+      m.avail=(M.avail_until&&mkTs(M.avail_until)>Date.now())?{place:M.avail_place||'',until:mkTs(M.avail_until)}:null;
+      m.pubN=M.pub_total||0; m.suspended=M.status==='suspended';
+      D.terms=M.terms_at?{v:M.terms_v,at:mkTs(M.terms_at)}:null;
+    }
+    var vr=me.verif; if(vr){m.ask=vr.status==='pending'; m.refused=vr.status==='refused'; if(m.ask) m.vdoc={pending:true}}
+    D.pub={d:mkToday(),n:+me.pub_today||0}; D.clog={d:mkToday(),n:+me.contacts_today||0};
+    (ms||[]).forEach(function(r){if(r.id!==uid) users.push(mkUserRow(r))});
+    D.users=users;
+    (as||[]).forEach(function(r){D.ann.push(mkAdRow(r,uid))});
+    (bl||[]).forEach(function(x){D.blocked.push(x.id); D.blockedN[x.id]=x.name});
+    if(q){
+      (q.ads||[]).forEach(function(r){var a=mkAdRow(r,uid); D.adm.ads.push(a); if(!D.ann.some(function(x){return x.id===a.id})) D.ann.push(a)});
+      D.reports=(q.reports||[]).map(function(r){return {id:r.id,ann:r.ad||'',user:r.target,by:r.reporter,why:r.why,at:+r.at||0,state:'open'}});
+      D.reports.forEach(function(r){var a=r.ann?D.ann.filter(function(x){return x.id===r.ann})[0]:null; if(a&&a.rep.indexOf(r.by)<0) a.rep.push(r.by)});
+      (q.verifs||[]).forEach(function(v){var u=users.filter(function(x){return x.id===v.member})[0]; if(u){u.ask=true; u.vdoc={vid:v.id,type:v.type,num:v.num||'',name:v.name||'',dob:v.dob||'',face:v.face||'',card:v.card||'',at:+v.at||0}}});
+    }
+    MKD=D;
+  }
+  function mkHydrate(){
+    return mkRpc('mk_me').then(function(me){
+      return Promise.all([
+        mkReq('GET','/rest/v1/mk_members?select=*&order=created_at.desc&limit=1000'),
+        mkReq('GET','/rest/v1/mk_ads?select=*&order=created_at.desc&limit=500'),
+        mkRpc('mk_my_blocks'),
+        me.is_admin?mkRpc('mk_admin_queue'):Promise.resolve(null)
+      ]).then(function(R){mkApply(me,R[0],R[1],R[2],R[3])});
+    });
+  }
+
+  /* ---------- affichage : état de la page et mise à jour discrète ---------- */
+  function mkRepage(){if(!pg.hidden&&pg.dataset.k==='mk') repage('mk')}
+  function mkSoft(){
+    if(pg.hidden||pg.dataset.k!=='mk'||MKR.st!=='ok'||!MKR.sess) return;
+    var v=MKS.v,r=$('#mkRes');
+    if(v==='list'&&r) r.innerHTML=mkResHTML();
+    else if(v==='prest'&&r) r.innerHTML=mkProvResHTML();
+    else if(v==='mine'||v==='adm'||v==='ad'||v==='pr') repage('mk');
+  }
+  function mkBoot(force){
+    if(!MKR.sess){MKR.st='out'; mkRepage(); return}
+    if(MKR.hy) return;
+    if(MKR.st==='ok'&&!force&&Date.now()-MKR.t<30000) return;
+    var first=MKR.st!=='ok'; if(first){MKR.st='load'; mkRepage()}
+    MKR.hy=true;
+    mkHydrate().then(function(){
+      MKR.hy=false; MKR.st='ok'; MKR.t=Date.now();
+      if(first||force) mkRepage(); else mkSoft();
+      mkPurgeRetry();
+    },function(e){
+      MKR.hy=false;
+      if(e&&e.message==='auth'){mkRepage(); return}
+      if(MKR.st==='ok'){toast(mkMsg(e)); return}
+      MKR.st='err'; MKR.err=mkMsg(e); mkRepage();
+    });
+  }
+  /* une action de l'utilisateur : bouton bloqué pendant l'envoi, données relues ensuite, puis suite à donner */
+  function mkRun(btn,work,done){
+    if(MKR.busy) return;
+    MKR.busy=true; if(btn) btn.disabled=true;
+    var fin=function(){MKR.busy=false; if(btn) btn.disabled=false};
+    work().then(function(r){
+      return mkHydrate().then(function(){MKR.t=Date.now()},function(){}).then(function(){fin(); if(done){try{done(r)}catch(e){}}});
+    },function(e){fin(); toast(mkMsg(e)); if(e&&e.message==='auth') mkRepage()});
+  }
+
+  /* ---------- fichiers : photos d'annonces (public) et pièces d'identité (privé) ---------- */
+  function mkUp(bucket,dataUrl){
+    var path=MKR.sess.uid+'/'+mkRnd()+'.jpg';
+    return mkReq('POST','/storage/v1/object/'+bucket+'/'+path,mkBlob(dataUrl),{raw:1,type:'image/jpeg',ms:90000}).then(function(){return path});
+  }
+  function mkStoreDel(bucket,paths){
+    if(!paths||!paths.length) return Promise.resolve();
+    return mkReq('DELETE','/storage/v1/object/'+bucket,{prefixes:paths});
+  }
+  /* fichiers restant à supprimer (pièces d'une demande remplacée, compte supprimé, etc.) : repris à chaque ouverture */
+  function mkPurgeRetry(){
+    if(MKR.purging) return; MKR.purging=true;
+    mkRpc('mk_purge_list').then(function(L){
+      L=L||[]; if(!L.length) return;
+      var by={}; L.forEach(function(x){(by[x.bucket]=by[x.bucket]||[]).push(x.path)});
+      return Promise.all(Object.keys(by).map(function(b){return mkStoreDel(b,by[b]).then(function(){return by[b]})})).then(function(R){
+        var all=[]; R.forEach(function(a){all=all.concat(a)}); return mkRpc('mk_purge_done',{p_paths:all});
+      });
+    }).then(function(){MKR.purging=false},function(){MKR.purging=false});
+  }
+  /* pièces d'identité : seule l'équipe les voit ; elles sont lues avec son compte et affichées sans être gardées */
+  function mkLoadPieces(){
+    [].forEach.call(document.querySelectorAll('#pg img[data-sp]'),function(im){
+      var p=im.getAttribute('data-sp'); if(!p||im.getAttribute('src')) return;
+      if(MKR.blobs[p]){im.src=MKR.blobs[p]; return}
+      mkReq('GET','/storage/v1/object/authenticated/mk-pieces/'+p,null,{blob:1,ms:60000}).then(function(bl){
+        var u=URL.createObjectURL(bl); MKR.blobs[p]=u; if(im.isConnected) im.src=u;
+      },function(){im.alt='Image indisponible'});
+    });
+  }
+  function mkBlobFree(paths){(paths||[]).forEach(function(p){if(MKR.blobs[p]){try{URL.revokeObjectURL(MKR.blobs[p])}catch(e){} delete MKR.blobs[p]}})}
+
+  /* ---------- écrans de compte ---------- */
+  function mkAcctBar(){
+    return '<p class="ob-hint mk-acct">Compte du Marché : <b>'+esc(MKR.sess?MKR.sess.email:'')+'</b> · <button class="link" type="button" data-mk="logout">Se déconnecter</button></p>';
+  }
+  function mkAuthHTML(){
+    var up=MKR.mode==='up';
+    return '<div class="sheet-in">'+mkHero()+
+      '<section class="sbox"><h3 class="sec">'+(up?'Créer mon compte du Marché':'Me connecter au Marché')+'</h3>'+
+      mkNote('Le Marché a son propre compte, séparé de celui de la pesée. Vos pesées, vos fournisseurs et votre caisse ne lui sont jamais transmis.')+
+      '<label class="srow"><span style="flex:1 1 100%">Adresse e-mail</span><input class="txt-in" id="mkaMail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" value="'+esc(MKR.mail)+'"></label>'+
+      '<label class="srow"><span style="flex:1 1 100%">Mot de passe'+(up?' (8 caractères au moins)':'')+'</span><input class="txt-in" id="mkaPw" type="password" autocomplete="'+(up?'new-password':'current-password')+'"></label>'+
+      (MKR.info?'<p class="mk-warn">'+esc(MKR.info)+'</p>':'')+
+      '<button class="btn primary" type="button" data-mk="auth">'+(up?'Créer mon compte':'Me connecter')+'</button>'+
+      '<button class="link" type="button" data-mk="authmode">'+(up?'J\'ai déjà un compte : me connecter':'Je n\'ai pas de compte : en créer un')+'</button></section></div>';
+  }
+  function mkLoadHTML(){return '<div class="sheet-in">'+mkHero()+mkEmpty('Chargement du Marché…')+'</div>'}
+  function mkErrHTML(){return '<div class="sheet-in">'+mkHero()+mkEmpty(MKR.err||MK_ERR.net,'<button class="btn primary" type="button" data-mk="retry">Réessayer</button><button class="link" type="button" data-mk="logout">Se déconnecter</button>')+'</div>'}
+  /* renvoie l'écran à montrer tant que la personne n'est pas connectée et chargée ; '' = tout est prêt */
+  function mkRealGate(){
+    if(!MKR.sess) return mkAuthHTML();
+    if(MKR.st==='err') return mkErrHTML();
+    if(MKR.st!=='ok') return mkLoadHTML();
+    return '';
+  }
+  function mkAuthRead(){
+    var g=function(i){var e=document.getElementById(i); return e?e.value:null},v;
+    if((v=g('mkaMail'))!==null) MKR.mail=v.trim();
+    return g('mkaPw')||'';
+  }
+  function mkAuthGo(btn){
+    var pw=mkAuthRead(),up=MKR.mode==='up';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(MKR.mail)){toast('Indiquez une adresse e-mail valide.'); return}
+    if(!pw){toast('Indiquez votre mot de passe.'); return}
+    if(up&&pw.length<8){toast(MK_ERR.weak_password); return}
+    if(MKR.busy) return; MKR.busy=true; if(btn) btn.disabled=true;
+    mkAuth(up?'up':'in',MKR.mail,pw).then(function(r){
+      MKR.busy=false; if(btn) btn.disabled=false;
+      if(r==='ok'){MKR.info=''; MKR.st='load'; mkRepage(); mkBoot(true)}
+      else {MKR.mode='in'; MKR.info='Un e-mail de confirmation a été envoyé à '+MKR.mail+'. Ouvrez-le, puis connectez-vous ici. (Si cette adresse a déjà un compte, connectez-vous directement.)'; mkRepage()}
+    },function(e){MKR.busy=false; if(btn) btn.disabled=false; toast(mkMsg(e))});
+  }
+
+  /* ---------- actions du Marché en mode réel (appelées depuis les écrans) ---------- */
+  function mkSaveMemberArgs(name,phone,K,dept,commune,quartier,bio,prods,det){
+    return {p_name:name,p_phone:phone,p_kind:K,p_dept:dept,p_commune:commune,p_quartier:quartier||'',p_bio:bio||'',p_prods:prods||[],p_det:det||{}};
+  }
+  function mkJoinSend(btn,K,name,wa,dept,commune,R){
+    var q=(MKD.me&&MKD.me.quartier)||'',bio=(MKD.me&&MKD.me.bio)||'',wasChg=MKR.chg;
+    mkRun(btn,function(){return mkRpc('mk_save_member',mkSaveMemberArgs(name,wa,K,dept,commune,q,bio,R.prods,R.det))},function(){
+      MKR.chg=false; MKS.jk=''; MKS.jf=null;
+      toast(wasChg?'Catégorie modifiée.':'Bienvenue sur le Marché.'); mkRepage(); pg.scrollTop=0;
+    });
+  }
+  function mkSaveProfSend(btn){
+    var m=MKD.me,K=mkCatOf(m);
+    mkRun(btn,function(){return mkRpc('mk_save_member',mkSaveMemberArgs(m.name,m.wa,K,m.dept,m.commune,m.quartier,m.bio,m.prods,m.det))},function(){toast('Profil enregistré.'); mkRepage()});
+  }
+  function mkPublishSend(btn,F,qty,price){
+    var old=F.id?((mkAd(F.id)||{}).ph||[]).map(mkPhPath).filter(Boolean):[],keep=[],up=[];
+    mkRun(btn,function(){
+      return F.ph.reduce(function(p,x){return p.then(function(){
+        var pp=mkPhPath(x); if(pp){keep.push(pp); return}
+        return mkUp('mk-photos',x).then(function(path){keep.push(path); up.push(path)});
+      })},Promise.resolve()).then(function(){
+        return mkRpc('mk_save_ad',{p_id:F.id||null,p_kind:F.kind,p_prod:F.prod,p_qty:qty,p_price:price>0?price:null,p_quartier:String(F.quartier||'').trim(),p_avail:F.avail||isoToday(),p_notes:String(F.notes||'').trim(),p_ph:keep});
+      }).then(function(a){
+        var gone=old.filter(function(x){return keep.indexOf(x)<0}); if(gone.length) mkStoreDel('mk-photos',gone).catch(function(){});
+        return a;
+      },function(e){if(up.length) mkStoreDel('mk-photos',up).catch(function(){}); throw e});
+    },function(a){
+      MKS.form=null; MKS.stack=[]; MKS.v='mine'; MKS.id='';
+      toast(a&&a.status==='pending'?'Annonce enregistrée : en attente de validation.':'Annonce publiée.'); mkRepage();
+    });
+  }
+  function mkRenewSend(btn,id){
+    mkRun(btn,function(){return mkRpc('mk_renew_ad',{p_id:id})},function(a){toast(a&&a.status==='pending'?'Renouvelée : en attente de validation.':'Annonce renouvelée pour '+MK_LIM.days+' jours.'); mkRepage()});
+  }
+  function mkWithdrawSend(btn,id){
+    mkRun(btn,function(){return mkRpc('mk_withdraw_ad',{p_id:id})},function(){toast('Annonce retirée.'); mkRepage()});
+  }
+  function mkRevealSend(btn,id){
+    mkRun(btn,function(){return mkRpc('mk_contact',{p_target:id}).then(function(ph){
+      if(!ph) throw new Error('notfound');
+      MKTEL[id]=String(ph); MKREV[id]=true; return ph;
+    })},function(){mkRepage()});
+  }
+  /* l'équipe : fonction séparée (pas de profil de membre exigé, pas de limite de 20/jour), chaque affichage est enregistré par la base */
+  function mkTeamRevealSend(btn,id,kind){
+    mkRun(btn,function(){return mkRpc('mk_team_contact',{p_target:id,p_kind:kind||'rep'}).then(function(ph){
+      if(!ph) throw new Error('notfound');
+      MKTEL[id]=String(ph); MKREV[id]=true; return ph;
+    })},function(){mkRepage()});
+  }
+  function mkReportSend(annId,userId,why){
+    mkRun(null,function(){return mkRpc('mk_report',{p_ad:annId||null,p_target:userId,p_why:why})},function(r){
+      toast(r==='hidden'?'Merci. Trois signalements : l\'annonce est masquée en attendant la décision de l\'équipe Faysal Interconnex.':'Merci. L\'équipe Faysal Interconnex va examiner ce signalement.'); mkRepage();
+    });
+  }
+  function mkBlockSend(btn,id){
+    mkRun(btn,function(){return mkRpc('mk_block',{p_target:id})},function(){
+      toast('Personne bloquée. Ses annonces ne s\'affichent plus.',{label:'Annuler',fn:function(){mkUnblockSend(null,id)}});
+      MKS.stack=[]; MKS.v='list'; MKS.id=''; mkRepage();
+    });
+  }
+  function mkUnblockSend(btn,id){mkRun(btn,function(){return mkRpc('mk_unblock',{p_target:id})},function(){mkRepage()})}
+  function mkTermsSend(btn){
+    mkRun(btn,function(){return mkRpc('mk_accept_terms',{p_v:MK_TERMS_V})},function(){toast('Conditions acceptées.'); if(MKS.form&&MKS.stack.length) mkBack(); else mkRepage()});
+  }
+  function mkAvailSend(place,hours){mkRun(null,function(){return mkRpc('mk_set_avail',{p_place:place,p_hours:hours})},function(){mkRepage()})}
+  function mkUnavailSend(btn){mkRun(btn,function(){return mkRpc('mk_clear_avail')},function(){mkRepage()})}
+  /* suppression des fichiers puis de leur ligne dans la file ; ce qui échoue sera repris plus tard */
+  function mkPurgeNow(bucket,paths){
+    paths=(paths||[]).filter(Boolean); if(!paths.length) return Promise.resolve();
+    return mkStoreDel(bucket,paths).then(function(){return mkRpc('mk_purge_done',{p_paths:paths})}).then(null,function(){});
+  }
+  function mkVerifSend(btn,VF){
+    var fp=null,cp=null;
+    mkRun(btn,function(){
+      return mkUp('mk-pieces',VF.face).then(function(p){fp=p; return mkUp('mk-pieces',VF.card)}).then(function(p){
+        cp=p; return mkRpc('mk_verif_send',{p_type:VF.type,p_num:String(VF.num).trim(),p_name:String(VF.name).trim(),p_dob:VF.dob,p_face:fp,p_card:cp});
+      }).then(null,function(e){var x=[fp,cp].filter(Boolean); if(x.length) mkStoreDel('mk-pieces',x).catch(function(){}); throw e});
+    },function(){
+      MKS.vf=null; MKS.stack=[]; MKS.v='prof'; MKS.id='';
+      toast('Demande envoyée à l\'équipe Faysal Interconnex.'); mkRepage(); pg.scrollTop=0; mkPurgeRetry();
+    });
+  }
+  function mkVerifCancel(btn){
+    mkRun(btn,function(){return mkRpc('mk_verif_cancel').then(function(paths){return mkPurgeNow('mk-pieces',paths)})},function(){toast('Demande annulée. Pièces supprimées.'); mkRepage()});
+  }
+  function mkAdmAd(btn,id,ok){
+    mkRun(btn,function(){return mkRpc('mk_admin_decide_ad',{p_id:id,p_ok:ok})},function(){toast(ok?'Annonce approuvée.':'Annonce refusée.'); mkRepage()});
+  }
+  function mkAdmReport(btn,id,act){
+    mkRun(btn,function(){return mkRpc('mk_admin_report',{p_id:id,p_action:act})},function(){
+      toast(act==='hide'?'Annonce masquée.':act==='suspend'?'Membre suspendu : ses annonces disparaissent.':'Signalement classé.'); mkRepage();
+    });
+  }
+  function mkAdmVerif(btn,userId,ok){
+    var u=mkUser(userId),d=u&&u.vdoc; if(!d||!d.vid) return;
+    mkRun(btn,function(){return mkRpc('mk_admin_decide_verif',{p_id:d.vid,p_ok:ok}).then(function(paths){mkBlobFree(paths); return mkPurgeNow('mk-pieces',paths)})},
+      function(){toast(ok?'Profil vérifié. Pièces supprimées.':'Demande refusée. Pièces supprimées.'); mkRepage()});
+  }
+  /* suppression du compte : le serveur efface le profil, les annonces, les blocages et les demandes ; les fichiers suivent */
+  function mkDeleteAcct(btn){
+    if(MKR.busy) return; MKR.busy=true; if(btn) btn.disabled=true;
+    mkRpc('mk_delete_me').then(function(paths){
+      paths=(paths||[]).filter(Boolean);
+      return mkStoreDel('mk-pieces',paths).then(function(){return mkStoreDel('mk-photos',paths)}).then(function(){return mkRpc('mk_purge_done',{p_paths:paths})}).then(null,function(){});
+    }).then(function(){
+      MKR.busy=false; mkLogout(); toast('Compte du Marché supprimé.'); mkRepage();
+    },function(e){MKR.busy=false; if(btn) btn.disabled=false; toast(mkMsg(e))});
+  }
+
+  /* ---------- liaison avec les écrans (14-marche-ecrans.js) ---------- */
+  function mkRealHTML(){return mkRealGate()}
+  function mkSubmitReal(F,qty,price){mkPublishSend(document.querySelector('#pg [data-mk="submit"]'),F,qty,price)}
+  function mkAcctHTML(){
+    return '<section class="sbox"><h3 class="sec">Compte du Marché</h3><p class="ob-hint">Connecté avec <b>'+esc(MKR.sess?MKR.sess.email:'')+'</b>.</p>'+
+      '<div class="act-row"><button class="btn" type="button" data-mk="logout">Se déconnecter</button><button class="btn" type="button" data-mk="delacct">Supprimer mon compte du Marché</button></div>'+
+      mkNote('La suppression efface votre profil, vos annonces, vos blocages et vos demandes de vérification. Elle ne touche pas vos pesées.')+'</section>';
+  }
+  /* renvoie true quand l'action est prise en charge ici (mode réel) ; sinon l'écran continue comme d'habitude */
+  function mkRemoteClick(a,b,id){
+    var gv,K,R,er,m,VF;
+    switch(a){
+      case 'logout': mkLogout(); mkRepage(); toast('Vous êtes déconnecté du Marché.'); return true;
+      case 'authmode': MKR.mode=MKR.mode==='up'?'in':'up'; MKR.info=''; mkAuthRead(); mkRepage(); return true;
+      case 'auth': mkAuthGo(b); return true;
+      case 'retry': mkBoot(true); return true;
+      case 'refresh': mkBoot(true); toast('Actualisation…'); return true;
+      case 'reset': case 'call': case 'wa': return true;
+      case 'jcancel': MKR.chg=false; MKS.jk=''; MKS.jf=null; repage('mk'); pg.scrollTop=0; return true;
+      case 'join':
+        K=MKS.jk; if(!MK_CAT[K]) return true;
+        gv=function(i){var e=document.getElementById(i); return e?e.value.trim():''};
+        var jn=gv('mkjName'),jw=gv('mkjWa'),jd=gv('mkjDept'),jc=gv('mkjCom');
+        if(!jn){toast('Indiquez votre nom affiché.'); return true}
+        if(jw.replace(/\D/g,'').length<8){toast('Indiquez un numéro valide (au moins 8 chiffres).'); return true}
+        if(!jd||!jc){toast('Choisissez votre département et votre commune.'); return true}
+        R=mkFieldsRead(K,null); er=mkCatCheck(K,R); if(er){toast(er); return true}
+        mkJoinSend(b,K,jn,jw,jd,jc,R); return true;
+      case 'chcat':
+        arm(b,'Confirmer le changement',function(){
+          mkProfRead(); var m0=MKD.me,K0=mkCatOf(m0);
+          MKS.jf={name:m0.name,wa:m0.wa,dept:m0.dept,commune:m0.commune,old:K0?{kind:K0,prods:m0.prods.slice(),det:m0.det}:null};
+          MKS.jk=''; MKR.chg=true; MKS.stack=[]; MKS.v='list'; MKS.id=''; repage('mk'); pg.scrollTop=0;
+        }); return true;
+      case 'saveprof':
+        mkProfRead(); m=MKD.me;
+        if(!m.name){toast('Indiquez votre nom affiché.'); return true}
+        if(!m.dept||!m.commune){toast(MK_ERR.zone); return true}
+        K=mkCatOf(m); er=K?mkCatCheck(K,{prods:m.prods,det:m.det}):''; if(er){toast(er); return true}
+        mkSaveProfSend(b); return true;
+      case 'accept': var ok=$('#mkTermsOk'); if(!ok||!ok.checked){toast('Cochez la case pour accepter.'); return true} mkTermsSend(b); return true;
+      case 'unavail': mkProfRead(); mkUnavailSend(b); return true;
+      case 'reveal': mkRevealSend(b,id); return true;
+      case 'treveal': mkTeamRevealSend(b,id,b.dataset.kind); return true;
+      case 'withdraw': arm(b,'Confirmer le retrait',function(){mkWithdrawSend(b,id)}); return true;
+      case 'renew': mkRenewSend(b,id); return true;
+      case 'vsend':
+        mkVfRead(); VF=MKS.vf; if(!VF) return true;
+        if(!String(VF.num).trim()){toast('Indiquez le numéro de la pièce.'); return true}
+        if(!String(VF.name).trim()){toast('Indiquez votre nom tel qu\'écrit sur la pièce.'); return true}
+        if(!VF.dob){toast('Indiquez votre date de naissance.'); return true}
+        if(!VF.face){toast('Ajoutez la photo de votre visage.'); return true}
+        if(!VF.card){toast('Ajoutez la photo de la pièce.'); return true}
+        if(!VF.ok){toast('Cochez la case pour accepter l\'envoi.'); return true}
+        mkVerifSend(b,VF); return true;
+      case 'vcancel': arm(b,'Confirmer la suppression',function(){mkVerifCancel(b)}); return true;
+      case 'block': arm(b,'Confirmer le blocage',function(){mkBlockSend(b,id)}); return true;
+      case 'unblock': mkProfRead(); mkUnblockSend(b,id); return true;
+      case 'apv': case 'rej': mkAdmAd(b,id,a==='apv'); return true;
+      case 'rhide': case 'rsus': case 'rclose': mkAdmReport(b,id,a==='rhide'?'hide':a==='rsus'?'suspend':'close'); return true;
+      case 'vok': case 'vno': mkAdmVerif(b,id,a==='vok'); return true;
+      case 'delacct': arm(b,'Confirmer la suppression du compte',function(){mkDeleteAcct(b)}); return true;
+    }
+    return false;
+  }
+
+  if(MK_REAL) mkSessLoad();
 
   /* =====================================================================
      5.0.0 · MARCHÉ — écrans (essai). Les données viennent de 13-marche-donnees.js.
@@ -7909,19 +8636,19 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   function mkHero(){
     var m=MKD.me,zone=m.commune?m.commune+' · '+m.dept:'Bénin';
     return '<header class="mk-hero">'+MK_CROWD+'<div class="mk-hero-in"><h2>Marché</h2>'+
-      '<button class="icon-btn" type="button" data-x="closepg" aria-label="'+esc(t('close'))+'">✕</button></div><div class="mk-sub"><p class="mk-zone">'+mkSvg(MK_IC.pin,15)+esc(zone)+'</p><span class="mk-essai">Essai · données fictives</span></div></header>';
+      '<button class="icon-btn" type="button" data-x="closepg" aria-label="'+esc(t('close'))+'">✕</button></div><div class="mk-sub"><p class="mk-zone">'+mkSvg(MK_IC.pin,15)+esc(zone)+'</p>'+(MK_REAL?'':'<span class="mk-essai">Essai · données fictives</span>')+'</div></header>';
   }
   function mkHead(noTabs){
     var tabs=[['list','Annonces'],['prest','Prestataires'],['mine','Mes annonces'],['prof','Mon profil']],cur=MK_TAB[MKS.v]||'list',
         roles=[['member','Membre'],['verified','Membre vérifié'],['admin','Administrateur']],
         rl=roles.filter(function(r){return r[0]===MKD.role})[0][1]+(MKD.role==='member'&&MKD.me.vOk?' (vérifié par l\'équipe)':''),
         nAdm=mkIsAdmin()?mkAdmPending().length+mkAdmReports().length+mkAdmUsers().length:0;
-    return mkHero()+
+    return mkHero()+(MK_REAL?mkAcctBar():
       '<details class="faq mk-demo"><summary>Mode essai · rôle : '+esc(rl)+'</summary>'+
       '<p class="ob-hint">Les annonces, les membres et les numéros sont fictifs. Rien n\'est envoyé et aucun appel ne part. Choisissez un rôle pour tout tester. Ce choix n\'existe que dans l\'essai : en vrai, seul le compte de l\'équipe Faysal Interconnex aura l\'écran d\'administration, et les membres ne le verront jamais.</p>'+
       '<label class="srow"><span style="flex:1 1 100%">Je suis</span><select class="txt-in" id="mkRole">'+mkOpt(roles,MKD.role)+'</select></label>'+
-      '<button class="link" type="button" data-mk="reset">Remettre les données d\'essai à zéro</button></details>'+
-      (noTabs?'':'<nav class="mk-tabs" role="tablist" aria-label="Marché">'+tabs.map(function(x){return '<button type="button" role="tab" class="mk-tab" aria-selected="'+(cur===x[0])+'" data-mk="tab" data-v="'+x[0]+'"><span class="mk-ti">'+mkSvg(MK_IC[x[0]],22)+'</span><span>'+esc(x[1])+'</span></button>'}).join('')+'</nav>'+
+      '<button class="link" type="button" data-mk="reset">Remettre les données d\'essai à zéro</button></details>')+
+      (noTabs?'':'<nav class="mk-tabs" role="tablist" aria-label="Marché">'+(MK_REAL&&mkIsAdmin()&&!MKD.me.joined?tabs.slice(0,2):tabs).map(function(x){return '<button type="button" role="tab" class="mk-tab" aria-selected="'+(cur===x[0])+'" data-mk="tab" data-v="'+x[0]+'"><span class="mk-ti">'+mkSvg(MK_IC[x[0]],22)+'</span><span>'+esc(x[1])+'</span></button>'}).join('')+'</nav>'+
         (mkIsAdmin()?'<button type="button" role="tab" class="mk-adm-bar" aria-selected="'+(cur==='adm')+'" data-mk="tab" data-v="adm">'+mkSvg(MK_IC.adm,20)+'<span>Administration'+(nAdm?' ('+nAdm+')':'')+'</span></button>':''));
   }
 
@@ -7956,7 +8683,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
 
   /* ---------- contact (réservé aux membres vérifiés) ---------- */
   function mkContactHTML(u){
-    if(u.id==='me') return '';
+    if(u.id==='me'||(MK_REAL&&mkIsAdmin()&&!MKD.me.joined)) return '';
     var h='<section class="sbox"><h3 class="sec">Contact</h3>';
     if(!mkIsV()){
       h+=mkNote('Le contact est réservé aux membres vérifiés.')+
@@ -7975,7 +8702,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     return '<details class="faq" open><summary>Règles d\'or</summary><ul class="mk-rules"><li>Ne jamais payer d\'avance à un inconnu.</li><li>Peser et payer le même jour, sur place.</li><li>Préférer les profils vérifiés.</li><li>Signaler toute demande d\'avance ou de frais.</li></ul></details>';
   }
   function mkReportBlockHTML(u,annId){
-    if(u.id==='me') return '';
+    if(u.id==='me'||(MK_REAL&&mkIsAdmin()&&!MKD.me.joined)) return '';
     return '<section class="sbox"><div class="act-row"><button class="btn" type="button" data-mk="report" data-ann="'+esc(annId||'')+'" data-id="'+esc(u.id)+'">Signaler</button>'+
       '<button class="btn" type="button" data-mk="block" data-id="'+esc(u.id)+'">Bloquer</button></div></section>';
   }
@@ -8020,7 +8747,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
   function mkPhHTML(F){
     return F.ph.map(function(p,i){return '<span class="mk-ph"><img alt="Photo '+(i+1)+'" src="'+p+'"><button type="button" class="icon-btn" data-mk="phdel" data-i="'+i+'" aria-label="Retirer la photo">✕</button></span>'}).join('')+
-      (F.ph.length<3?'<button type="button" class="btn mk-phadd" data-mk="phadd">Ajouter une photo ('+F.ph.length+'/3)</button>':'');
+      (F.ph.length<3?'<button type="button" class="btn mk-phadd" data-mk="phcam">Prendre une photo ('+F.ph.length+'/3)</button><button type="button" class="btn mk-phadd" data-mk="phadd">Choisir dans la galerie</button>':'');
   }
   function mkPubHTML(){
     var F=MKS.form||(MKS.form=mkNewForm()),m=MKD.me;
@@ -8039,11 +8766,11 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       mkNote(mkPendingNote())+
       '<div class="act-row"><button class="btn primary" type="button" data-mk="submit">'+(F.id?'Enregistrer':'Publier')+'</button><button class="btn" type="button" data-mk="back">Annuler</button></div></section></div>';
   }
-  function mkShrink(file,cb){
+  function mkShrink(file,cb,max,q){
     var r=new FileReader();
     r.onload=function(){var im=new Image();
-      im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*s)); c.height=Math.max(1,Math.round(im.height*s));
-        c.getContext('2d').drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',.7))};
+      im.onload=function(){var s=Math.min(1,(max||900)/Math.max(im.width,im.height)),c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*s)); c.height=Math.max(1,Math.round(im.height*s));
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',q||.7))};
       im.onerror=function(){cb('')}; im.src=r.result};
     r.onerror=function(){cb('')}; r.readAsDataURL(file);
   }
@@ -8057,6 +8784,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     if(chk==='zone'){toast('Indiquez votre zone (département et commune) dans Mon profil.'); mkGo('prof'); return}
     if(chk==='limit_active'){toast('Limite atteinte : '+MK_LIM.active+' annonces actives. Retirez-en une.'); return}
     if(chk==='limit_day'){toast('Limite atteinte : '+MK_LIM.perDay+' publications par jour.'); return}
+    if(MK_REAL){mkSubmitReal(F,qty,price); return}
     var av=F.avail?new Date(F.avail+'T12:00:00').getTime():Date.now();
     var a=mkPublish({kind:F.kind,prod:F.prod,qty:qty,price:price>0?price:null,dept:m.dept,commune:m.commune,quartier:String(F.quartier||'').trim(),avail:av,notes:String(F.notes||'').trim(),ph:F.ph.slice()},F.id);
     MKS.form=null; MKS.stack=[]; MKS.v='mine'; MKS.id='';
@@ -8098,13 +8826,13 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     var ok=document.getElementById('mkVOk'); if(ok) F.ok=ok.checked;
   }
   function mkVPhHTML(F,w){
-    return (F[w]?'<img alt="" src="'+F[w]+'">':'<span class="hello">Aucune photo</span>')+'<button type="button" class="btn" data-mk="vphoto" data-w="'+w+'">'+(F[w]?'Changer la photo':'Prendre ou choisir la photo')+'</button>';
+    return (F[w]?'<img alt="" src="'+F[w]+'">':'<span class="hello">Aucune photo</span>')+'<div class="act-row"><button type="button" class="btn" data-mk="vcam" data-w="'+w+'">'+(F[w]?'Reprendre la photo':'Prendre la photo')+'</button><button type="button" class="btn" data-mk="vphoto" data-w="'+w+'">Choisir dans la galerie</button></div>';
   }
   function mkVerifFormHTML(){
     var F=MKS.vf||(MKS.vf=mkVfNew());
     return '<div class="sheet-in">'+mkHead()+'<button class="link mk-back" type="button" data-mk="back">← Retour</button>'+
       '<section class="sbox"><h3 class="sec">Vérifier mon identité</h3>'+
-      '<p class="mk-warn">Essai : n\'envoyez pas de vrais documents. Utilisez des informations et des photos fictives.</p>'+
+      (MK_REAL?'':'<p class="mk-warn">Essai : n\'envoyez pas de vrais documents. Utilisez des informations et des photos fictives.</p>')+
       mkNote('Seule l\'équipe Faysal Interconnex voit ces pièces. Elles sont supprimées dès sa décision. Seuls « vérifié », la date et le type de pièce sont conservés.')+
       '<label class="srow"><span style="flex:1 1 100%">Type de pièce</span><select class="txt-in" id="mkVType">'+mkOpt(MK_IDT,F.type)+'</select></label>'+
       '<label class="srow"><span style="flex:1 1 100%">Numéro de la pièce</span><input class="txt-in" id="mkVNum" autocomplete="off" value="'+esc(F.num)+'"></label>'+
@@ -8156,7 +8884,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
 
   /* inscription : d'abord la catégorie, ensuite ses propres questions */
-  function mkGate(){return !MKD.me.joined&&MKD.role!=='admin'}
+  function mkGate(){return (!MKD.me.joined||MKR.chg)&&MKD.role!=='admin'}
   function mkJoinDraft(){
     var g=function(i){var e=document.getElementById(i); return e?e.value.trim():null},F=MKS.jf||(MKS.jf={}),v;
     if((v=g('mkjName'))!==null) F.name=v; if((v=g('mkjWa'))!==null) F.wa=v; if((v=g('mkjDept'))!==null) F.dept=v; if((v=g('mkjCom'))!==null) F.commune=v;
@@ -8168,7 +8896,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     return '<div class="sheet-in">'+mkHead(true)+
       '<section class="sbox"><h3 class="sec">Créer mon profil du Marché</h3>'+
       mkNote('Le Marché a son propre compte, séparé de celui de la pesée. Vos pesées, vos fournisseurs et votre caisse ne lui sont jamais transmis.')+
-      mkNote('Choisissez ce que vous êtes. Chaque catégorie a ses propres questions.')+
+      mkNote('Choisissez ce que vous êtes. Chaque catégorie a ses propres questions.')+(MKR.chg?'<button class="link" type="button" data-mk="jcancel">Annuler : garder ma catégorie</button>':'')+
       grp('Je vends ou j\'achète',['fournisseur','grossiste'])+grp('Je rends un service',['porteur','transitaire','peseur'])+'</section></div>';
   }
   function mkJoinHTML(){
@@ -8207,7 +8935,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
          :mkNote('Dites où vous êtes et pour combien de temps. L\'indication disparaît d\'elle-même. Aucun GPS n\'est utilisé.')+'<button class="btn primary" type="button" data-mk="avail">Je suis disponible maintenant</button>')+'</section>';
     h+=mkVerifHTML();
     h+='<section class="sbox"><h3 class="sec">Conditions du marché</h3>'+(MKD.terms?'<span class="pill ok">Acceptées le '+esc(fdate(MKD.terms.at))+'</span>':mkNote('À accepter avant la première publication.'))+'<button class="btn" type="button" data-mk="terms">Lire les conditions</button></section>';
-    h+='<section class="sbox"><h3 class="sec">Personnes bloquées</h3>'+(MKD.blocked.length?MKD.blocked.map(function(id){var u=mkUser(id); return '<div class="cx-row"><div class="cx-main"><b>'+esc(u?u.name:id)+'</b></div><button class="btn" type="button" data-mk="unblock" data-id="'+esc(id)+'">Débloquer</button></div>'}).join(''):'<p class="ob-hint">Aucune personne bloquée.</p>')+'</section></div>';
+    h+='<section class="sbox"><h3 class="sec">Personnes bloquées</h3>'+(MKD.blocked.length?MKD.blocked.map(function(id){var u=mkUser(id); return '<div class="cx-row"><div class="cx-main"><b>'+esc(u?u.name:(MKD.blockedN[id]||'Membre'))+'</b></div><button class="btn" type="button" data-mk="unblock" data-id="'+esc(id)+'">Débloquer</button></div>'}).join(''):'<p class="ob-hint">Aucune personne bloquée.</p>')+'</section>'+(MK_REAL?mkAcctHTML():'')+'</div>';
     return h;
   }
   function mkProfRead(){
@@ -8225,7 +8953,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       P('Règles d\'or',['Ne jamais payer d\'avance à un inconnu.','Peser et payer le même jour, sur place.','Préférer les profils vérifiés. Signaler toute demande d\'avance ou de frais.','Ne confier ni marchandise ni argent d\'avance à un transitaire inconnu, et demander un reçu. Avec un porteur, convenir du prix avant de commencer et payer sur place.'])+
       P('Contenus et comportements interdits',['Fausses annonces, prix appâts, faux profils, usurpation d\'identité, demande d\'avance ou de frais, insultes, menaces, produits illicites.','Un membre peut être signalé et bloqué. L\'équipe Faysal Interconnex peut masquer une annonce ou suspendre un compte.'])+
       P('Vos données',['Votre nom affiché, votre zone, vos produits et vos annonces sont visibles des membres connectés. Votre numéro n\'est visible que des membres vérifiés, et chaque affichage est enregistré.','Vous pouvez modifier ou supprimer votre profil et vos annonces à tout moment. Pour la vérification, vous envoyez votre photo, votre pièce d\'identité et ses informations : seule l\'équipe Faysal Interconnex les voit, et elles sont supprimées dès sa décision. Seuls « vérifié », la date et le type de pièce sont conservés.'])+
-      '<section class="sbox"><p class="ob-hint">Texte d\'essai, à faire relire par un juriste avant toute publication.</p>'+
+      '<section class="sbox">'+(MK_REAL?'':'<p class="ob-hint">Texte d\'essai, à faire relire par un juriste avant toute publication.</p>')+
       (MKD.terms?'<span class="pill ok">Acceptées le '+esc(fdate(MKD.terms.at))+'</span>'
         :'<label class="mk-check"><input type="checkbox" id="mkTermsOk"><span>J\'ai lu et j\'accepte les conditions du marché.</span></label><button class="btn primary" type="button" data-mk="accept">Accepter</button>')+'</section></div>';
   }
@@ -8267,8 +8995,25 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
 
   /* ---------- 8. Administration (réservée à votre compte) ---------- */
+  function mkPieceImg(src,alt){return MK_REAL?'<img alt="'+alt+'" data-sp="'+esc(src)+'">':'<img alt="'+alt+'" src="'+src+'">'}
+  /* ---------- contact de l'équipe : annonce à valider, membre signalé, profil à vérifier ---------- */
+  var MK_TMSG={
+    ad:"Bonjour, ici l'équipe Faysal Interconnex. Nous vous contactons au sujet de votre annonce en attente de validation sur le Marché. Pouvez-vous nous répondre ici ? Merci.",
+    rep:"Bonjour, ici l'équipe Faysal Interconnex. Nous vous contactons au sujet d'un signalement concernant votre activité sur le Marché. Pouvez-vous nous répondre ici ? Merci.",
+    verif:"Bonjour, ici l'équipe Faysal Interconnex. Nous vous contactons au sujet de la vérification de votre profil sur le Marché. Pouvez-vous nous répondre ici ? Merci."
+  };
+  function mkTeamContactHTML(id,kind){
+    if(!id||id==='me') return '';
+    if(!MKREV[id]) return '<div class="act-row"><button class="btn" type="button" data-mk="treveal" data-id="'+esc(id)+'" data-kind="'+esc(kind||'rep')+'">Contacter ce membre</button></div>'+mkNote('Chaque affichage d\'un numéro est enregistré.');
+    var u=mkUser(id)||{id:id},n=mkTel(u);
+    if(!n) return mkNote('Numéro indisponible pour ce membre.');
+    return '<b class="mk-tel" dir="ltr">+229 '+esc(mkTelShow(u))+'</b><div class="act-row">'+
+      (MK_DEMO?'<button class="btn primary" type="button" data-mk="call">Appeler</button><button class="btn" type="button" data-mk="wa">WhatsApp</button>'
+        :'<a class="btn primary" href="tel:+229'+n+'">Appeler</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/229'+n+'?text='+encodeURIComponent(MK_TMSG[kind]||MK_TMSG.rep)+'">WhatsApp</a>')+'</div>';
+  }
   function mkAdmHTML(){
     if(!mkIsAdmin()) return mkListHTML();
+    if(MK_REAL&&MKS.adm==='usr') setTimeout(mkLoadPieces,30);
     var P=mkAdmPending(),R=mkAdmReports(),US=mkAdmUsers(),sub=MKS.adm;
     var tabs=[['val','À valider ('+P.length+')'],['rep','Signalements ('+R.length+')'],['usr','Profils ('+US.length+')']];
     var h='<div class="sheet-in">'+mkHead()+'<div class="mk-tabs sub" role="tablist">'+tabs.map(function(x){return '<button type="button" role="tab" class="mk-tab" aria-selected="'+(sub===x[0])+'" data-mk="admtab" data-v="'+x[0]+'">'+esc(x[1])+'</button>'}).join('')+'</div>';
@@ -8276,14 +9021,14 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       h+=P.length?P.map(function(a){var u=mkUser(a.by)||{name:'—'};
         return '<section class="sbox cx-card mk-card"><div class="cx-top">'+mkKindPill(a)+'<b class="cx-name">'+esc(mkProdName(a.prod))+' · '+esc(mkQty(a.qty))+'</b></div>'+
           '<div class="lv-r"><span>'+esc(a.by==='me'?(u.name||'Moi'):u.name)+(u.verified?' ✓':'')+'</span><b>'+(a.price?esc(fmt(a.price))+' FCFA / kg':'Prix à discuter')+'</b></div>'+
-          (a.note?mkNote(a.note):'')+'<div class="act-row"><button class="btn primary" type="button" data-mk="apv" data-id="'+esc(a.id)+'">Approuver</button><button class="btn" type="button" data-mk="rej" data-id="'+esc(a.id)+'">Refuser</button></div></section>'}).join('')
+          (a.note?mkNote(a.note):'')+mkTeamContactHTML(a.by,'ad')+'<div class="act-row"><button class="btn primary" type="button" data-mk="apv" data-id="'+esc(a.id)+'">Approuver</button><button class="btn" type="button" data-mk="rej" data-id="'+esc(a.id)+'">Refuser</button></div></section>'}).join('')
         :'<section class="sbox"><p class="ob-hint">Aucune annonce à valider.</p></section>';
     } else if(sub==='rep'){
       h+=R.length?R.map(function(r){var a=r.ann?mkAd(r.ann):null,u=mkUser(r.user)||{name:'—'},why=(MK_WHY.filter(function(w){return w[0]===r.why})[0]||[0,r.why])[1],by=mkUser(r.by);
         return '<section class="sbox cx-card mk-card"><div class="cx-top"><b class="cx-name">'+esc(a?mkProdName(a.prod)+' · '+mkQty(a.qty):'Profil')+'</b><span class="pill warn">'+esc(why)+'</span></div>'+
-          '<div class="lv-r"><span>Membre visé</span><b>'+esc(r.user==='me'?(u.name||'Moi'):u.name)+'</b></div><div class="lv-r"><span>Signalé par</span><b>'+esc(r.by==='me'?'Moi (essai)':(by?by.name:r.by))+'</b></div>'+
+          '<div class="lv-r"><span>Membre visé</span><b>'+esc(r.user==='me'?(u.name||'Moi'):u.name)+'</b></div><div class="lv-r"><span>Signalé par</span><b>'+esc(r.by==='me'?'Moi (essai)':(by?by.name:(MK_REAL?'Membre':r.by)))+'</b></div>'+
           (a?'<div class="lv-r"><span>Signalements sur cette annonce</span><b>'+a.rep.length+(a.hidden?' · masquée':'')+'</b></div>':'')+
-          '<div class="act-row">'+(a?'<button class="btn primary" type="button" data-mk="rhide" data-id="'+esc(r.id)+'">Masquer l\'annonce</button>':'')+'<button class="btn" type="button" data-mk="rsus" data-id="'+esc(r.id)+'">Suspendre le membre</button><button class="btn" type="button" data-mk="rclose" data-id="'+esc(r.id)+'">Classer sans suite</button></div></section>'}).join('')
+          mkTeamContactHTML(r.user,'rep')+'<div class="act-row">'+(a?'<button class="btn primary" type="button" data-mk="rhide" data-id="'+esc(r.id)+'">Masquer l\'annonce</button>':'')+'<button class="btn" type="button" data-mk="rsus" data-id="'+esc(r.id)+'">Suspendre le membre</button><button class="btn" type="button" data-mk="rclose" data-id="'+esc(r.id)+'">Classer sans suite</button></div></section>'}).join('')
         :'<section class="sbox"><p class="ob-hint">Aucun signalement à traiter.</p></section>';
     } else {
       h+=US.length?US.map(function(u){
@@ -8293,9 +9038,9 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
           '<div class="lv-r"><span>Pièce</span><b>'+esc(mkIdtName(d.type))+'</b></div><div class="lv-r"><span>Numéro</span><b>'+esc(d.num)+'</b></div>'+
           '<div class="lv-r"><span>Nom sur la pièce</span><b>'+esc(d.name)+'</b></div><div class="lv-r"><span>Né(e) le</span><b>'+esc(String(d.dob).split('-').reverse().join('/'))+'</b></div>'+
           (same?'<span class="pill ok">Même nom que le profil</span>':'<span class="pill warn">Nom différent du profil</span>')+
-          '<div class="mk-vimgs"><figure><img alt="Visage" src="'+d.face+'"><figcaption>Visage</figcaption></figure><figure><img alt="Pièce" src="'+d.card+'"><figcaption>Pièce</figcaption></figure></div>'+
+          '<div class="mk-vimgs"><figure>'+mkPieceImg(d.face,'Visage')+'<figcaption>Visage</figcaption></figure><figure>'+mkPieceImg(d.card,'Pièce')+'<figcaption>Pièce</figcaption></figure></div>'+
           mkNote('Comparez le visage et la pièce, vérifiez le nom et confirmez la zone. Les pièces sont supprimées dès votre décision.')+
-          '<div class="act-row"><button class="btn primary" type="button" data-mk="vok" data-id="'+esc(u.id)+'">Vérifier</button><button class="btn" type="button" data-mk="vno" data-id="'+esc(u.id)+'">Refuser</button></div></section>'}).join('')
+          mkTeamContactHTML(u.id,'verif')+'<div class="act-row"><button class="btn primary" type="button" data-mk="vok" data-id="'+esc(u.id)+'">Vérifier</button><button class="btn" type="button" data-mk="vno" data-id="'+esc(u.id)+'">Refuser</button></div></section>'}).join('')
         :'<section class="sbox"><p class="ob-hint">Aucun profil à vérifier.</p></section>';
     }
     return h+'</div>';
@@ -8303,6 +9048,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
 
   /* ---------- page et navigation ---------- */
   PAGES.mk=function(){
+    if(MK_REAL){var rg=mkRealHTML(); if(rg) return rg}
     if(mkGate()) return mkJoinHTML();
     switch(MKS.v){
       case 'ad': return mkAdHTML(); case 'pub': return mkPubHTML(); case 'mine': return mkMineHTML(); case 'prof': return mkProfHTML();
@@ -8317,9 +9063,9 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     MKS.v=v; MKS.id=id||'';
     if(!pg.hidden&&pg.dataset.k==='mk'){repage('mk'); pg.scrollTop=0} else openPage('mk');
   }
-  function mkTab(v){mkFormRead(); if(MKS.v==='prof') mkProfRead(); MKS.stack=[]; MKS.v=v; MKS.id=''; repage('mk'); pg.scrollTop=0}
+  function mkTab(v){mkFormRead(); if(MKS.v==='prof') mkProfRead(); MKS.stack=[]; MKS.v=v; MKS.id=''; repage('mk'); pg.scrollTop=0; if(MK_REAL) mkBoot(v==='adm'||v==='mine')}
   function mkBack(){mkFormRead(); mkVfRead(); if(MKS.v==='prof') mkProfRead(); var p=MKS.stack.pop(); if(p){MKS.v=p.v; MKS.id=p.id} else {MKS.v='list'; MKS.id=''} repage('mk')}
-  function mkOpen(){MKS.stack=[]; MKS.v='list'; MKS.id=''; openPage('mk')}
+  function mkOpen(){MKS.stack=[]; MKS.v='list'; MKS.id=''; if(MK_REAL) mkBoot(false); openPage('mk')}
   function mkBackHook(){
     if(pg.dataset.k!=='mk') return false;
     if(mkGate()&&MKS.jk){mkJoinDraft(); MKS.jk=''; repage('mk'); pg.scrollTop=0; return true}
@@ -8329,6 +9075,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
 
   function mkReasonForm(annId,userId){
     cxForm('Signaler',[{id:'why',type:'select',label:'Raison',value:'avance',opts:MK_WHY}],function(v){
+      if(MK_REAL){mkRun(null,function(){return mkRpc('mk_report',{p_ad:annId||null,p_target:userId,p_why:v.why})},function(r){toast(r==='hidden'?'Merci. Trois signalements : l\'annonce est masquée en attendant la décision de l\'équipe Faysal Interconnex.':'Merci. L\'équipe Faysal Interconnex va examiner ce signalement.'); mkRepage()}); return}
       var r=mkReport(annId,userId,v.why);
       if(r==='dup'){toast('Vous avez déjà signalé cet élément.'); return false}
       toast(r==='hidden'?'Merci. Trois signalements : l\'annonce est masquée en attendant la décision de l\'équipe Faysal Interconnex.':'Merci. L\'équipe Faysal Interconnex va examiner ce signalement.');
@@ -8349,6 +9096,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       {id:'h',type:'select',label:'Pour combien de temps ?',value:'6',opts:[['2','2 heures'],['6','6 heures'],['12','12 heures']]}
     ],function(v){
       var p=String(v.pl||'').trim(); if(!p){toast('Indiquez où vous êtes.'); return false}
+      if(MK_REAL){mkRun(null,function(){return mkRpc('mk_set_avail',{p_place:p,p_hours:+v.h})},function(){mkRepage()}); return}
       MKD.me.avail={place:p,until:Date.now()+(+v.h)*36e5}; mkSave(); repage('mk');
     },'Valider');
   }
@@ -8357,6 +9105,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   pg.addEventListener('click',function(e){
     if(pg.dataset.k!=='mk') return;
     var b=e.target.closest('[data-mk]'); if(!b) return; var a=b.dataset.mk,id=b.dataset.id;
+    if(MK_REAL&&mkRemoteClick(a,b,id)) return;
     if(a==='tab') mkTab(b.dataset.v);
     else if(a==='back') mkBack();
     else if(a==='ad') mkGo('ad',id);
@@ -8369,12 +9118,12 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     else if(a==='edit'){var x=mkAd(id); if(x){MKS.form=mkFormFromAd(x); mkGo('pub')}}
     else if(a==='submit') mkSubmit();
     else if(a==='fromstock'){mkFormRead(); mkStockForm()}
-    else if(a==='phadd'){var fi=$('#mkFile'); if(fi){fi.value=''; fi.click()}}
+    else if(a==='phadd'||a==='phcam'){var fi=$('#mkFile'); if(fi){fi.value=''; if(a==='phcam') fi.setAttribute('capture','environment'); else fi.removeAttribute('capture'); fi.click()}}
     else if(a==='phdel'){mkFormRead(); MKS.form.ph.splice(+b.dataset.i,1); var c=$('#mkPh'); if(c) c.innerHTML=mkPhHTML(MKS.form)}
     else if(a==='renew'){var y=mkAd(id); if(y){var r=mkRenew(y); if(r==='limit_active') toast('Limite atteinte : '+MK_LIM.active+' annonces actives. Retirez-en une.'); else {toast(y.status==='pending'?'Renouvelée : en attente de validation.':'Annonce renouvelée pour '+MK_LIM.days+' jours.'); repage('mk')}}}
     else if(a==='withdraw'){arm(b,'Confirmer le retrait',function(){var y=mkAd(id); if(y){y.status='withdrawn'; mkSave(); toast('Annonce retirée.'); repage('mk')}})}
     else if(a==='askv'){MKS.vf=mkVfNew(); mkGo('verif')}
-    else if(a==='vphoto'){mkVfRead(); MKS.vw=b.dataset.w; var vf=$('#mkVFile'); if(vf){vf.value=''; vf.click()}}
+    else if(a==='vphoto'||a==='vcam'){mkVfRead(); MKS.vw=b.dataset.w; var vf=$('#mkVFile'); if(vf){vf.value=''; if(a==='vcam') vf.setAttribute('capture',MKS.vw==='face'?'user':'environment'); else vf.removeAttribute('capture'); vf.click()}}
     else if(a==='vsend'){
       mkVfRead(); var VF=MKS.vf;
       if(!String(VF.num).trim()){toast('Indiquez le numéro de la pièce.'); return}
@@ -8410,7 +9159,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       };
       arm(b,'Confirmer le changement',chg);
     }
-    else if(a==='reveal'){var r2=mkReveal(id); if(r2==='limit') toast('Limite atteinte : '+MK_LIM.contacts+' contacts par jour.'); else if(r2==='locked') toast('Réservé aux membres vérifiés.'); else repage('mk')}
+    else if(a==='reveal'||a==='treveal'){var r2=mkReveal(id); if(r2==='limit') toast('Limite atteinte : '+MK_LIM.contacts+' contacts par jour.'); else if(r2==='locked') toast('Réservé aux membres vérifiés.'); else repage('mk')}
     else if(a==='call') toast('Essai : aucun appel n\'est lancé (numéro fictif).');
     else if(a==='wa') toast('Essai : WhatsApp ne s\'ouvre pas (numéro fictif).');
     else if(a==='report') mkReasonForm(b.dataset.ann,id);
@@ -8453,7 +9202,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     else if(el.id==='mkjDept'){var cj=$('#mkjCom'); if(cj) cj.innerHTML=mkComOpts(el.value,'')}
     else if(el.id==='mkVFile'){
       var vfl=el.files&&el.files[0],w=MKS.vw; if(!vfl||!MKS.vf||!w) return;
-      mkShrink(vfl,function(d){ if(!d){toast('Photo illisible.'); return} if(MKS.vf){MKS.vf[w]=d; var bx=$('#mkVPh_'+w); if(bx) bx.innerHTML=mkVPhHTML(MKS.vf,w)}});
+      mkShrink(vfl,function(d){ if(!d){toast('Photo illisible.'); return} if(MKS.vf){MKS.vf[w]=d; var bx=$('#mkVPh_'+w); if(bx) bx.innerHTML=mkVPhHTML(MKS.vf,w)}},1280,.82);
     }
     else if(el.id==='mkpDept'){var c=$('#mkpCom'); if(c) c.innerHTML=mkComOpts(el.value,'')}
     else if(el.id==='mkFile'){
@@ -8478,6 +9227,82 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     return newOpFirst.apply(this,arguments);
   };
   if(!app.profile.onboarded&&!app.profile.langDone){onbMode='lang'; openOnb()}
+
+  /* ---------- Bandeau « hors ligne » : on voit tout de suite que les pesées restent sur le téléphone ---------- */
+  Object.assign(TX,{
+    off_bar:["Hors ligne : vos pesées restent enregistrées sur ce téléphone.","Offline: your weighings stay saved on this phone.","",""],
+    on_back:["De nouveau en ligne.","Back online.","",""]
+  });
+  (function(){
+    var el=$('#offBar'), tm; if(!el) return;
+    function upd(){
+      clearTimeout(tm);
+      if(navigator.onLine===false){el.textContent=t('off_bar'); el.className='off-bar'; el.hidden=false}
+      else if(!el.hidden){el.textContent=t('on_back'); el.className='off-bar on'; tm=setTimeout(function(){el.hidden=true},2500)}
+    }
+    window.addEventListener('offline',upd); window.addEventListener('online',upd); upd();
+  })();
+
+  /* ---------- Pourquoi la position GPS ? Expliqué une seule fois, avant la demande d'autorisation du téléphone ---------- */
+  Object.assign(TX,{
+    gw_title:["Pourquoi la position ?","Why the location?","",""],
+    gw_1:["Elle sert à noter où se trouve le camion avant et après le départ (preuve de chargement), et au suivi du camion en mode chauffeur.","It is used to record where the truck is before and after departure (proof of loading), and to track the truck in driver mode.","",""],
+    gw_2:["Elle n'est lue que lorsque vous touchez le bouton ou activez le suivi, et seulement tant que l'appli est ouverte.","It is read only when you tap the button or turn tracking on, and only while the app is open.","",""],
+    gw_3:["Le téléphone va ensuite vous demander l'autorisation. Vous pouvez la refuser, ou la retirer plus tard dans les réglages du téléphone.","Your phone will then ask for permission. You can refuse it, or remove it later in the phone settings.","",""],
+    gw_ok:["Continuer","Continue","",""],
+    gw_no:["Pas maintenant","Not now","",""],
+    gw_refused:["Position non demandée.","Location not requested.","",""]
+  });
+  function geoWhy(go,no){
+    if(app.set.geoWhy) return go();
+    var ask=function(){
+      dlg('<h3>'+esc(t('gw_title'))+'</h3><p class="ob-hint" style="margin-top:0">'+esc(t('gw_1'))+'</p><p class="ob-hint">'+esc(t('gw_2'))+'</p><p class="ob-hint">'+esc(t('gw_3'))+'</p>'+
+        '<div class="act-row"><button class="btn primary" type="button" id="gwOk">'+esc(t('gw_ok'))+'</button><button class="btn" type="button" id="gwNo">'+esc(t('gw_no'))+'</button></div>',function(d){
+        d.querySelector('#gwOk').onclick=function(){app.set.geoWhy=true; save(); d.remove(); go()};
+        d.querySelector('#gwNo').onclick=function(){d.remove(); if(no) no()};
+      },true);
+    };
+    /* déjà autorisée : inutile d'expliquer */
+    try{ if(navigator.permissions&&navigator.permissions.query){ navigator.permissions.query({name:'geolocation'}).then(function(r){ if(r.state==='granted'){app.set.geoWhy=true; save(); go()} else ask() },ask); return } }catch(e){}
+    ask();
+  }
+  var geoGet0=geoGet;
+  geoGet=function(){return new Promise(function(res,rej){geoWhy(function(){geoGet0().then(res,rej)},function(){rej(new Error(t('gw_refused')))})})};
+  var drvStart0=drvStart;
+  drvStart=function(){geoWhy(drvStart0,function(){drvSt.err=t('gw_refused'); drvDraw()})};
+
+  /* ---------- Écran d'ouverture : le Marché d'abord (réglable : Réglages > Écran d'ouverture) ---------- */
+  Object.assign(TX,{
+    sg_title:["Écran d'ouverture","Opening screen","",""],
+    sg_hint:["Choisissez l'écran qui s'affiche quand vous ouvrez l'appli. Les opérations restent toujours accessibles : fermez le Marché avec la croix.","Choose the screen shown when you open the app. Operations are always one tap away: close the Marché with the cross.","",""],
+    sg_mk:["Le Marché","The Marché","",""],
+    sg_mk_d:["S'ouvre d'abord, les opérations juste derrière","Opens first, operations right behind it","",""],
+    sg_ops:["Les opérations","Operations","",""],
+    sg_ops_d:["Ouvre directement vos camions et vos pesées","Opens your trucks and weighings directly","",""]
+  });
+  Object.assign(IC,{start:'<path d="M3.5 9.5 5 4h14l1.5 5.5M4 9.5V20h16V9.5M3.5 9.5a2.8 2.8 0 0 0 5.5 0 2.8 2.8 0 0 0 6 0 2.8 2.8 0 0 0 5.5 0M10 20v-5h4v5"/>'});
+  /* Écran d'ouverture : choix de la personne s'il existe ; sinon le Marché, sauf si le config.js du site dit start:"ops" (site sans Marché réel : il ne s'ouvre pas sur les annonces d'essai) */
+  function startPref(){var v=app.set.start; if(v==='ops'||v==='mk') return v; return (window.FCN_WEB&&FCN_WEB.start==='ops')?'ops':'mk'}
+  SMENU.splice(SMENU.map(function(x){return x[0]}).indexOf('lang')+1,0,['start','sg_title']);
+  SFN.start=function(){
+    var cur=startPref();
+    return '<section class="sbox"><p class="ob-hint">'+esc(t('sg_hint'))+'</p><div class="opts">'+[['mk','sg_mk','sg_mk_d'],['ops','sg_ops','sg_ops_d']].map(function(o){
+      return '<button type="button" class="opt" data-start="'+o[0]+'" aria-pressed="'+(cur===o[0])+'"><b>'+esc(t(o[1]))+'</b><span>'+esc(t(o[2]))+'</span></button>'}).join('')+'</div></section>';
+  };
+  setBody.addEventListener('click',function(e){
+    var b=e.target.closest('[data-start]'); if(!b) return;
+    app.set.start=b.dataset.start==='ops'?'ops':'mk'; save(); refreshSettings();
+  });
+  /* à l'ouverture : on ne dérange ni la première utilisation, ni les liens (suivi, chauffeur, mot de passe), ni un retour de paiement, ni un écran déjà ouvert */
+  (function(){
+    if(!app.profile.onboarded||startPref()==='ops'||VW||DW||RECOV||HERR||/[?&]pay=/.test(location.search||'')) return;
+    setTimeout(function(){
+      try{
+        if(app.view!=='home'||!pg.hidden||!setEl.hidden||!onbEl.hidden||(app.drv&&app.drv.on)) return;
+        mkOpen();
+      }catch(e){}
+    },450);
+  })();
 
 })();
 </script>
