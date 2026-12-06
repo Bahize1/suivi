@@ -5676,6 +5676,8 @@ window.__fcnReport=report;
     pm_title:["Choisissez le moyen de paiement","Choose how to pay","Zaɓi hanyar biyan kuɗi",""],
     pm_kkia:["Kkiapay","Kkiapay","Kkiapay",""],
     pm_kkia_d:["Mobile Money et cartes bancaires","Mobile Money and bank cards","Mobile Money da katin banki",""],
+    pm_seb:["SebPay","SebPay","SebPay",""],
+    pm_seb_d:["Mobile Money","Mobile Money","Mobile Money",""],
     kk_wait:["Vérification du paiement…","Checking the payment…","Ana tabbatar da biyan kuɗi…",""],
     kk_bad:["Paiement annulé ou refusé.","Payment cancelled or declined.","An soke biyan kuɗi ko an ƙi.",""],
     kk_load:["Impossible de charger Kkiapay. Vérifiez votre connexion.","Could not load Kkiapay. Check your connection.","Ba a iya loda Kkiapay ba. Duba haɗinka.",""],
@@ -5803,6 +5805,7 @@ window.__fcnReport=report;
     var h='<div class="pw-box"><h3>'+esc(t('pm_title'))+'</h3>';
     if(KK) h+='<button class="btn primary pm-btn" type="button" data-pm="kk"><b>'+esc(t('pm_kkia'))+'</b><small>'+esc(t('pm_kkia_d'))+'</small></button>';
     if(MN) h+='<button class="btn pm-btn" type="button" data-pm="mn"><b>'+esc(t('pm_mn'))+'</b><small>'+esc(t('pm_mn_d'))+'</small></button>';
+    if(PAYON) h+='<button class="btn'+(KK?'':' primary')+' pm-btn" type="button" data-pm="sp"><b>'+esc(t('pm_seb'))+'</b><small>'+esc(t('pm_seb_d'))+'</small></button>';   /* SebPay : sans ce bouton, Kkiapay + SebPay allumés ensemble n'affichait que Kkiapay */
     h+='<button class="link" type="button" data-pm="no">'+esc(t('cancel'))+'</button></div>';
     d.innerHTML=h;
     d.addEventListener('click',function(e){
