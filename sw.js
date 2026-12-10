@@ -1,5 +1,5 @@
 /* Faysal Interconnex : fonctionne sans connexion une fois ouverte une première fois. */
-const VERSION = 'faysal-interconnex-5.0.0.3';
+const VERSION = 'faysal-interconnex-5.0.0.4';
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./favicon.svg", "./sentinel.config.js", "./sentinel.js"];
 
 self.addEventListener('install', e => {

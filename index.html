@@ -1187,6 +1187,50 @@ textarea.txt-in{resize:vertical;min-height:84px;font-family:inherit}
 /* foule du marché dans le bandeau */
 .mk-crowd{position:absolute;left:0;right:0;bottom:0;width:100%;height:84px;z-index:0;pointer-events:none}
 .mk-hero>.mk-hero-in,.mk-hero>.mk-sub{position:relative;z-index:1}
+
+/* ===== 5.0.0.4 · Marché : avis de l'équipe, alerte de prix, motifs, réglages ===== */
+.mk-hero-btns{display:flex;align-items:center;gap:8px}
+.mk-bell{position:relative}
+.mk-bell i{position:absolute;top:-5px;inset-inline-end:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--accent);color:var(--on-accent);font:800 12px/20px var(--f-body);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--band)}
+.mk-alert{margin:0;padding:12px 14px;border:1px solid var(--warn);border-radius:12px;background:color-mix(in srgb,var(--warn) 10%,transparent);color:var(--ink);font:700 16px/1.4 var(--f-body)}
+.mk-why{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--warn) 9%,transparent);border-inline-start:4px solid var(--warn)}
+.mk-why p{margin:0;font:500 14px/1.45 var(--f-body)}
+.mk-notice.new{border-color:var(--accent)}
+.mk-why-list{display:flex;flex-direction:column;gap:8px}
+.mk-why-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.mk-why-opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.mk-why-opt input{margin-top:3px;width:20px;height:20px;flex:none}
+.mk-why-opt span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk-why-opt small{color:var(--muted);font:500 13px/1.35 var(--f-body)}
+.mk-refrow{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.mk-refin{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mk-refin label{display:flex;flex-direction:column;gap:4px;font:600 13px var(--f-body);color:var(--muted)}
+.mk-refrow small{color:var(--muted);font:500 13px var(--f-body)}
+/* 5.0.0.4 · Marché · messagerie (essai) et accessibilité */
+.mk-kp{display:inline-flex;align-items:center;gap:4px}
+.mk-listen,.mk-mic.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;font-weight:800}
+.mk-listen svg,.mk-mic svg{flex:none}
+.mk-listen.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mk-mic.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);animation:mkPulse 1s ease-in-out infinite}
+.mk-sbar .mk-mic{align-self:stretch;height:auto;min-height:48px}
+@keyframes mkPulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 28%,transparent)}}
+@media (prefers-reduced-motion:reduce){.mk-mic.on{animation:none}}
+.mk-card.mk-conv{flex-direction:row;align-items:center;gap:12px;padding:12px;width:100%;text-align:start;cursor:pointer}
+.mk-conv.new{border-color:var(--accent)}
+.mk-convtxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mk-convtxt .mk-l3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-wrap:nowrap}
+.mk-new{flex:none;font:800 12px/1 var(--f-body);font-style:normal;padding:5px 9px;border-radius:99px;background:var(--accent);color:var(--on-accent)}
+.mk-chat-head,.mk-chatbar{gap:10px}
+.mk-thread{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:12px}
+.mk-thread.mk-ro{max-height:42vh;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.mk-bub{align-self:flex-start;max-width:86%;display:flex;flex-direction:column;gap:4px;padding:9px 12px;border-radius:16px 16px 16px 4px;background:var(--tint);border:1px solid var(--line);color:var(--ink)}
+.mk-bub.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--accent);color:var(--on-accent)}
+.mk-bub.me .mk-l3{color:inherit;opacity:.8}
+.mk-bub p{margin:0;font:600 15px/1.4 var(--f-body);overflow-wrap:anywhere;white-space:pre-wrap}
+.mk-bub audio{width:100%;min-width:200px;height:40px}
+.mk-bub b{font:800 12px var(--f-body)}
+.mk-rec{background:var(--accent);border-color:var(--accent);color:var(--on-accent);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
+
 </style>
 <meta name="google-site-verification" content="-xF9Lk29EVjgxUsVA2YeN4IDR39rYt3ZjMbobuorQUE" />
 <title>Faysal Interconnex – carnet de pesée et feuille de chargement</title>
@@ -1370,7 +1414,7 @@ textarea.txt-in{resize:vertical;min-height:84px;font-family:inherit}
 
 <script>
 (function(){try{
-var VER='v5.0.0.3',Q={},sent=0,boxed=false,last=null;
+var VER='v5.0.0.4',Q={},sent=0,boxed=false,last=null;
 function h53(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
 function off(){try{return localStorage.getItem('fcn_nolog')==='1'}catch(e){return false}}
 function plat(){try{return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?'android':'web'}catch(e){return 'web'}}
@@ -2577,7 +2621,7 @@ window.__fcnReport=report;
 
     /* ---------- Extras : exports, corbeille, aide, à propos, démarrage ---------- */
   var DEV={name:'Bah Amadou Faïçal',phone:'0160771445',intl:'2290160771445'};
-  var VERSION='v5.0.0.3';
+  var VERSION='v5.0.0.4';
   var DEVPHOTO='data:image/jpeg;base64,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';
   Object.assign(TX,{
     pdf:["PDF","PDF","PDF","PDF"],
@@ -7840,7 +7884,7 @@ window.__fcnReport=report;
   ];
   function mkComs(d){var r=MK_DEPTS.filter(function(x){return x[0]===d})[0]; return r?r[1]:[]}
   var MK_PRODS=[['riz','Riz'],['soja','Soja'],['acajou','Acajou'],['mais','Maïs'],['autre','Autre produit']];
-  var MK_REF={riz:[250,900],soja:[200,700],acajou:[250,900],mais:[100,450]}; /* prix habituels indicatifs, FCFA par kg : valeurs de départ */
+  var MK_REF={riz:[250,900],soja:[200,700],acajou:[250,900],mais:[100,450]}; /* prix habituels indicatifs, FCFA par kg : valeurs de départ (l'équipe les ajuste dans Administration > Réglages) */
   var MK_KINDS=[['fournisseur','Fournisseur'],['grossiste','Grossiste'],['porteur','Porteur (manœuvre)'],['transitaire','Transitaire'],['peseur','Peseur']];
   var MK_SERV=['porteur','transitaire','peseur'];
   /* Une personne = une catégorie. Chaque catégorie pose ses propres questions (rien n'est mélangé).
@@ -7901,8 +7945,41 @@ window.__fcnReport=report;
     return '';
   }
   var MK_WHY=[['avance','Demande d\'avance ou de frais'],['faux','Faux profil'],['prix','Prix trompeur'],['interdit','Contenu interdit'],['autre','Autre raison']];
+  /* motifs d'une décision de l'équipe : code, libellé, et ce que le membre peut faire (affichés tels quels au membre ; mêmes codes que la base) */
+  var MK_AD_WHY=[
+    ['prohibited','Produit ou contenu interdit','Retirez ce produit ou ce texte. Le Marché ne traite que le riz, le soja, l\'acajou, le maïs et leurs services.'],
+    ['photo','Photo non acceptée','Ajoutez une photo claire de votre produit, sans visage ni texte étranger.'],
+    ['price','Prix très éloigné du prix habituel','Corrigez le prix (en FCFA pour 1 kg) ou ajoutez dans les notes pourquoi il est différent.'],
+    ['contact','Numéro ou contact écrit dans l\'annonce','Les numéros restent cachés : retirez-le du texte. Les acheteurs vérifiés vous joindront par le Marché.'],
+    ['duplicate','Annonce déjà publiée','Gardez une seule annonce par produit et par sens (offre ou demande).'],
+    ['fake','Annonce qui semble fausse','Précisez la quantité, le lieu et la disponibilité réels, puis renvoyez l\'annonce.'],
+    ['advance','Demande d\'avance ou de frais','Une annonce ne peut pas demander d\'argent à l\'avance. Retirez cette demande.'],
+    ['other','Autre raison','Lisez la remarque de l\'équipe ci-dessous, corrigez l\'annonce puis renvoyez-la.']];
+  var MK_VF_WHY=[
+    ['doc_unreadable','Pièce illisible','Refaites la photo de la pièce, bien à plat, de jour, sans reflet, avec tous les coins visibles.'],
+    ['face_mismatch','Visage ne correspondant pas à la pièce','Refaites la photo de votre visage, de face, sans lunettes ni chapeau, de jour.'],
+    ['doc_expired','Pièce périmée','Envoyez une pièce encore valable.'],
+    ['info_mismatch','Informations différentes de la pièce','Recopiez exactement le numéro, le nom et la date de naissance écrits sur la pièce.'],
+    ['other','Autre raison','Lisez la remarque de l\'équipe ci-dessous, puis envoyez une nouvelle demande.']];
+  var MK_NOTICE={
+    ad_ok:['ok','Votre annonce est publiée'],ad_refused:['warn','Votre annonce n\'a pas été publiée'],ad_hidden:['warn','Votre annonce a été masquée'],
+    member_suspended:['warn','Votre compte est suspendu'],verif_ok:['ok','Votre profil est vérifié'],verif_refused:['warn','Votre vérification n\'a pas été acceptée']};
+  function mkWhyRow(list,c){return list.filter(function(x){return x[0]===c})[0]||null}
+  function mkWhyName(list,c){var r=mkWhyRow(list,c); return r?r[1]:''}
   var MK_TERMS_V=MK_REAL?'2026-11':'2026-11-essai';
-  var MK_LIM={active:5,perDay:3,contacts:20,firstPending:3,days:30,reportsHide:3};
+  /* plafonds : AUCUN par défaut (décision du 6 déc.). L'équipe peut en fixer dans Administration > Réglages ; Infinity = sans limite. */
+  var MK_LIM={active:Infinity,perDay:Infinity,contacts:Infinity,firstPending:3,days:30,reportsHide:3};
+  function mkLimOn(k){return isFinite(MK_LIM[k])}
+  function mkLimSet(o){o=o||{}; MK_LIM.active=o.active==null?Infinity:+o.active; MK_LIM.perDay=o.day==null?Infinity:+o.day; MK_LIM.contacts=o.contacts==null?Infinity:+o.contacts}
+  function mkLimMsg(c){
+    return c==='limit_active'?'Limite atteinte : '+MK_LIM.active+' annonces actives. Retirez-en une.'
+      :c==='limit_day'?'Limite atteinte : '+MK_LIM.perDay+' publications par jour.'
+      :c==='limit_contacts'||c==='limit'?'Limite atteinte : '+MK_LIM.contacts+' contacts par jour.':'';
+  }
+  function mkLimNote(){
+    var L=[]; if(mkLimOn('active')) L.push(MK_LIM.active+' annonces actives'); if(mkLimOn('perDay')) L.push(MK_LIM.perDay+' publications par jour');
+    return L.length?'Limites : '+L.join(', ')+'. ':'';
+  }
   function mkProdName(c){var r=MK_PRODS.filter(function(x){return x[0]===c})[0]; return r?r[1]:c}
   function mkKindName(c){var r=MK_KINDS.filter(function(x){return x[0]===c})[0]; return r?r[1]:c}
   var MK_IDT=[['cni','Carte d\'identité (CNI ou CIP)'],['pass','Passeport'],['perm','Permis de conduire'],['elec','Carte d\'électeur']];
@@ -7943,12 +8020,15 @@ window.__fcnReport=report;
       A('a11','u1','offer','soja',2500,310,'Collines','Glazoué',8,'Petite quantité.'),
       A('a12','u2','demand','mais',12000,180,'Borgou','Parakou',2,'',  'published',{rep:['u3','u5']}),
       A('m1','me','offer','riz',5000,390,'Collines','Glazoué',3,'Annonce d\'exemple.'),
-      A('m2','me','demand','soja',4000,null,'Collines','Glazoué',35,'Annonce d\'exemple expirée.')
+      A('m2','me','demand','soja',4000,null,'Collines','Glazoué',35,'Annonce d\'exemple expirée.'),
+      A('m3','me','offer','mais',3000,1500,'Collines','Glazoué',2,'Maïs, sacs de 50 kg.','refused',{note:'Refusée par l\'équipe Faysal Interconnex.',why:'price',tnote:'1 500 FCFA le kg de maïs est irréaliste. Vérifiez le prix.'})
     ];
     return {v:1,role:'member',terms:null,
       me:{id:'me',joined:false,name:'',kinds:[],dept:'',commune:'',quartier:'',prods:[],det:{},bio:'',wa:'',tel:'',verified:false,vOk:false,ask:false,refused:false,vdoc:null,vAt:0,vType:'',avail:null,pubN:0,approved:true},
       users:users,ann:ann,blocked:[],reports:[{id:'r1',ann:'a12',user:'u2',by:'u3',why:'prix',at:N-1*D,state:'open'},{id:'r2',ann:'a12',user:'u2',by:'u5',why:'prix',at:N-1*D,state:'open'}],
-      clog:{d:'',n:0},pub:{d:'',n:0}};
+      clog:{d:'',n:0},pub:{d:'',n:0},adm:{ads:[],reports:[],verifs:[]},set:null,unread:0,
+      notices:[{id:'n1',kind:'ad_refused',ref:'m3',ctx:'Maïs · 3 000 kg',why:'price',note:'1 500 FCFA le kg de maïs est irréaliste. Vérifiez le prix.',at:N-2*D+H,read:false}],
+      chats:[{id:'c1',with:'u1',ad:'a1',rep:false,seen:0,msgs:[{id:'cm1',from:'u1',k:'t',x:'Bonjour, votre riz est-il toujours disponible ?',dur:0,data:'',at:N-2*H}]}],chatLog:[]};
   }
   var MKD=null;
   /* en mode réel, rien du Marché (membres, annonces, numéros) n'est gardé dans le téléphone */
@@ -7956,7 +8036,7 @@ window.__fcnReport=report;
   function mkBlank(){
     return {v:1,role:'member',terms:null,
       me:{id:'me',joined:false,name:'',kinds:[],dept:'',commune:'',quartier:'',prods:[],det:{},bio:'',wa:'',tel:'',verified:false,vOk:false,ask:false,refused:false,vdoc:null,vAt:0,vType:'',avail:null,pubN:0,approved:true},
-      users:[],ann:[],blocked:[],blockedN:{},reports:[],clog:{d:'',n:0},pub:{d:'',n:0},adm:{ads:[],reports:[],verifs:[]}};
+      users:[],ann:[],blocked:[],blockedN:{},reports:[],clog:{d:'',n:0},pub:{d:'',n:0},adm:{ads:[],reports:[],verifs:[]},notices:[],unread:0,set:null,admSet:null};
   }
   function mkLoad(){
     if(MK_REAL){MKD=mkBlank(); return}
@@ -7964,6 +8044,10 @@ window.__fcnReport=report;
     MKD=(s&&s.v===1&&s.ann)?s:mkSeed();
     if(!MKD.me.name&&app&&app.profile&&app.profile.name) MKD.me.name=app.profile.name;
     if(!MKD.me.det) MKD.me.det={};
+    if(!MKD.notices) MKD.notices=[];
+    if(!MKD.chats) MKD.chats=[];
+    if(!MKD.chatLog) MKD.chatLog=[];
+    var S0=mkSetGet(); ['active','day','contacts'].forEach(function(k){if(S0[k]!=null) MK_LIM[k==='day'?'perDay':k]=+S0[k]});
   }
   function mkReset(){if(MK_REAL) return; try{localStorage.removeItem(MK_KEY)}catch(e){} MKD=null; mkLoad(); mkSave()}
   function mkToday(){return new Date().toISOString().slice(0,10)}
@@ -8009,7 +8093,21 @@ window.__fcnReport=report;
   }
   function mkMine(){return MKD.ann.filter(function(a){return a.by==='me'}).sort(function(a,b){return b.created-a.created})}
   function mkActiveMine(){return mkMine().filter(function(a){var s=mkSt(a); return s==='published'||s==='pending'}).length}
-  function mkPriceOdd(prod,price){var r=MK_REF[prod]; return !!(r&&price>0&&(price<r[0]*0.5||price>r[1]*1.5))}
+  /* réglages de l'équipe (essai : enregistrés dans MKD.set ; réel : lus et écrits dans la base) */
+  function mkSetGet(){var S=MKD.set||(MKD.set={}); if(!S.lo) S.lo=0.5; if(!S.hi) S.hi=1.5; if(!S.refs){S.refs={}; Object.keys(MK_REF).forEach(function(k){S.refs[k]=MK_REF[k].slice()})} return S}
+  /* le prix de ce produit est-il très loin du prix habituel ? même règle que la base : < bas×coef bas, ou > haut×coef haut */
+  function mkPriceInfo(prod,price){
+    var S=mkSetGet(),r=S.refs[prod],o={odd:false,side:'',lo:0,hi:0,min:0,max:0};
+    if(!r) return o;
+    o.lo=r[0]; o.hi=r[1]; o.min=Math.ceil(r[0]*S.lo); o.max=Math.floor(r[1]*S.hi);
+    if(price>0&&price<r[0]*S.lo){o.odd=true; o.side='low'} else if(price>0&&price>r[1]*S.hi){o.odd=true; o.side='high'}
+    return o;
+  }
+  function mkPriceOdd(prod,price){return mkPriceInfo(prod,price).odd}
+  /* phrase d'alerte avant publication (même texte en essai et en réel) */
+  function mkPriceText(prod,price,info){
+    return fmt(price)+' FCFA le kg est très '+(info.side==='low'?'en dessous du':'au-dessus du')+' prix habituel '+(/^[aeiouyâêîôûéèh]/i.test(mkProdName(prod))?'de l\'':'du ')+mkProdName(prod).toLowerCase()+' ('+fmt(info.lo)+' à '+fmt(info.hi)+' FCFA).';
+  }
 
   /* ---------- publication ---------- */
   function mkCheckPublish(isNew){
@@ -8024,7 +8122,7 @@ window.__fcnReport=report;
     return '';
   }
   function mkStatusFor(prod,price){
-    if(mkPriceOdd(prod,price)) return {st:'pending',note:'Prix très éloigné des prix habituels : à relire.'};
+    if(mkPriceOdd(prod,price)) return {st:'pending',note:'Prix très éloigné des prix habituels : à relire.',why:'price'};
     if(!mkIsV()&&MKD.me.pubN<MK_LIM.firstPending) return {st:'pending',note:'Une de vos premières annonces : publiée après accord de l\'équipe Faysal Interconnex.'};
     return {st:'published',note:''};
   }
@@ -8074,11 +8172,46 @@ window.__fcnReport=report;
   /* vérification par pièce d'identité : les pièces ne servent qu'à la décision, puis elles sont supprimées */
   function mkSendVerif(F){MKD.me.vdoc={type:F.type,num:String(F.num).trim(),name:String(F.name).trim(),dob:F.dob,face:F.face,card:F.card,at:Date.now()}; MKD.me.ask=true; MKD.me.refused=false; mkSave()}
   function mkCancelVerif(){MKD.me.vdoc=null; MKD.me.ask=false; mkSave()}
-  function mkDecide(id,ok){
+  function mkDecide(id,ok,why,note){
     var u=mkUser(id); if(!u) return;
-    if(ok){u.verified=true; u.vAt=Date.now(); u.vType=u.vdoc?u.vdoc.type:''; if(id==='me') u.vOk=true; u.refused=false}
-    else u.refused=true;
+    if(ok){u.verified=true; u.vAt=Date.now(); u.vType=u.vdoc?u.vdoc.type:''; if(id==='me') u.vOk=true; u.refused=false; u.vWhy=''; u.vNote=''}
+    else {u.refused=true; u.vWhy=why||'other'; u.vNote=String(note||'').trim()}
+    mkNotify(id,ok?'verif_ok':'verif_refused','',u.vType?mkIdtName(u.vType):'',ok?'':u.vWhy,ok?'':u.vNote);
     u.vdoc=null; u.ask=false; mkSave();
+  }
+  /* ---------- avis au membre (essai : seuls les avis du membre « moi » sont gardés ; en réel, la base les garde) ---------- */
+  function mkNotify(member,kind,ref,ctx,why,note){
+    if(member!=='me') return;
+    (MKD.notices||(MKD.notices=[])).unshift({id:'n'+uid()+uid(),kind:kind,ref:ref||'',ctx:ctx||'',why:why||'',note:String(note||''),at:Date.now(),read:false});
+    if(MKD.notices.length>50) MKD.notices.length=50;
+  }
+  function mkUnread(){return MK_REAL?(+MKD.unread||0):(MKD.notices||[]).filter(function(n){return !n.read}).length}
+  function mkNoticesRead(){(MKD.notices||[]).forEach(function(n){n.read=true}); MKD.unread=0; mkSave()}
+  function mkAdCtx(a){return mkProdName(a.prod)+' · '+fmt(a.qty)+' kg'}
+  /* l'équipe décide d'une annonce : un refus donne toujours un motif, que le membre lira */
+  function mkAdDecide(id,ok,why,note){
+    var a=mkAd(id); if(!a) return;
+    if(ok){a.status='published'; a.note=''; a.why=''; a.tnote=''; a.exp=Date.now()+MK_LIM.days*864e5; mkNotify(a.by,'ad_ok',a.id,mkAdCtx(a))}
+    else {a.status='refused'; a.note='Refusée par l\'équipe Faysal Interconnex.'; a.why=why||'other'; a.tnote=String(note||'').trim(); mkNotify(a.by,'ad_refused',a.id,mkAdCtx(a),a.why,a.tnote)}
+    mkSave();
+  }
+  /* signalement traité par l'équipe : masquer l'annonce, suspendre le membre ou classer */
+  function mkRepAct(id,act,why,note){
+    var r=MKD.reports.filter(function(x){return x.id===id})[0]; if(!r) return;
+    var an=r.ann?mkAd(r.ann):null,w=why||(({avance:'advance',faux:'fake',prix:'price',interdit:'prohibited'})[r.why]||'other');
+    if(act==='hide'&&an){an.hidden=true; an.why=w; an.tnote=String(note||'').trim(); mkNotify(an.by,'ad_hidden',an.id,mkAdCtx(an),w,an.tnote)}
+    if(act==='suspend'){var su=mkUser(r.user); if(su&&su.id!=='me'){su.suspended=true; su.approved=false; MKD.ann.forEach(function(x){if(x.by===su.id) x.hidden=true})}}
+    if(act==='close'&&an&&MKD.reports.filter(function(x){return x.ann===an.id&&x.state==='open'&&x.id!==r.id}).length===0) an.hidden=false;
+    MKD.reports.forEach(function(x){if(x.id===id||(act!=='close'&&x.ann&&x.ann===r.ann)||(act==='suspend'&&x.user===r.user)) x.state='closed'});
+    mkSave();
+  }
+  /* réglages de l'équipe (essai) */
+  function mkSetSave(key,v){
+    var S=mkSetGet();
+    if(key==='lo') S.lo=v; else if(key==='hi') S.hi=v;
+    else if(key==='active') MK_LIM.active=v==null?Infinity:v; else if(key==='day') MK_LIM.perDay=v==null?Infinity:v; else if(key==='contacts') MK_LIM.contacts=v==null?Infinity:v;
+    if(/^(active|day|contacts)$/.test(key)) S[key]=v;
+    mkSave();
   }
   function mkAdmPending(){return MK_REAL?MKD.adm.ads:MKD.ann.filter(function(a){return a.status==='pending'})}
   function mkAdmReports(){return MKD.reports.filter(function(r){return r.state==='open'})}
@@ -8112,6 +8245,33 @@ window.__fcnReport=report;
     });
     return L;
   }
+  /* ---------- messagerie intégrée : texte et voix, numéros cachés (ESSAI seulement ; le réel viendra après la mise à jour de la politique de confidentialité) ---------- */
+  var MK_MSG=MK_DEMO;
+  function mkChats(){return MKD.chats||(MKD.chats=[])}
+  function mkChat(id){return mkChats().filter(function(c){return c.id===id})[0]}
+  function mkChatFor(who,adId){
+    var c=mkChats().filter(function(x){return x.with===who&&(x.ad||'')===(adId||'')})[0];
+    if(!c){c={id:'c'+uid()+uid(),with:who,ad:adId||'',rep:false,seen:Date.now(),msgs:[]}; mkChats().unshift(c); mkSave()}
+    return c;
+  }
+  /* un numéro écrit dans un message est masqué : les numéros ne passent que par « Voir le contact » */
+  function mkMaskNum(x){return String(x).replace(/(?:\+?\d[\s.\-]*){8,}/g,'••••••••')}
+  function mkChatLast(c){return c.msgs[c.msgs.length-1]||null}
+  function mkChatNew(c){var l=mkChatLast(c); return !!(l&&l.from!=='me'&&l.at>(c.seen||0))}
+  function mkChatUnread(){return mkChats().filter(function(c){return !mkBlocked(c.with)&&mkChatNew(c)}).length}
+  function mkChatSend(c,k,x,dur,data){
+    if(mkBlocked(c.with)) return 'blocked';
+    if(k==='t'){x=mkMaskNum(String(x||'').trim()).slice(0,500); if(!x) return 'empty'}
+    c.msgs.push({id:'cm'+uid()+uid(),from:'me',k:k,x:x||'',dur:dur||0,data:data||'',at:Date.now()});
+    c.seen=Date.now(); if(c.msgs.length>200) c.msgs.splice(0,c.msgs.length-200);
+    mkSave(); return '';
+  }
+  /* l'équipe ne lit qu'une conversation signalée, et chaque lecture est écrite dans un journal */
+  function mkAdmChatRead(c){
+    var u=mkUser(c.with);
+    (MKD.chatLog||(MKD.chatLog=[])).unshift({at:Date.now(),chat:c.id,who:'Moi (essai) et '+(u?u.name:c.with)});
+    if(MKD.chatLog.length>200) MKD.chatLog.length=200; mkSave();
+  }
   mkLoad();
 /* Illustration du bandeau du Marché : foule d'un marché, étals, paniers sur la tête, échange d'un sac de marchandise contre des billets.
    Générée par foule/gen.py (hors du projet) ; décorative, cachée aux lecteurs d'écran. */
@@ -8132,9 +8292,6 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     terms:'Acceptez d\'abord les conditions du marché.',
     name:'Indiquez votre nom affiché (2 caractères au moins).',
     zone:'Choisissez votre département et votre commune.',
-    limit_active:'Limite atteinte : '+MK_LIM.active+' annonces actives. Retirez-en une.',
-    limit_day:'Limite atteinte : '+MK_LIM.perDay+' publications par jour.',
-    limit_contacts:'Limite atteinte : '+MK_LIM.contacts+' contacts par jour.',
     locked:'Réservé aux membres vérifiés.',
     dup:'Vous avez déjà signalé cet élément.',
     forbidden:'Action non autorisée.',
@@ -8155,7 +8312,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     signup_disabled:'La création de compte est fermée pour le moment.',
     validation_failed:'Adresse e-mail invalide.'
   };
-  function mkMsg(e){var c=(e&&e.message)||''; return MK_ERR[c]||('Le serveur a refusé la demande ('+String(c).slice(0,40)+'). Réessayez.')}
+  function mkMsg(e){var c=(e&&e.message)||''; if(/^limit/.test(c)&&mkLimMsg(c)) return mkLimMsg(c); return MK_ERR[c]||('Le serveur a refusé la demande ('+String(c).slice(0,40)+'). Réessayez.')}
   function mkRnd(){var a=new Uint8Array(12); try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<a.length;i++) a[i]=Math.floor(Math.random()*256)} return [].map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
   function mkBlob(d){var p=String(d).split(','),m=/^data:([^;,]+)/.exec(p[0]),b=atob(p[1]||''),n=b.length,u=new Uint8Array(n); for(var i=0;i<n;i++) u[i]=b.charCodeAt(i); return new Blob([u],{type:m?m[1]:'image/jpeg'})}
   function mkTs(s){var n=s?new Date(s).getTime():0; return isFinite(n)?n:0}
@@ -8255,7 +8412,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   function mkAdRow(r,uid){
     return {id:r.id,by:r.owner===uid?'me':r.owner,kind:r.kind,prod:r.prod,qty:r.qty,price:r.price,dept:r.dept,commune:r.commune,quartier:r.quartier||'',
       avail:mkTs(r.avail+'T12:00:00'),notes:r.notes||'',ph:(r.ph||[]).map(mkPhUrl),status:r.status,created:mkTs(r.created_at),exp:mkTs(r.expires_at),
-      hidden:!!r.hidden,rep:[],note:r.note||''};
+      hidden:!!r.hidden,rep:[],note:r.note||'',why:r.refuse_why||'',tnote:r.refuse_note||''};
   }
   function mkApply(me,ms,as,bl,q){
     var D=mkBlank(),uid=me.uid,M=me.member,m=D.me,users=[];
@@ -8267,7 +8424,8 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       m.pubN=M.pub_total||0; m.suspended=M.status==='suspended';
       D.terms=M.terms_at?{v:M.terms_v,at:mkTs(M.terms_at)}:null;
     }
-    var vr=me.verif; if(vr){m.ask=vr.status==='pending'; m.refused=vr.status==='refused'; if(m.ask) m.vdoc={pending:true}}
+    var vr=me.verif; if(vr){m.ask=vr.status==='pending'; m.refused=vr.status==='refused'; if(m.ask) m.vdoc={pending:true}; m.vWhy=vr.why||''; m.vNote=vr.note||''}
+    mkLimSet(me.limits); D.unread=+me.unread||0; if(MKD){D.notices=MKD.notices||[]; D.admSet=MKD.admSet||null}
     D.pub={d:mkToday(),n:+me.pub_today||0}; D.clog={d:mkToday(),n:+me.contacts_today||0};
     (ms||[]).forEach(function(r){if(r.id!==uid) users.push(mkUserRow(r))});
     D.users=users;
@@ -8489,18 +8647,51 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   function mkVerifCancel(btn){
     mkRun(btn,function(){return mkRpc('mk_verif_cancel').then(function(paths){return mkPurgeNow('mk-pieces',paths)})},function(){toast('Demande annulée. Pièces supprimées.'); mkRepage()});
   }
-  function mkAdmAd(btn,id,ok){
-    mkRun(btn,function(){return mkRpc('mk_admin_decide_ad',{p_id:id,p_ok:ok})},function(){toast(ok?'Annonce approuvée.':'Annonce refusée.'); mkRepage()});
+  function mkAdmAd(btn,id,ok,why,note){
+    mkRun(btn,function(){return mkRpc('mk_admin_decide_ad',{p_id:id,p_ok:ok,p_why:ok?null:why,p_note:ok?null:(note||null)})},function(){toast(ok?'Annonce approuvée.':'Annonce refusée. Le membre verra le motif.'); mkRepage()});
   }
-  function mkAdmReport(btn,id,act){
-    mkRun(btn,function(){return mkRpc('mk_admin_report',{p_id:id,p_action:act})},function(){
+  function mkAdmReport(btn,id,act,why,note){
+    mkRun(btn,function(){return mkRpc('mk_admin_report',{p_id:id,p_action:act,p_why:act==='close'?null:(why||null),p_note:act==='close'?null:(note||null)})},function(){
       toast(act==='hide'?'Annonce masquée.':act==='suspend'?'Membre suspendu : ses annonces disparaissent.':'Signalement classé.'); mkRepage();
     });
   }
-  function mkAdmVerif(btn,userId,ok){
+  function mkAdmVerif(btn,userId,ok,why,note){
     var u=mkUser(userId),d=u&&u.vdoc; if(!d||!d.vid) return;
-    mkRun(btn,function(){return mkRpc('mk_admin_decide_verif',{p_id:d.vid,p_ok:ok}).then(function(paths){mkBlobFree(paths); return mkPurgeNow('mk-pieces',paths)})},
-      function(){toast(ok?'Profil vérifié. Pièces supprimées.':'Demande refusée. Pièces supprimées.'); mkRepage()});
+    mkRun(btn,function(){return mkRpc('mk_admin_decide_verif',{p_id:d.vid,p_ok:ok,p_why:ok?null:why,p_note:ok?null:(note||null)}).then(function(paths){mkBlobFree(paths); return mkPurgeNow('mk-pieces',paths)})},
+      function(){toast(ok?'Profil vérifié. Pièces supprimées.':'Demande refusée. Pièces supprimées. Le membre verra le motif.'); mkRepage()});
+  }
+  /* avis au membre : lus à l'ouverture de l'écran, puis marqués « lus » */
+  function mkNotesLoad(){
+    return mkRpc('mk_my_notices').then(function(r){
+      MKD.notices=((r&&r.items)||[]).map(function(n){return {id:n.id,kind:n.kind,ref:n.ref||'',ctx:n.ctx||'',why:n.why||'',note:n.note||'',at:+n.at||0,read:!!n.read}});
+      MKD.unread=+(r&&r.unread)||0; MKR.notesOk=true;
+    });
+  }
+  function mkNotesOpen(){
+    MKR.notesOk=false;
+    mkNotesLoad().then(function(){mkRepage()},function(e){toast(mkMsg(e))});
+  }
+  function mkNotesMarkRead(){
+    if(!(MKD.unread>0)) return;
+    mkRpc('mk_notices_read').then(function(){MKD.unread=0; MKD.notices.forEach(function(n){n.read=true}); mkBellUpd()},function(){});
+  }
+  /* réglages de l'équipe */
+  function mkAdmSetLoad(){
+    return mkRpc('mk_admin_settings').then(function(r){MKD.admSet=r||null; MKR.setOk=true});
+  }
+  function mkAdmSetOpen(){if(MKR.setBusy) return; MKR.setOk=false; MKR.setBusy=true; mkAdmSetLoad().then(function(){MKR.setBusy=false; mkRepage()},function(e){MKR.setBusy=false; toast(mkMsg(e))})}
+  /* pairs : [[clé de la base, nombre ou null], …] ; une limite vide (null) veut dire « sans limite » */
+  function mkAdmSetSend(btn,pairs){
+    mkRun(btn,function(){
+      return pairs.reduce(function(p,x){return p.then(function(){return mkRpc('mk_admin_set',{p_key:x[0],p_num:x[1]})})},Promise.resolve()).then(mkAdmSetLoad);
+    },function(){toast('Réglage enregistré.'); mkRepage()});
+  }
+  function mkAdmRefSend(btn,prod,lo,hi){
+    mkRun(btn,function(){return mkRpc('mk_admin_ref',{p_prod:prod,p_lo:lo,p_hi:hi}).then(mkAdmSetLoad)},function(){toast('Prix de référence enregistrés.'); mkRepage()});
+  }
+  /* contrôle du prix avant publication (si la base ne répond pas, la publication continue : la base relit quand même le prix) */
+  function mkPriceCheckReal(prod,price){
+    return mkRpc('mk_price_check',{p_prod:prod,p_price:price}).then(function(r){return r&&typeof r==='object'?r:null},function(){return null});
   }
   /* suppression du compte : le serveur efface le profil, les annonces, les blocages et les demandes ; les fichiers suivent */
   function mkDeleteAcct(btn){
@@ -8571,9 +8762,6 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       case 'vcancel': arm(b,'Confirmer la suppression',function(){mkVerifCancel(b)}); return true;
       case 'block': arm(b,'Confirmer le blocage',function(){mkBlockSend(b,id)}); return true;
       case 'unblock': mkProfRead(); mkUnblockSend(b,id); return true;
-      case 'apv': case 'rej': mkAdmAd(b,id,a==='apv'); return true;
-      case 'rhide': case 'rsus': case 'rclose': mkAdmReport(b,id,a==='rhide'?'hide':a==='rsus'?'suspend':'close'); return true;
-      case 'vok': case 'vno': mkAdmVerif(b,id,a==='vok'); return true;
       case 'delacct': arm(b,'Confirmer la suppression du compte',function(){mkDeleteAcct(b)}); return true;
     }
     return false;
@@ -8585,7 +8773,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
      5.0.0 · MARCHÉ — écrans (essai). Les données viennent de 13-marche-donnees.js.
      ===================================================================== */
   var MKS={jk:'',jf:null,fo:false,v:'list',id:'',stack:[],adm:'val',form:null,vf:null,vw:'',f:{q:'',sens:'',prod:'',dept:'',qty:'',near:false},pf:{cat:'',dept:'',now:false,near:true}};
-  var MK_TAB={list:'list',ad:'list',join:'list',pub:'mine',mine:'mine',prof:'prof',terms:'prof',verif:'prof',prest:'prest',pr:'prest',adm:'adm'};
+  var MK_TAB={list:'list',ad:'list',join:'list',pub:'mine',mine:'mine',prof:'prof',terms:'prof',verif:'prof',prest:'prest',pr:'prest',adm:'adm',notes:'prof',msgs:'prof',chat:'prof'};
   function mkAd(id){return MKD.ann.filter(function(a){return a.id===id})[0]}
   function mkOpt(list,sel,first){return (first?'<option value="">'+esc(first)+'</option>':'')+list.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===sel?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
   function mkDeptOpts(sel,first){return mkOpt(MK_DEPTS.map(function(d){return [d[0],d[0]]}),sel,first)}
@@ -8597,9 +8785,14 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     var s=mkSt(a),m={pending:['warn','En attente'],published:['ok','Publiée'],expired:['info','Expirée'],refused:['warn','Refusée'],withdrawn:['info','Retirée']}[s]||['info',s];
     return '<span class="pill '+m[0]+'">'+m[1]+(a.hidden&&s==='published'?' · masquée':'')+'</span>';
   }
-  function mkKindPill(a){return '<span class="pill '+(a.kind==='offer'?'ok':'info')+'">'+(a.kind==='offer'?'Offre':'Demande')+'</span>'}
+  function mkKindPill(a){return '<span class="pill mk-kp '+(a.kind==='offer'?'ok':'info')+'">'+mkSvg(a.kind==='offer'?MK_IC.up:MK_IC.down,13,2.6)+(a.kind==='offer'?'Offre':'Demande')+'</span>'}
   function mkPendingNote(){return mkIsV()?'Vos annonces sont publiées sans validation préalable (sauf prix très éloigné des prix habituels).':'Vos '+MK_LIM.firstPending+' premières annonces sont publiées après accord de l\'équipe Faysal Interconnex.'}
   function mkNote(msg){return '<p class="ob-hint">'+esc(msg)+'</p>'}
+  /* motif, « que faire » et remarque de l'équipe, tels que le membre les lit */
+  function mkWhyBlock(list,code,note){
+    var r=mkWhyRow(list,code); if(!r&&!note) return '';
+    return '<div class="mk-why">'+(r?'<p><b>Motif :</b> '+esc(r[1])+'</p><p><b>Que faire :</b> '+esc(r[2])+'</p>':'')+(note?'<p><b>Remarque de l\'équipe :</b> '+esc(note)+'</p>':'')+'</div>';
+  }
 
   /* ---------- décor : icônes, vignettes de produits, avatars, étiquette de prix ---------- */
   function mkSvg(d,sz,sw){return '<svg viewBox="0 0 24 24" width="'+(sz||20)+'" height="'+(sz||20)+'" fill="none" stroke="currentColor" stroke-width="'+(sw||1.9)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
@@ -8612,6 +8805,12 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     adm:'<path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
     pin:'<path d="M12 21s-6.5-5.7-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',
     plus:'<path d="M12 5v14M5 12h14"/>',
+    bell:'<path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/>',
+    chat:'<path d="M4 5h16v11H10l-4 4v-4H4z"/>',
+    mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+    up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+    down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
     shield:'<path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'
   };
   var MK_ART={
@@ -8636,17 +8835,32 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
 
   /* ---------- en-tête commun : bandeau, mode essai, onglets ---------- */
+  /* cloche : nombre d'avis non lus de l'équipe */
+  function mkBellHTML(){
+    if(MK_REAL&&!MKD.me.joined&&!MKD.me.suspended) return '';
+    var n=mkUnread();
+    return '<button class="icon-btn mk-bell" type="button" id="mkBell" data-mk="notes" aria-label="Mes avis'+(n?' : '+n+' non lu'+(n>1?'s':''):'')+'">'+mkSvg(MK_IC.bell,22)+(n?'<i>'+(n>9?'9+':n)+'</i>':'')+'</button>';
+  }
+  function mkBellUpd(){var b=document.getElementById('mkBell'); if(b) b.outerHTML=mkBellHTML(); var m=document.getElementById('mkMsgBtn'); if(m) m.outerHTML=mkMsgBtnHTML()}
+  function mkMsgBtnHTML(){
+    if(!MK_MSG) return '';
+    var n=mkChatUnread();
+    return '<button class="icon-btn mk-bell" type="button" id="mkMsgBtn" data-mk="msgs" aria-label="Messages'+(n?' : '+n+' non lu'+(n>1?'s':''):'')+'">'+mkSvg(MK_IC.chat,22)+(n?'<i>'+n+'</i>':'')+'</button>';
+  }
+  function mkSuspHTML(){
+    return MK_REAL&&MKD.me.suspended?'<p class="mk-warn" role="alert">Votre compte est suspendu : vos annonces ne s\'affichent plus. <button class="link" type="button" data-mk="notes">Lire l\'avis de l\'équipe</button></p>':'';
+  }
   function mkHero(){
     var m=MKD.me,zone=m.commune?m.commune+' · '+m.dept:'Bénin';
-    return '<header class="mk-hero">'+MK_CROWD+'<div class="mk-hero-in"><h2>Marché</h2>'+
-      '<button class="icon-btn" type="button" data-x="closepg" aria-label="'+esc(t('close'))+'">✕</button></div><div class="mk-sub"><p class="mk-zone">'+mkSvg(MK_IC.pin,15)+esc(zone)+'</p>'+(MK_REAL?'':'<span class="mk-essai">Essai · données fictives</span>')+'</div></header>';
+    return '<header class="mk-hero">'+MK_CROWD+'<div class="mk-hero-in"><h2>Marché</h2><span class="mk-hero-btns">'+mkMsgBtnHTML()+mkBellHTML()+
+      '<button class="icon-btn" type="button" data-x="closepg" aria-label="'+esc(t('close'))+'">✕</button></span></div><div class="mk-sub"><p class="mk-zone">'+mkSvg(MK_IC.pin,15)+esc(zone)+'</p>'+(MK_REAL?'':'<span class="mk-essai">Essai · données fictives</span>')+'</div></header>';
   }
   function mkHead(noTabs){
     var tabs=[['list','Annonces'],['prest','Prestataires'],['mine','Mes annonces'],['prof','Mon profil']],cur=MK_TAB[MKS.v]||'list',
         roles=[['member','Membre'],['verified','Membre vérifié'],['admin','Administrateur']],
         rl=roles.filter(function(r){return r[0]===MKD.role})[0][1]+(MKD.role==='member'&&MKD.me.vOk?' (vérifié par l\'équipe)':''),
         nAdm=mkIsAdmin()?mkAdmPending().length+mkAdmReports().length+mkAdmUsers().length:0;
-    return mkHero()+(MK_REAL?mkAcctBar():
+    return mkHero()+mkSuspHTML()+(MK_REAL?mkAcctBar():
       '<details class="faq mk-demo"><summary>Mode essai · rôle : '+esc(rl)+'</summary>'+
       '<p class="ob-hint">Les annonces, les membres et les numéros sont fictifs. Rien n\'est envoyé et aucun appel ne part. Choisissez un rôle pour tout tester. Ce choix n\'existe que dans l\'essai : en vrai, seul le compte de l\'équipe Faysal Interconnex aura l\'écran d\'administration, et les membres ne le verront jamais.</p>'+
       '<label class="srow"><span style="flex:1 1 100%">Je suis</span><select class="txt-in" id="mkRole">'+mkOpt(roles,MKD.role)+'</select></label>'+
@@ -8665,7 +8879,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
   function mkResHTML(){
     var L=mkFilter(MKS.f);
-    return '<p class="ob-hint mk-count" id="mkN">'+L.length+' annonce'+(L.length>1?'s':'')+'</p>'+
+    return '<p class="ob-hint mk-count" id="mkN">'+L.length+' annonce'+(L.length>1?'s':'')+'</p>'+(L.length?mkListenBtn('list','','Écouter les annonces'):'')+
       (L.length?L.map(mkCard).join(''):mkEmpty('Aucune annonce ne correspond. Retirez un filtre ou publiez la vôtre.','<button class="btn" type="button" data-mk="clearf">Retirer les filtres</button>'));
   }
   function mkFnCount(){var f=MKS.f; return (f.prod?1:0)+(f.dept?1:0)+(f.qty?1:0)+(f.near?1:0)}
@@ -8674,7 +8888,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     var f=MKS.f;
     return '<div class="sheet-in">'+mkHead()+
       '<section class="sbox mk-find"><div class="mk-sbar">'+
-      '<input class="txt-in mk-search" id="mkq" type="search" autocomplete="off" placeholder="Rechercher" value="'+esc(f.q)+'">'+
+      '<input class="txt-in mk-search" id="mkq" type="search" autocomplete="off" placeholder="Rechercher" value="'+esc(f.q)+'">'+mkMicBtn('mkq')+
       '<button type="button" class="mk-flt-btn" data-mk="fopen" aria-expanded="'+(MKS.fo?'true':'false')+'" aria-controls="mkFlt">'+mkSvg(MK_IC.sliders,20)+'<span>Filtres</span><i class="mk-fn" id="mkFn"'+(mkFnCount()?'':' hidden')+'>'+mkFnCount()+'</i></button></div>'+
       '<div class="pc-bar mk-chips">'+[['','Toutes'],['offer','Offres'],['demand','Demandes']].map(function(c){return '<button type="button" class="pc-chip'+(f.sens===c[0]?' on':'')+'" data-mk="sens" data-v="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>'+
       '<div class="mk-flt" id="mkFlt"'+(MKS.fo?'':' hidden')+'><select class="txt-in" id="mkProd">'+mkOpt(MK_PRODS,f.prod,'Produit')+'</select><select class="txt-in" id="mkDept">'+mkDeptOpts(f.dept,'Département')+'</select>'+
@@ -8687,12 +8901,12 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   /* ---------- contact (réservé aux membres vérifiés) ---------- */
   function mkContactHTML(u){
     if(u.id==='me'||(MK_REAL&&mkIsAdmin()&&!MKD.me.joined)) return '';
-    var h='<section class="sbox"><h3 class="sec">Contact</h3>';
+    var h='<section class="sbox"><h3 class="sec">Contact</h3>'+(MK_MSG&&!mkBlocked(u.id)?'<button class="btn primary" type="button" data-mk="mwrite" data-id="'+esc(u.id)+'" data-ad="'+esc(MKS.v==='ad'?MKS.id:'')+'">'+mkSvg(MK_IC.chat,18)+' Écrire un message</button>'+mkNote('Le numéro reste caché dans les messages.'):'');
     if(!mkIsV()){
       h+=mkNote('Le contact est réservé aux membres vérifiés.')+
         (MKD.me.ask&&MKD.me.vdoc?'<span class="pill warn">Demande de vérification envoyée</span>':'<button class="btn primary" type="button" data-mk="askv">Vérifier mon identité</button>');
     } else if(!MKREV[u.id]){
-      h+='<button class="btn primary" type="button" data-mk="reveal" data-id="'+esc(u.id)+'">Voir le contact</button>'+mkNote('Chaque affichage est enregistré. Limite : '+MK_LIM.contacts+' par jour.');
+      h+='<button class="btn primary" type="button" data-mk="reveal" data-id="'+esc(u.id)+'">Voir le contact</button>'+mkNote('Chaque affichage est enregistré.'+(mkLimOn('contacts')?' Limite : '+MK_LIM.contacts+' par jour.':''));
     } else {
       var n=mkTel(u);
       h+='<b class="mk-tel" dir="ltr">+229 '+esc(mkTelShow(u))+'</b><div class="act-row">'+
@@ -8719,7 +8933,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       '<article class="mk-fiche p-'+esc(a.prod)+'"><div class="mk-fart">'+(ph0?'<img alt="Photo de l\'annonce" src="'+ph0+'">':mkArt(a.prod,92))+
         '<span class="mk-fkind">'+mkKindPill(a)+(mine?mkStPill(a):'')+'</span></div>'+
       '<div class="mk-fbody"><h3 class="mk-title">'+esc(mkProdName(a.prod))+' · '+esc(mkQty(a.qty))+'</h3>'+
-      '<div class="mk-pricebox"><span>Prix indicatif</span>'+mkTag(a.price,true)+'</div>'+
+      mkListenBtn('ad',a.id,'Écouter l\'annonce')+'<div class="mk-pricebox"><span>Prix indicatif</span>'+mkTag(a.price,true)+'</div>'+
       '<dl class="mk-facts"><div><dt>Lieu</dt><dd>'+esc(mkZone(a))+'</dd></div><div><dt>Disponible à partir du</dt><dd>'+esc(fdate(a.avail))+'</dd></div>'+
       '<div><dt>Publiée</dt><dd>'+esc(mkAgo(a.created))+'</dd></div><div><dt>Expire le</dt><dd>'+esc(fdate(a.exp))+'</dd></div></dl>'+
       (a.notes?'<p class="mk-notes">'+esc(a.notes)+'</p>':'')+(a.note&&mine?mkNote(a.note):'')+
@@ -8764,7 +8978,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       '<div class="lv-r"><span>Zone du profil</span><b>'+esc(m.commune?m.commune+' ('+m.dept+')':'à renseigner')+'</b></div>'+
       '<label class="srow"><span style="flex:1 1 100%">Quartier ou village (facultatif)</span><input class="txt-in" id="mkfQuart" autocomplete="off" value="'+esc(F.quartier)+'"></label>'+
       '<label class="srow"><span style="flex:1 1 100%">Disponible à partir du</span><input class="txt-in" id="mkfAvail" type="date" value="'+esc(F.avail)+'"></label>'+
-      '<label class="srow"><span style="flex:1 1 100%">Notes (facultatif)</span><textarea class="txt-in" id="mkfNotes" rows="3" maxlength="300">'+esc(F.notes)+'</textarea></label>'+
+      '<label class="srow"><span style="flex:1 1 100%">Notes (facultatif)</span><textarea class="txt-in" id="mkfNotes" rows="3" maxlength="300">'+esc(F.notes)+'</textarea></label>'+mkMicBtn('mkfNotes','Parler pour écrire')+
       '<div><span class="hello">Photos (jusqu\'à 3, réduites automatiquement)</span><div class="mk-phs" id="mkPh">'+mkPhHTML(F)+'</div><input type="file" id="mkFile" accept="image/*" hidden></div>'+
       mkNote(mkPendingNote())+
       '<div class="act-row"><button class="btn primary" type="button" data-mk="submit">'+(F.id?'Enregistrer':'Publier')+'</button><button class="btn" type="button" data-mk="back">Annuler</button></div></section></div>';
@@ -8785,30 +8999,70 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     if(chk==='terms'){toast('Acceptez d\'abord les conditions du marché.'); mkGo('terms'); return}
     if(chk==='name'){toast('Indiquez votre nom affiché dans Mon profil.'); mkGo('prof'); return}
     if(chk==='zone'){toast('Indiquez votre zone (département et commune) dans Mon profil.'); mkGo('prof'); return}
-    if(chk==='limit_active'){toast('Limite atteinte : '+MK_LIM.active+' annonces actives. Retirez-en une.'); return}
-    if(chk==='limit_day'){toast('Limite atteinte : '+MK_LIM.perDay+' publications par jour.'); return}
-    if(MK_REAL){mkSubmitReal(F,qty,price); return}
-    var av=F.avail?new Date(F.avail+'T12:00:00').getTime():Date.now();
-    var a=mkPublish({kind:F.kind,prod:F.prod,qty:qty,price:price>0?price:null,dept:m.dept,commune:m.commune,quartier:String(F.quartier||'').trim(),avail:av,notes:String(F.notes||'').trim(),ph:F.ph.slice()},F.id);
-    MKS.form=null; MKS.stack=[]; MKS.v='mine'; MKS.id='';
-    toast(a&&a.status==='pending'?'Annonce enregistrée : en attente de validation.':'Annonce publiée.');
-    repage('mk');
+    if(chk==='limit_active'||chk==='limit_day'){toast(mkLimMsg(chk)); return}
+    var go=function(){
+      if(MK_REAL){mkSubmitReal(F,qty,price); return}
+      var av=F.avail?new Date(F.avail+'T12:00:00').getTime():Date.now();
+      var a=mkPublish({kind:F.kind,prod:F.prod,qty:qty,price:price>0?price:null,dept:m.dept,commune:m.commune,quartier:String(F.quartier||'').trim(),avail:av,notes:String(F.notes||'').trim(),ph:F.ph.slice()},F.id);
+      MKS.form=null; MKS.stack=[]; MKS.v='mine'; MKS.id='';
+      toast(a&&a.status==='pending'?'Annonce enregistrée : en attente de validation.':'Annonce publiée.');
+      repage('mk');
+    };
+    mkPriceGate(F.prod,price,go);
+  }
+  /* prix très éloigné du prix habituel : on prévient AVANT la publication ; le membre corrige ou publie quand même (l'équipe relit) */
+  function mkPriceGate(prod,price,go){
+    if(!(price>0)||prod==='autre'){go(); return}
+    if(!MK_REAL){var i0=mkPriceInfo(prod,price); if(i0.odd) mkPriceDlg(prod,price,i0,go); else go(); return}
+    var btn=document.querySelector('#pg [data-mk="submit"]'); if(btn) btn.disabled=true;
+    mkPriceCheckReal(prod,price).then(function(i){
+      if(btn) btn.disabled=false;
+      if(i&&i.odd) mkPriceDlg(prod,price,{odd:true,side:i.side,lo:+i.lo,hi:+i.hi,min:+i.min,max:+i.max},go); else go();
+    });
+  }
+  function mkPriceDlg(prod,price,info,go){
+    dlg('<h3>Vérifiez le prix</h3><p class="mk-alert" role="alert">'+esc(mkPriceText(prod,price,info))+'</p>'+
+      '<p class="ob-hint">Le prix se donne pour 1 kg. Sans relecture, il doit rester entre '+esc(fmt(info.min))+' et '+esc(fmt(info.max))+' FCFA le kg.</p>'+
+      ''+(mkSpeakOK()?'<button class="btn mk-listen" type="button" id="mkPaSay">'+mkSvg(MK_IC.spk,20)+'<span>Écouter</span></button>':'')+'<div class="act-row"><button class="btn primary" type="button" id="mkPaFix">Corriger le prix</button><button class="btn" type="button" id="mkPaGo">Publier quand même (relue par l\'équipe)</button></div>',function(d){
+      var sy=d.querySelector('#mkPaSay'); if(sy) sy.onclick=function(){mkSpeak(mkPriceText(prod,price,info)+' Le prix se donne pour un kilo. Corrigez le prix, ou publiez quand même : l\'équipe relira l\'annonce.')};
+      d.querySelector('#mkPaFix').onclick=function(){mkSpeakStop(); d.remove(); var i=document.getElementById('mkfPrice'); if(i){i.focus(); try{i.select()}catch(e){}}};
+      d.querySelector('#mkPaGo').onclick=function(){mkSpeakStop(); d.remove(); go()};
+    },true);
   }
 
   /* ---------- 4. Mes annonces ---------- */
   function mkMineHTML(){
     var L=mkMine();
     return '<div class="sheet-in">'+mkHead()+
-      '<section class="sbox"><button class="btn primary" type="button" data-mk="newpub">Publier une annonce</button>'+mkNote(mkPendingNote()+' Limites : '+MK_LIM.active+' annonces actives, '+MK_LIM.perDay+' publications par jour. Une annonce expire après '+MK_LIM.days+' jours.')+'</section>'+
+      '<section class="sbox"><button class="btn primary" type="button" data-mk="newpub">Publier une annonce</button>'+mkNote(mkPendingNote()+' '+mkLimNote()+'Une annonce expire après '+MK_LIM.days+' jours.')+'</section>'+
       (L.length?L.map(function(a){
         var s=mkSt(a);
         return '<section class="sbox cx-card mk-card"><div class="cx-top">'+mkTile(a,'sm')+'<b class="cx-name">'+esc(mkProdName(a.prod))+' · '+esc(mkQty(a.qty))+'</b>'+mkStPill(a)+'</div>'+
           '<div class="lv-r"><span>'+(a.price?esc(fmt(a.price))+' FCFA / kg':'Prix à discuter')+'</span><b>'+esc(a.commune)+'</b></div>'+
-          (a.note&&(s==='pending'||s==='refused')?mkNote(a.note):'')+
+          (a.note&&(s==='pending'||s==='refused')?mkNote(a.note):'')+(a.why&&(s==='refused'||a.hidden)?mkWhyBlock(MK_AD_WHY,a.why,a.tnote):'')+
           '<div class="act-row"><button class="btn" type="button" data-mk="ad" data-id="'+esc(a.id)+'">Voir</button><button class="btn" type="button" data-mk="edit" data-id="'+esc(a.id)+'">Modifier</button>'+
           (s==='expired'||s==='withdrawn'?'<button class="btn primary" type="button" data-mk="renew" data-id="'+esc(a.id)+'">Renouveler</button>':'')+
           (s==='published'||s==='pending'?'<button class="btn" type="button" data-mk="withdraw" data-id="'+esc(a.id)+'">Retirer</button>':'')+'</div></section>';
       }).join(''):mkEmpty('Vous n\'avez publié aucune annonce. Publiez la première : elle sera vue par les membres de votre zone.'))+'</div>';
+  }
+
+  /* ---------- Mes avis : les décisions de l'équipe, avec le motif ---------- */
+  function mkNoticeCtx(c){var p=String(c||'').split(' · '); if(p.length>=2&&MK_PRODS.some(function(x){return x[0]===p[0]})) p[0]=mkProdName(p[0]); return p.join(' · ')}
+  function mkNotesHTML(){
+    var head='<div class="sheet-in">'+mkHead()+'<button class="link mk-back" type="button" data-mk="back">← Retour</button>';
+    if(MK_REAL&&!MKR.notesOk) return head+'<section class="sbox"><h3 class="sec">Mes avis</h3><p class="ob-hint">Chargement…</p></section></div>';
+    var L=MKD.notices||[];
+    setTimeout(function(){if(pg.dataset.k==='mk'&&MKS.v==='notes'){if(MK_REAL) mkNotesMarkRead(); else {mkNoticesRead(); mkBellUpd()}}},700);
+    return head+'<section class="sbox"><h3 class="sec">Mes avis</h3>'+mkNote('Quand l\'équipe Faysal Interconnex décide de votre annonce ou de votre profil, vous le lisez ici avec le motif. Le nom d\'une personne qui vous a signalé n\'est jamais donné.')+'</section>'+
+      (L.length?L.map(function(n){
+        var K=MK_NOTICE[n.kind]||['info',n.kind],isV=/^verif/.test(n.kind),why=isV?MK_VF_WHY:MK_AD_WHY,a=n.ref&&!isV?mkAd(n.ref):null;
+        return '<section class="sbox cx-card mk-card mk-notice'+(n.read?'':' new')+'"><div class="cx-top"><b class="cx-name">'+esc(K[1])+'</b><span class="pill '+K[0]+'">'+(n.read?'':'Nouveau · ')+esc(mkAgo(n.at))+'</span></div>'+
+          (n.ctx?'<div class="lv-r"><span>'+(isV?'Pièce':'Annonce')+'</span><b>'+esc(isV?n.ctx:mkNoticeCtx(n.ctx))+'</b></div>':'')+
+          mkWhyBlock(why,n.why,n.note)+mkListenBtn('notice',n.id,'Écouter cet avis')+
+          (n.kind==='ad_refused'&&a&&mkSt(a)==='refused'?'<div class="act-row"><button class="btn primary" type="button" data-mk="edit" data-id="'+esc(a.id)+'">Corriger l\'annonce</button></div>':'')+
+          (n.kind==='ad_hidden'?'<div class="act-row"><button class="btn" type="button" data-mk="tab" data-v="mine">Mes annonces</button></div>':'')+
+          (n.kind==='verif_refused'&&!mkIsV()?'<div class="act-row"><button class="btn primary" type="button" data-mk="askv">Envoyer de nouveau</button></div>':'')+'</section>';
+      }).join(''):mkEmpty('Aucun avis pour le moment.'))+'</div>';
   }
 
   /* ---------- 5. Mon profil ---------- */
@@ -8816,7 +9070,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     var m=MKD.me,body;
     if(mkIsV()) body='<span class="pill ok">✓ Profil vérifié</span>'+(m.vAt?mkNote('Vérifié le '+fdate(m.vAt)+(m.vType?' · '+mkIdtName(m.vType):'')+'.'):'')+mkNote('Vos annonces sont publiées sans validation préalable et vous voyez les numéros des autres membres.');
     else if(m.ask&&m.vdoc) body='<span class="pill warn">Demande envoyée</span>'+mkNote('L\'équipe Faysal Interconnex examine vos pièces. Elles seront supprimées dès sa décision.')+'<button class="btn" type="button" data-mk="vcancel">Annuler la demande et supprimer mes pièces</button>';
-    else if(m.refused) body='<span class="pill warn">Demande refusée</span>'+mkNote('Vos pièces ont été supprimées. Vous pouvez envoyer une nouvelle demande avec des informations exactes.')+'<button class="btn primary" type="button" data-mk="askv">Envoyer de nouveau</button>';
+    else if(m.refused) body='<span class="pill warn">Demande refusée</span>'+mkWhyBlock(MK_VF_WHY,m.vWhy,m.vNote)+mkNote('Vos pièces ont été supprimées. Vous pouvez envoyer une nouvelle demande avec des informations exactes.')+'<button class="btn primary" type="button" data-mk="askv">Envoyer de nouveau</button>';
     else body=mkNote('Un profil vérifié voit les numéros de téléphone et publie sans validation préalable. Vous envoyez votre photo, votre pièce d\'identité et ses informations ; seule l\'équipe Faysal Interconnex les voit et elles sont supprimées dès sa décision.')+'<button class="btn primary" type="button" data-mk="askv">Vérifier mon identité</button>';
     return '<section class="sbox"><h3 class="sec">Vérification</h3>'+body+'</section>';
   }
@@ -9014,11 +9268,69 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       (MK_DEMO?'<button class="btn primary" type="button" data-mk="call">Appeler</button><button class="btn" type="button" data-mk="wa">WhatsApp</button>'
         :'<a class="btn primary" href="tel:+229'+n+'">Appeler</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/229'+n+'?text='+encodeURIComponent(MK_TMSG[kind]||MK_TMSG.rep)+'">WhatsApp</a>')+'</div>';
   }
+  /* ---------- Réglages de l'équipe : alerte de prix, prix de référence, limites ---------- */
+  function mkAdmSetModel(){
+    if(MK_REAL){
+      var r=MKD.admSet; if(!r) return null; var refs={};
+      (r.refs||[]).forEach(function(x){refs[x.prod]=[+x.lo,+x.hi]});
+      return {lo:+r.price_lo_mult,hi:+r.price_hi_mult,active:r.lim_active,day:r.lim_day,contacts:r.lim_contacts,refs:refs};
+    }
+    var S=mkSetGet(); return {lo:S.lo,hi:S.hi,active:S.active==null?null:S.active,day:S.day==null?null:S.day,contacts:S.contacts==null?null:S.contacts,refs:S.refs};
+  }
+  function mkNumTxt(x){return x==null?'':String(x).replace('.',',')}
+  function mkAdmSetHTML(){
+    if(MK_REAL&&!MKR.setOk) return '<section class="sbox"><p class="ob-hint">Chargement…</p></section>';
+    var M=mkAdmSetModel(); if(!M) return '<section class="sbox"><p class="ob-hint">Réglages indisponibles. Réessayez.</p></section>';
+    var prods=MK_PRODS.filter(function(p){return p[0]!=='autre'});
+    return '<section class="sbox"><h3 class="sec">Alerte de prix</h3>'+
+      mkNote('Avant la publication, l\'application avertit le membre quand son prix est plus bas que « prix bas × coefficient bas » ou plus haut que « prix haut × coefficient haut ». S\'il publie quand même, l\'annonce est relue par l\'équipe.')+
+      '<label class="srow"><span style="flex:1 1 100%">Coefficient bas (entre 0,1 et 1)</span><input class="txt-in" id="mkSLo" inputmode="decimal" autocomplete="off" value="'+esc(mkNumTxt(M.lo))+'"></label>'+
+      '<label class="srow"><span style="flex:1 1 100%">Coefficient haut (entre 1 et 20)</span><input class="txt-in" id="mkSHi" inputmode="decimal" autocomplete="off" value="'+esc(mkNumTxt(M.hi))+'"></label>'+
+      '<div class="act-row"><button class="btn primary" type="button" data-mk="setsave" data-k="coef">Enregistrer les coefficients</button></div></section>'+
+      '<section class="sbox"><h3 class="sec">Prix habituels (FCFA par kg)</h3>'+
+      mkNote('Prix bas et prix haut du kg pour chaque produit. Le « sans relecture » montre ce que le membre peut publier sans alerte.')+
+      prods.map(function(p){
+        var r=M.refs[p[0]]||[0,0];
+        return '<div class="mk-refrow"><b>'+esc(p[1])+'</b><div class="mk-refin"><label><span>Bas</span><input class="txt-in" id="mkRL_'+esc(p[0])+'" inputmode="numeric" autocomplete="off" value="'+esc(r[0]||'')+'"></label>'+
+          '<label><span>Haut</span><input class="txt-in" id="mkRH_'+esc(p[0])+'" inputmode="numeric" autocomplete="off" value="'+esc(r[1]||'')+'"></label></div>'+
+          '<small>Sans relecture : de '+esc(fmt(Math.ceil(r[0]*M.lo)))+' à '+esc(fmt(Math.floor(r[1]*M.hi)))+' FCFA le kg</small>'+
+          '<button class="btn" type="button" data-mk="refsave" data-p="'+esc(p[0])+'">Enregistrer '+esc(p[1].toLowerCase())+'</button></div>';
+      }).join('')+'</section>'+
+      '<section class="sbox"><h3 class="sec">Limites</h3>'+
+      mkNote('Par défaut, aucune limite. Laissez un champ vide pour « sans limite ». Un nombre fixe le maximum pour chaque membre.')+
+      '<label class="srow"><span style="flex:1 1 100%">Annonces actives par membre</span><input class="txt-in" id="mkSLa" inputmode="numeric" autocomplete="off" placeholder="Sans limite" value="'+esc(M.active==null?'':M.active)+'"></label>'+
+      '<label class="srow"><span style="flex:1 1 100%">Publications par jour et par membre</span><input class="txt-in" id="mkSLd" inputmode="numeric" autocomplete="off" placeholder="Sans limite" value="'+esc(M.day==null?'':M.day)+'"></label>'+
+      '<label class="srow"><span style="flex:1 1 100%">Contacts vus par jour et par membre</span><input class="txt-in" id="mkSLc" inputmode="numeric" autocomplete="off" placeholder="Sans limite" value="'+esc(M.contacts==null?'':M.contacts)+'"></label>'+
+      '<div class="act-row"><button class="btn primary" type="button" data-mk="setsave" data-k="lim">Enregistrer les limites</button></div>'+
+      mkNote('Ne change pas : 3 photos par annonce, 3 signalements différents masquent l\'annonce, les 3 premières annonces d\'un membre sont relues.')+'</section>';
+  }
+  function mkNumIn(id){var e=document.getElementById(id); if(!e) return NaN; var v=String(e.value).trim().replace(',','.'); return v===''?null:+v}
+  function mkSetClick(b,a){
+    var p,lo,hi;
+    if(a==='refsave'){
+      p=b.dataset.p; lo=mkNumIn('mkRL_'+p); hi=mkNumIn('mkRH_'+p);
+      if(!(lo>=1)||!(hi>=lo)||lo!==Math.floor(lo)||hi!==Math.floor(hi)||hi>1000000){toast('Indiquez deux prix entiers : le bas, puis le haut (le haut au moins égal au bas).'); return}
+      if(MK_REAL){mkAdmRefSend(b,p,lo,hi); return}
+      mkSetGet().refs[p]=[lo,hi]; mkSave(); toast('Prix habituels enregistrés.'); repage('mk'); return;
+    }
+    if(b.dataset.k==='coef'){
+      lo=mkNumIn('mkSLo'); hi=mkNumIn('mkSHi');
+      if(!(lo>0&&lo<=1)){toast('Le coefficient bas doit être entre 0,1 et 1 (par exemple 0,5).'); return}
+      if(!(hi>=1&&hi<=20)){toast('Le coefficient haut doit être entre 1 et 20 (par exemple 1,5).'); return}
+      if(MK_REAL){mkAdmSetSend(b,[['price_lo_mult',lo],['price_hi_mult',hi]]); return}
+      mkSetSave('lo',lo); mkSetSave('hi',hi); toast('Réglage enregistré.'); repage('mk'); return;
+    }
+    var A=mkNumIn('mkSLa'),Dd=mkNumIn('mkSLd'),C=mkNumIn('mkSLc'),ok=function(x){return x===null||(x>=1&&x<=100000&&x===Math.floor(x))};
+    if(!ok(A)||!ok(Dd)||!ok(C)){toast('Indiquez un nombre entier (1 au moins), ou laissez vide pour « sans limite ».'); return}
+    if(MK_REAL){mkAdmSetSend(b,[['lim_active',A],['lim_day',Dd],['lim_contacts',C]]); return}
+    mkSetSave('active',A); mkSetSave('day',Dd); mkSetSave('contacts',C); toast('Limites enregistrées.'); repage('mk');
+  }
   function mkAdmHTML(){
     if(!mkIsAdmin()) return mkListHTML();
     if(MK_REAL&&MKS.adm==='usr') setTimeout(mkLoadPieces,30);
+    if(MK_REAL&&MKS.adm==='set'&&!MKR.setOk&&!MKR.setBusy) setTimeout(mkAdmSetOpen,30);
     var P=mkAdmPending(),R=mkAdmReports(),US=mkAdmUsers(),sub=MKS.adm;
-    var tabs=[['val','À valider ('+P.length+')'],['rep','Signalements ('+R.length+')'],['usr','Profils ('+US.length+')']];
+    var tabs=[['val','À valider ('+P.length+')'],['rep','Signalements ('+R.length+')'],['usr','Profils ('+US.length+')'],['set','Réglages']];
     var h='<div class="sheet-in">'+mkHead()+'<div class="mk-tabs sub" role="tablist">'+tabs.map(function(x){return '<button type="button" role="tab" class="mk-tab" aria-selected="'+(sub===x[0])+'" data-mk="admtab" data-v="'+x[0]+'">'+esc(x[1])+'</button>'}).join('')+'</div>';
     if(sub==='val'){
       h+=P.length?P.map(function(a){var u=mkUser(a.by)||{name:'—'};
@@ -9031,8 +9343,10 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
         return '<section class="sbox cx-card mk-card"><div class="cx-top"><b class="cx-name">'+esc(a?mkProdName(a.prod)+' · '+mkQty(a.qty):'Profil')+'</b><span class="pill warn">'+esc(why)+'</span></div>'+
           '<div class="lv-r"><span>Membre visé</span><b>'+esc(r.user==='me'?(u.name||'Moi'):u.name)+'</b></div><div class="lv-r"><span>Signalé par</span><b>'+esc(r.by==='me'?'Moi (essai)':(by?by.name:(MK_REAL?'Membre':r.by)))+'</b></div>'+
           (a?'<div class="lv-r"><span>Signalements sur cette annonce</span><b>'+a.rep.length+(a.hidden?' · masquée':'')+'</b></div>':'')+
-          mkTeamContactHTML(r.user,'rep')+'<div class="act-row">'+(a?'<button class="btn primary" type="button" data-mk="rhide" data-id="'+esc(r.id)+'">Masquer l\'annonce</button>':'')+'<button class="btn" type="button" data-mk="rsus" data-id="'+esc(r.id)+'">Suspendre le membre</button><button class="btn" type="button" data-mk="rclose" data-id="'+esc(r.id)+'">Classer sans suite</button></div></section>'}).join('')
+          mkTeamContactHTML(r.user,'rep')+mkChatReadHTML(r)+'<div class="act-row">'+(a?'<button class="btn primary" type="button" data-mk="rhide" data-id="'+esc(r.id)+'">Masquer l\'annonce</button>':'')+'<button class="btn" type="button" data-mk="rsus" data-id="'+esc(r.id)+'">Suspendre le membre</button><button class="btn" type="button" data-mk="rclose" data-id="'+esc(r.id)+'">Classer sans suite</button></div></section>'}).join('')
         :'<section class="sbox"><p class="ob-hint">Aucun signalement à traiter.</p></section>';
+    } else if(sub==='set'){
+      h+=mkAdmSetHTML()+mkChatLogHTML();
     } else {
       h+=US.length?US.map(function(u){
         var d=u.vdoc,same=d&&nm(d.name)===nm(u.name);
@@ -9049,25 +9363,176 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     return h+'</div>';
   }
 
+  /* ---------- accès pour tous : écouter (lecture à voix haute) et dicter (la voix remplace le clavier) ----------
+     Ça dépend des voix et de la reconnaissance vocale installées sur le téléphone ; sans elles, les boutons ne s'affichent pas. */
+  var MKA={on:false};
+  function mkSpeakOK(){return !!(window.speechSynthesis&&window.SpeechSynthesisUtterance)}
+  function mkSpeakStop(){if(!MKA.on) return; try{window.speechSynthesis.cancel()}catch(e){} MKA.on=false; mkListenUpd()}
+  function mkListenUpd(){[].forEach.call(document.querySelectorAll('.mk-listen'),function(b){var sp=b.querySelector('span'); if(sp) sp.textContent=MKA.on?'Arrêter la lecture':(b.dataset.lbl||'Écouter'); b.classList.toggle('on',MKA.on)})}
+  function mkSpeak(text){
+    if(!mkSpeakOK()){toast('La lecture à voix haute n\'est pas disponible sur ce téléphone.'); return}
+    if(MKA.on){mkSpeakStop(); return}
+    var u=new SpeechSynthesisUtterance(String(text).replace(/\s+/g,' ').trim()),done=function(){MKA.on=false; mkListenUpd()};
+    u.lang=vcLang(); u.rate=.9; u.onend=done; u.onerror=done; MKA.on=true;
+    try{window.speechSynthesis.cancel(); window.speechSynthesis.speak(u)}catch(e){done()}
+    mkListenUpd();
+  }
+  function mkListenBtn(what,id,lbl){
+    if(!mkSpeakOK()) return '';
+    return '<button class="btn mk-listen" type="button" data-mk="say" data-what="'+what+'" data-id="'+esc(id||'')+'" data-lbl="'+esc(lbl||'Écouter')+'">'+mkSvg(MK_IC.spk,20)+'<span>'+esc(lbl||'Écouter')+'</span></button>';
+  }
+  function mkAdSpeech(a,u){
+    return (a.kind==='offer'?'Offre':'Demande')+' de '+mkProdName(a.prod).toLowerCase()+', '+fmt(a.qty)+' kilos. '+(a.price?'Prix : '+fmt(a.price)+' francs CFA le kilo. ':'Prix à discuter. ')+
+      'Lieu : '+mkZone(a)+'. '+(u&&u.name?'Publiée par '+u.name+(u.verified?', profil vérifié':'')+'. ':'')+'Publiée '+mkAgo(a.created)+'.';
+  }
+  function mkNoticeSpeech(n){
+    var K=MK_NOTICE[n.kind]||['',n.kind],isV=/^verif/.test(n.kind),r=mkWhyRow(isV?MK_VF_WHY:MK_AD_WHY,n.why);
+    return K[1]+'. '+(n.ctx?(isV?n.ctx:mkNoticeCtx(n.ctx))+'. ':'')+(r?'Motif : '+r[1]+'. Que faire : '+r[2]+' ':'')+(n.note?'Remarque de l\'équipe : '+n.note:'');
+  }
+  function mkSayText(what,id){
+    if(what==='ad'){var a=mkAd(id); return a?mkAdSpeech(a,a.by==='me'?MKD.me:mkUser(a.by)):''}
+    if(what==='notice'){var n=(MKD.notices||[]).filter(function(x){return x.id===id})[0]; return n?mkNoticeSpeech(n):''}
+    var L=mkFilter(MKS.f);
+    return 'Il y a '+L.length+' annonce'+(L.length>1?'s':'')+'. '+L.slice(0,5).map(function(a){return mkAdSpeech(a,mkUser(a.by))}).join(' ')+(L.length>5?' Il y en a d\'autres : défilez la liste.':'');
+  }
+  function mkMicOK(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition||NATV)}
+  function mkMicBtn(id,lbl){
+    if(!mkMicOK()) return '';
+    return lbl?'<button class="btn mk-mic" type="button" data-mk="dictate" data-for="'+id+'">'+mkSvg(MK_IC.mic,20)+'<span>'+esc(lbl)+'</span></button>'
+      :'<button class="icon-btn mk-mic" type="button" data-mk="dictate" data-for="'+id+'" aria-label="Parler pour écrire">'+mkSvg(MK_IC.mic,20)+'</button>';
+  }
+  function mkDictate(id,btn){
+    var el=document.getElementById(id); if(!el) return;
+    var put=function(tx){tx=String(tx||'').trim(); if(!tx){toast('Je n\'ai rien entendu. Réessayez.'); return} el.value=(el.value?el.value+' ':'')+tx; el.dispatchEvent(new Event('input',{bubbles:true}))};
+    var off=function(){if(btn) btn.classList.remove('on')},na=function(){off(); toast('La dictée n\'est pas disponible sur ce téléphone.')};
+    var P=NATV?CPL('SpeechRecognition'):null,WS=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(btn) btn.classList.add('on');
+    if(P){
+      P.available().then(function(r){
+        if(!(r&&r.available)){na(); return}
+        return P.requestPermissions().then(function(p){
+          if(p&&p.speechRecognition&&p.speechRecognition!=='granted'){off(); toast('Autorisez le micro pour dicter.'); return}
+          return P.start({language:vcLang(),maxResults:1,partialResults:false,popup:false}).then(function(r2){off(); put(r2&&r2.matches&&r2.matches[0])},function(){off(); toast('Je n\'ai pas compris. Réessayez.')});
+        });
+      },na);
+    } else if(!NATV&&WS){
+      var R=new WS(); R.lang=vcLang(); R.interimResults=false; R.maxAlternatives=1;
+      R.onresult=function(e){put(e.results[0]&&e.results[0][0]&&e.results[0][0].transcript)};
+      R.onerror=function(){off(); toast('Je n\'ai pas compris. Réessayez.')}; R.onend=off;
+      try{R.start()}catch(e){na()}
+    } else na();
+  }
+
+  /* ---------- Messages (essai) ---------- */
+  var MKV={rec:null,chunks:[],t0:0,stream:null,tm:0,cid:'',send:false};
+  function mkBubble(m,ro){
+    var who=ro?'<b class="mk-l3">'+esc(m.from==='me'?'Membre qui signale':((mkUser(m.from)||{}).name||'Membre'))+'</b>':'';
+    return '<div class="mk-bub'+(m.from==='me'&&!ro?' me':'')+'">'+who+(m.k==='v'?'<audio controls preload="none" src="'+esc(m.data)+'"></audio><span class="mk-l3">'+(m.dur?m.dur+' s':'')+'</span>':'<p>'+esc(m.x)+'</p>')+'<span class="mk-l3">'+esc(mkAgo(m.at))+'</span></div>';
+  }
+  function mkMsgsHTML(){
+    var L=mkChats().filter(function(c){return !mkBlocked(c.with)&&c.msgs.length}).slice().sort(function(a,b){var x=mkChatLast(a),y=mkChatLast(b); return (y?y.at:0)-(x?x.at:0)});
+    return '<div class="sheet-in">'+mkHead()+'<button class="link mk-back" type="button" data-mk="back">← Retour</button>'+
+      '<section class="sbox"><h3 class="sec">Messages</h3>'+mkNote('Les messages restent dans le Marché : le numéro de téléphone reste caché. L\'équipe Faysal Interconnex ne lit une conversation que si une personne la signale.')+
+      '<p class="mk-warn">Essai : conversations fictives, rien n\'est envoyé.</p></section>'+
+      (L.length?L.map(function(c){
+        var u=mkUser(c.with)||{id:c.with,name:'—',kinds:[]},l=mkChatLast(c),nw=mkChatNew(c);
+        return '<button type="button" class="sbox cx-card mk-card mk-conv'+(nw?' new':'')+'" data-mk="chat" data-id="'+esc(c.id)+'">'+mkAv(u)+'<span class="mk-convtxt"><span class="cx-top"><b class="cx-name">'+esc(u.name)+'</b>'+(l?'<span class="mk-l3">'+esc(mkAgo(l.at))+'</span>':'')+'</span>'+
+          '<span class="mk-l3">'+esc(l?(l.k==='v'?'Message vocal':(l.from==='me'?'Vous : ':'')+l.x):'Aucun message')+'</span></span>'+(nw?'<i class="mk-new">Nouveau</i>':'')+'</button>';
+      }).join(''):mkEmpty('Aucune conversation. Ouvrez une annonce et touchez « Écrire un message ».'))+'</div>';
+  }
+  function mkChatBarHTML(c){
+    return '<section class="sbox mk-chatbar"><label class="srow"><span style="flex:1 1 100%">Votre message</span><textarea class="txt-in" id="mkMsgIn" rows="2" maxlength="500" placeholder="Écrivez ici"></textarea></label>'+
+      '<div class="act-row"><button class="btn primary" type="button" data-mk="msend" data-id="'+esc(c.id)+'">Envoyer</button>'+mkMicBtn('mkMsgIn','Dicter')+
+      (MKV.rec?'<button class="btn mk-rec" type="button" data-mk="mrecstop" data-id="'+esc(c.id)+'">'+mkSvg(MK_IC.mic,20)+' Envoyer le vocal</button><button class="btn" type="button" data-mk="mreccancel">Annuler</button>'
+        :'<button class="btn" type="button" data-mk="mrec" data-id="'+esc(c.id)+'">'+mkSvg(MK_IC.mic,20)+' Message vocal</button>')+'</div>'+
+      (MKV.rec?'<p class="mk-warn" role="status">Enregistrement… parlez, puis touchez « Envoyer le vocal » (30 secondes au plus).</p>':'')+'</section>';
+  }
+  function mkChatHTML(){
+    var c=mkChat(MKS.id); if(!c||mkBlocked(c.with)) return mkMsgsHTML();
+    c.seen=Date.now(); mkSave();
+    var u=mkUser(c.with)||{id:c.with,name:'—',kinds:[]},a=c.ad?mkAd(c.ad):null;
+    return '<div class="sheet-in">'+mkHead()+'<button class="link mk-back" type="button" data-mk="back">← Retour</button>'+
+      '<section class="sbox mk-chat-head"><div class="mk-who">'+mkAv(u,'lg')+'<div class="mk-whotxt"><div class="cx-top"><b class="cx-name">'+esc(u.name)+'</b>'+mkBadge(u)+'</div><span class="mk-l3">'+esc(u.commune?mkZone(u):'')+'</span></div></div>'+
+      (a?'<button type="button" class="link" data-mk="ad" data-id="'+esc(a.id)+'">À propos de : '+esc(mkProdName(a.prod)+' · '+mkQty(a.qty))+'</button>':'')+
+      mkNote('Le numéro de téléphone reste caché dans les messages. Ne payez jamais d\'avance.')+
+      (c.rep?'<span class="pill warn">Conversation signalée : l\'équipe peut la lire.</span>':'')+'</section>'+
+      '<section class="sbox mk-thread" id="mkThread" aria-live="polite">'+(c.msgs.length?c.msgs.map(function(m){return mkBubble(m)}).join(''):'<p class="ob-hint">Écrivez le premier message.</p>')+'</section>'+
+      mkChatBarHTML(c)+
+      '<section class="sbox"><div class="act-row"><button class="btn" type="button" data-mk="mreport" data-id="'+esc(c.id)+'">Signaler</button><button class="btn" type="button" data-mk="block" data-id="'+esc(c.with)+'">Bloquer</button></div></section></div>';
+  }
+  function mkChatRepage(){
+    if(pg.hidden||pg.dataset.k!=='mk'||MKS.v!=='chat') return;
+    var t=$('#mkMsgIn'),v=t?t.value:''; repage('mk'); var t2=$('#mkMsgIn'); if(t2) t2.value=v;
+    var th=$('#mkThread'); if(th) th.scrollTop=th.scrollHeight;
+  }
+  function mkVoiceCleanup(){try{if(MKV.stream) MKV.stream.getTracks().forEach(function(t){t.stop()})}catch(e){} clearTimeout(MKV.tm); MKV.rec=null; MKV.stream=null; MKV.chunks=[]}
+  function mkVoiceStart(cid){
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){toast('Le micro n\'est pas disponible ici.'); return}
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+      var r=new MediaRecorder(st); MKV.stream=st; MKV.chunks=[]; MKV.cid=cid; MKV.t0=Date.now(); MKV.send=false;
+      r.ondataavailable=function(e){if(e.data&&e.data.size) MKV.chunks.push(e.data)};
+      r.onstop=function(){
+        var send=MKV.send,ch=MKV.chunks.slice(),dur=Math.max(1,Math.round((Date.now()-MKV.t0)/1000)),cn=MKV.cid,type=r.mimeType||'audio/webm';
+        mkVoiceCleanup();
+        if(!send||!ch.length){mkChatRepage(); return}
+        var fr=new FileReader();
+        fr.onload=function(){
+          var d=String(fr.result||'');
+          if(d.length>600000){toast('Message vocal trop long. Faites-le plus court (30 secondes).'); mkChatRepage(); return}
+          var c=mkChat(cn); if(c) mkChatSend(c,'v','',dur,d); mkChatRepage();
+        };
+        fr.readAsDataURL(new Blob(ch,{type:type}));
+      };
+      MKV.rec=r; r.start(); MKV.tm=setTimeout(function(){mkVoiceStop(true)},30000); mkChatRepage();
+    }).catch(function(){toast('Autorisez le micro pour envoyer un message vocal.')});
+  }
+  function mkVoiceStop(send){if(!MKV.rec) return; MKV.send=!!send; try{MKV.rec.stop()}catch(e){mkVoiceCleanup(); mkChatRepage()}}
+  /* en essai, la personne contactée répond une fois, pour montrer la conversation */
+  function mkChatEcho(c){
+    if(c.msgs.some(function(m){return m.from!=='me'})) return;
+    setTimeout(function(){
+      c.msgs.push({id:'cm'+uid()+uid(),from:c.with,k:'t',x:'Bien reçu, je vous réponds dès que possible. (réponse automatique de l\'essai)',dur:0,data:'',at:Date.now()});
+      mkSave(); if(pg.dataset.k==='mk'&&!pg.hidden&&MKS.v==='chat'&&MKS.id===c.id){c.seen=Date.now(); mkChatRepage()} else mkBellUpd();
+    },1500);
+  }
+  function mkChatReportForm(cid){
+    var c=mkChat(cid); if(!c) return;
+    cxForm('Signaler cette conversation',[{id:'why',type:'select',label:'Raison',value:'avance',opts:MK_WHY}],function(v){
+      var r=mkReport('',c.with,v.why);
+      if(r==='dup'){toast('Vous avez déjà signalé cette personne.'); return false}
+      c.rep=true; var rp=MKD.reports[MKD.reports.length-1]; if(rp&&rp.user===c.with&&rp.by==='me') rp.chat=c.id; mkSave();
+      toast('Merci. L\'équipe Faysal Interconnex pourra lire cette conversation.'); repage('mk');
+    },'Envoyer le signalement');
+  }
+  function mkChatReadHTML(r){
+    return r.chat&&mkChat(r.chat)?'<div class="act-row"><button class="btn" type="button" data-mk="mread" data-id="'+esc(r.chat)+'">Lire la conversation signalée</button></div>'+mkNote('Chaque lecture est écrite dans le journal (Réglages).'):'';
+  }
+  function mkChatLogHTML(){
+    if(!MK_MSG) return '';
+    var L=MKD.chatLog||[];
+    return '<section class="sbox"><h3 class="sec">Journal des lectures de conversations</h3>'+mkNote('L\'équipe ne lit une conversation que si elle a été signalée. Chaque lecture est écrite ici.')+
+      (L.length?L.slice(0,30).map(function(x){return '<div class="lv-r"><span>'+esc(mkAgo(x.at))+'</span><b>'+esc(x.who)+'</b></div>'}).join(''):'<p class="ob-hint">Aucune conversation lue.</p>')+'</section>';
+  }
+
   /* ---------- page et navigation ---------- */
   PAGES.mk=function(){
     if(MK_REAL){var rg=mkRealHTML(); if(rg) return rg}
     if(mkGate()) return mkJoinHTML();
     switch(MKS.v){
       case 'ad': return mkAdHTML(); case 'pub': return mkPubHTML(); case 'mine': return mkMineHTML(); case 'prof': return mkProfHTML();
-      case 'verif': return mkVerifFormHTML(); case 'terms': return mkTermsHTML(); case 'prest': return mkPrestHTML(); case 'pr': return mkPrHTML(); case 'adm': return mkAdmHTML();
+      case 'verif': return mkVerifFormHTML(); case 'terms': return mkTermsHTML(); case 'prest': return mkPrestHTML(); case 'pr': return mkPrHTML(); case 'adm': return mkAdmHTML(); case 'notes': return mkNotesHTML(); case 'msgs': return MK_MSG?mkMsgsHTML():mkListHTML(); case 'chat': return MK_MSG?mkChatHTML():mkListHTML();
       default: return mkListHTML();
     }
   };
-  function mkGo(v,id){
+  function mkGo(v,id){mkSpeakStop(); if(MKV.rec) mkVoiceStop(false);
     if(pg.dataset.k==='mk'&&!pg.hidden){mkFormRead(); mkVfRead(); if(MKS.v==='prof') mkProfRead()}
     if(MKS.v!==v||MKS.id!==(id||'')) MKS.stack.push({v:MKS.v,id:MKS.id});
     if(MKS.stack.length>30) MKS.stack.shift();
     MKS.v=v; MKS.id=id||'';
     if(!pg.hidden&&pg.dataset.k==='mk'){repage('mk'); pg.scrollTop=0} else openPage('mk');
   }
-  function mkTab(v){mkFormRead(); if(MKS.v==='prof') mkProfRead(); MKS.stack=[]; MKS.v=v; MKS.id=''; repage('mk'); pg.scrollTop=0; if(MK_REAL) mkBoot(v==='adm'||v==='mine')}
-  function mkBack(){mkFormRead(); mkVfRead(); if(MKS.v==='prof') mkProfRead(); var p=MKS.stack.pop(); if(p){MKS.v=p.v; MKS.id=p.id} else {MKS.v='list'; MKS.id=''} repage('mk')}
+  function mkTab(v){mkSpeakStop(); if(MKV.rec) mkVoiceStop(false);mkFormRead(); if(MKS.v==='prof') mkProfRead(); MKS.stack=[]; MKS.v=v; MKS.id=''; repage('mk'); pg.scrollTop=0; if(MK_REAL) mkBoot(v==='adm'||v==='mine')}
+  function mkBack(){mkSpeakStop(); if(MKV.rec) mkVoiceStop(false);mkFormRead(); mkVfRead(); if(MKS.v==='prof') mkProfRead(); var p=MKS.stack.pop(); if(p){MKS.v=p.v; MKS.id=p.id} else {MKS.v='list'; MKS.id=''} repage('mk')}
   function mkOpen(){MKS.stack=[]; MKS.v='list'; MKS.id=''; if(MK_REAL) mkBoot(false); openPage('mk')}
   function mkBackHook(){
     if(pg.dataset.k!=='mk') return false;
@@ -9076,6 +9541,44 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     return false;
   }
 
+  /* fenêtre « motif » : l'équipe choisit toujours un motif, que le membre lira */
+  function mkWhyDlg(title,list,first,okLabel,cb,hint){
+    var h='<h3>'+esc(title)+'</h3><div class="mk-why-list" role="radiogroup" aria-label="Motif">'+list.map(function(r){
+      return '<label class="mk-why-opt"><input type="radio" name="mkWhy" value="'+esc(r[0])+'"'+(r[0]===first?' checked':'')+'><span><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></span></label>'}).join('')+'</div>'+
+      '<label class="srow"><span style="flex:1 1 100%">Remarque pour le membre (facultatif)</span><textarea class="txt-in" id="mkWhyNote" rows="2" maxlength="200"></textarea></label>'+
+      (hint?'<p class="ob-hint">'+esc(hint)+'</p>':'')+
+      '<div class="act-row"><button class="btn primary" type="button" id="mkWhyGo">'+esc(okLabel)+'</button><button class="btn" type="button" id="mkWhyNo">Annuler</button></div>';
+    dlg(h,function(d){
+      d.querySelector('#mkWhyNo').onclick=function(){d.remove()};
+      d.querySelector('#mkWhyGo').onclick=function(){
+        var r=d.querySelector('input[name=mkWhy]:checked'); if(!r){toast('Choisissez un motif.'); return}
+        var note=d.querySelector('#mkWhyNote').value.trim(); d.remove(); cb(r.value,note);
+      };
+    });
+  }
+  function mkDoAd(b,id,ok){
+    if(ok){if(MK_REAL) mkAdmAd(b,id,true); else {mkAdDecide(id,true); toast('Annonce approuvée.'); repage('mk')} return}
+    var a=mkAd(id); if(!a) return;
+    mkWhyDlg('Refuser cette annonce',MK_AD_WHY,mkPriceOdd(a.prod,a.price)?'price':'','Refuser l\'annonce',function(w,n){
+      if(MK_REAL) mkAdmAd(b,id,false,w,n); else {mkAdDecide(id,false,w,n); toast('Annonce refusée. Le membre verra le motif.'); repage('mk')}
+    },'Le membre lira ce motif et saura quoi corriger.');
+  }
+  function mkDoRep(b,id,act){
+    var run=function(w,n){
+      if(MK_REAL){mkAdmReport(b,id,act,w,n); return}
+      mkRepAct(id,act,w,n); toast(act==='hide'?'Annonce masquée.':act==='suspend'?'Membre suspendu : ses annonces disparaissent.':'Signalement classé.'); repage('mk');
+    };
+    if(act==='close'){run('',''); return}
+    var r=MKD.reports.filter(function(x){return x.id===id})[0]||{},first=({avance:'advance',faux:'fake',prix:'price',interdit:'prohibited'})[r.why]||'';
+    mkWhyDlg(act==='hide'?'Masquer cette annonce':'Suspendre ce membre',MK_AD_WHY,first,act==='hide'?'Masquer l\'annonce':'Suspendre le membre',run,'Le membre lira ce motif. Le nom de la personne qui a signalé n\'est jamais donné.');
+  }
+  function mkDoVerif(b,id,ok){
+    if(!MK_REAL&&!mkUser(id)) return;
+    if(ok){if(MK_REAL) mkAdmVerif(b,id,true); else {mkDecide(id,true); toast('Profil vérifié. Pièces supprimées.'); repage('mk')} return}
+    mkWhyDlg('Refuser cette vérification',MK_VF_WHY,'','Refuser la demande',function(w,n){
+      if(MK_REAL) mkAdmVerif(b,id,false,w,n); else {mkDecide(id,false,w,n); toast('Demande refusée. Pièces supprimées. Le membre verra le motif.'); repage('mk')}
+    },'Les pièces seront supprimées. Le membre lira ce motif et pourra envoyer une nouvelle demande.');
+  }
   function mkReasonForm(annId,userId){
     cxForm('Signaler',[{id:'why',type:'select',label:'Raison',value:'avance',opts:MK_WHY}],function(v){
       if(MK_REAL){mkRun(null,function(){return mkRpc('mk_report',{p_ad:annId||null,p_target:userId,p_why:v.why})},function(r){toast(r==='hidden'?'Merci. Trois signalements : l\'annonce est masquée en attendant la décision de l\'équipe Faysal Interconnex.':'Merci. L\'équipe Faysal Interconnex va examiner ce signalement.'); mkRepage()}); return}
@@ -9123,7 +9626,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     else if(a==='fromstock'){mkFormRead(); mkStockForm()}
     else if(a==='phadd'||a==='phcam'){var fi=$('#mkFile'); if(fi){fi.value=''; if(a==='phcam') fi.setAttribute('capture','environment'); else fi.removeAttribute('capture'); fi.click()}}
     else if(a==='phdel'){mkFormRead(); MKS.form.ph.splice(+b.dataset.i,1); var c=$('#mkPh'); if(c) c.innerHTML=mkPhHTML(MKS.form)}
-    else if(a==='renew'){var y=mkAd(id); if(y){var r=mkRenew(y); if(r==='limit_active') toast('Limite atteinte : '+MK_LIM.active+' annonces actives. Retirez-en une.'); else {toast(y.status==='pending'?'Renouvelée : en attente de validation.':'Annonce renouvelée pour '+MK_LIM.days+' jours.'); repage('mk')}}}
+    else if(a==='renew'){var y=mkAd(id); if(y){var r=mkRenew(y); if(r==='limit_active') toast(mkLimMsg(r)); else {toast(y.status==='pending'?'Renouvelée : en attente de validation.':'Annonce renouvelée pour '+MK_LIM.days+' jours.'); repage('mk')}}}
     else if(a==='withdraw'){arm(b,'Confirmer le retrait',function(){var y=mkAd(id); if(y){y.status='withdrawn'; mkSave(); toast('Annonce retirée.'); repage('mk')}})}
     else if(a==='askv'){MKS.vf=mkVfNew(); mkGo('verif')}
     else if(a==='vphoto'||a==='vcam'){mkVfRead(); MKS.vw=b.dataset.w; var vf=$('#mkVFile'); if(vf){vf.value=''; if(a==='vcam') vf.setAttribute('capture',MKS.vw==='face'?'user':'environment'); else vf.removeAttribute('capture'); vf.click()}}
@@ -9162,7 +9665,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       };
       arm(b,'Confirmer le changement',chg);
     }
-    else if(a==='reveal'||a==='treveal'){var r2=mkReveal(id); if(r2==='limit') toast('Limite atteinte : '+MK_LIM.contacts+' contacts par jour.'); else if(r2==='locked') toast('Réservé aux membres vérifiés.'); else repage('mk')}
+    else if(a==='reveal'||a==='treveal'){var r2=mkReveal(id); if(r2==='limit') toast(mkLimMsg('limit_contacts')); else if(r2==='locked') toast('Réservé aux membres vérifiés.'); else repage('mk')}
     else if(a==='call') toast('Essai : aucun appel n\'est lancé (numéro fictif).');
     else if(a==='wa') toast('Essai : WhatsApp ne s\'ouvre pas (numéro fictif).');
     else if(a==='report') mkReasonForm(b.dataset.ann,id);
@@ -9174,19 +9677,33 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     else if(a==='avail'){mkProfRead(); mkAvailForm()}
     else if(a==='unavail'){mkProfRead(); MKD.me.avail=null; mkSave(); repage('mk')}
     else if(a==='reset'){arm(b,'Confirmer la remise à zéro',function(){mkReset(); MKS.stack=[]; MKS.v='list'; MKS.form=null; MKS.vf=null; for(var k in MKREV) delete MKREV[k]; repage('mk'); toast('Données d\'essai remises à zéro.')})}
-    else if(a==='admtab'){MKS.adm=b.dataset.v; repage('mk')}
-    else if(a==='apv'){var z=mkAd(id); if(z){z.status='published'; z.note=''; z.exp=Date.now()+MK_LIM.days*864e5; mkSave(); toast('Annonce approuvée.'); repage('mk')}}
-    else if(a==='rej'){var z2=mkAd(id); if(z2){z2.status='refused'; z2.note='Refusée par l\'équipe Faysal Interconnex.'; mkSave(); toast('Annonce refusée.'); repage('mk')}}
-    else if(a==='rhide'||a==='rsus'||a==='rclose'){
-      var r3=MKD.reports.filter(function(x){return x.id===id})[0]; if(!r3) return;
-      var an=r3.ann?mkAd(r3.ann):null;
-      if(a==='rhide'&&an) an.hidden=true;
-      if(a==='rsus'){var su=mkUser(r3.user); if(su&&su.id!=='me'){su.suspended=true; su.approved=false; MKD.ann.forEach(function(x){if(x.by===su.id) x.hidden=true})}}
-      if(a==='rclose'&&an&&MKD.reports.filter(function(x){return x.ann===an.id&&x.state==='open'&&x.id!==r3.id}).length===0) an.hidden=false;
-      MKD.reports.forEach(function(x){if(x.id===id||(a!=='rclose'&&x.ann&&x.ann===r3.ann)||(a==='rsus'&&x.user===r3.user)) x.state='closed'});
-      mkSave(); toast(a==='rhide'?'Annonce masquée.':a==='rsus'?'Membre suspendu : ses annonces disparaissent.':'Signalement classé.'); repage('mk');
+    else if(a==='say'){var sx=mkSayText(b.dataset.what,id); if(sx) mkSpeak(sx)}
+    else if(a==='dictate') mkDictate(b.dataset.for,b)
+    else if(a==='msgs') mkGo('msgs');
+    else if(a==='chat') mkGo('chat',id);
+    else if(a==='mwrite'){if(mkBlocked(id)){toast('Vous avez bloqué cette personne.'); return} var cw=mkChatFor(id,b.dataset.ad||''); mkGo('chat',cw.id)}
+    else if(a==='msend'){
+      var cs=mkChat(id),ti=$('#mkMsgIn'); if(!cs||!ti) return;
+      var raw=ti.value,masked=mkMaskNum(raw)!==raw,rs=mkChatSend(cs,'t',raw);
+      if(rs==='empty'){toast('Écrivez un message.'); return}
+      if(rs==='blocked'){toast('Vous avez bloqué cette personne.'); return}
+      ti.value=''; if(masked) toast('Le numéro de téléphone a été masqué. Il ne passe que par « Voir le contact ».');
+      mkChatEcho(cs); mkChatRepage();
     }
-    else if(a==='vok'||a==='vno'){if(mkUser(id)){mkDecide(id,a==='vok'); toast(a==='vok'?'Profil vérifié. Pièces supprimées.':'Demande refusée. Pièces supprimées.'); repage('mk')}}
+    else if(a==='mrec') mkVoiceStart(id);
+    else if(a==='mrecstop') mkVoiceStop(true);
+    else if(a==='mreccancel') mkVoiceStop(false);
+    else if(a==='mreport') mkChatReportForm(id);
+    else if(a==='mread'){
+      var cr=mkChat(id); if(!cr) return; mkAdmChatRead(cr);
+      dlg('<h3>Conversation signalée</h3><div class="mk-thread mk-ro">'+cr.msgs.map(function(m){return mkBubble(m,true)}).join('')+'</div><p class="ob-hint">Lecture enregistrée dans le journal.</p><div class="act-row"><button class="btn primary" type="button" id="mkRdX">Fermer</button></div>',function(d){d.querySelector('#mkRdX').onclick=function(){d.remove()}});
+    }
+    else if(a==='notes'){if(MK_REAL) MKR.notesOk=false; mkGo('notes'); if(MK_REAL) mkNotesOpen()}
+    else if(a==='admtab'){MKS.adm=b.dataset.v; if(MK_REAL&&MKS.adm==='set') MKR.setOk=false; repage('mk')}
+    else if(a==='setsave'||a==='refsave') mkSetClick(b,a)
+    else if(a==='apv'||a==='rej') mkDoAd(b,id,a==='apv');
+    else if(a==='rhide'||a==='rsus'||a==='rclose') mkDoRep(b,id,a==='rhide'?'hide':a==='rsus'?'suspend':'close');
+    else if(a==='vok'||a==='vno') mkDoVerif(b,id,a==='vok');
   });
   pg.addEventListener('input',function(e){
     if(pg.dataset.k!=='mk') return; var el=e.target;
