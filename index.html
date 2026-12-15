@@ -1188,6 +1188,7 @@ textarea.txt-in{resize:vertical;min-height:84px;font-family:inherit}
 .mk-crowd{position:absolute;left:0;right:0;bottom:0;width:100%;height:84px;z-index:0;pointer-events:none}
 .mk-hero>.mk-hero-in,.mk-hero>.mk-sub{position:relative;z-index:1}
 
+
 /* ===== 5.0.0.4 · Marché : avis de l'équipe, alerte de prix, motifs, réglages ===== */
 .mk-hero-btns{display:flex;align-items:center;gap:8px}
 .mk-bell{position:relative}
@@ -1231,6 +1232,25 @@ textarea.txt-in{resize:vertical;min-height:84px;font-family:inherit}
 .mk-bub b{font:800 12px var(--f-body)}
 .mk-rec{background:var(--accent);border-color:var(--accent);color:var(--on-accent);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
 
+/* ===== 5.0.0.5 · navigation : menu du bas permanent, réglages par catégories ===== */
+body.nav-sheet #settings,body.nav-sheet #pg[data-k="mk"]{bottom:calc(66px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
+body.nav-sheet .sheet{padding-bottom:20px}
+body.nav-sheet .mk-fab{bottom:calc(86px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
+.mrow.scat-h span{font:800 15px var(--f-body)}
+.mrow.scat-h small{min-width:24px;padding:1px 7px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font:700 12px var(--f-body);text-align:center}
+.mrow.scat-h .chev{transition:transform .15s}
+.mrow.scat-h[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.scat-b{border-top:1px solid var(--line);background:var(--bg)}
+.scat-b .mrow{padding-inline-start:26px}
+@media (prefers-reduced-motion:reduce){.mrow.scat-h .chev{transition:none}}
+
+/* 5.0.0.5 · recommandations (abonnement) */
+.mk-reco-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mk-reco{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.mk-recowrap{display:flex;flex-direction:column;gap:2px}
+.mk-reco-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font:800 12px/1 var(--f-body);color:var(--accent);padding:2px 2px 4px}
+.mk-price{margin:0;font:600 17px/1.3 var(--f-body)}
+.mk-price b{font-weight:800;font-size:22px}
 </style>
 <meta name="google-site-verification" content="-xF9Lk29EVjgxUsVA2YeN4IDR39rYt3ZjMbobuorQUE" />
 <title>Faysal Interconnex – carnet de pesée et feuille de chargement</title>
@@ -1414,7 +1434,7 @@ textarea.txt-in{resize:vertical;min-height:84px;font-family:inherit}
 
 <script>
 (function(){try{
-var VER='v5.0.0.4',Q={},sent=0,boxed=false,last=null;
+var VER='v5.0.0.5',Q={},sent=0,boxed=false,last=null;
 function h53(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
 function off(){try{return localStorage.getItem('fcn_nolog')==='1'}catch(e){return false}}
 function plat(){try{return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?'android':'web'}catch(e){return 'web'}}
@@ -2621,7 +2641,7 @@ window.__fcnReport=report;
 
     /* ---------- Extras : exports, corbeille, aide, à propos, démarrage ---------- */
   var DEV={name:'Bah Amadou Faïçal',phone:'0160771445',intl:'2290160771445'};
-  var VERSION='v5.0.0.4';
+  var VERSION='v5.0.0.5';
   var DEVPHOTO='data:image/jpeg;base64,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';
   Object.assign(TX,{
     pdf:["PDF","PDF","PDF","PDF"],
@@ -7963,7 +7983,8 @@ window.__fcnReport=report;
     ['other','Autre raison','Lisez la remarque de l\'équipe ci-dessous, puis envoyez une nouvelle demande.']];
   var MK_NOTICE={
     ad_ok:['ok','Votre annonce est publiée'],ad_refused:['warn','Votre annonce n\'a pas été publiée'],ad_hidden:['warn','Votre annonce a été masquée'],
-    member_suspended:['warn','Votre compte est suspendu'],verif_ok:['ok','Votre profil est vérifié'],verif_refused:['warn','Votre vérification n\'a pas été acceptée']};
+    member_suspended:['warn','Votre compte est suspendu'],verif_ok:['ok','Votre profil est vérifié'],verif_refused:['warn','Votre vérification n\'a pas été acceptée'],
+    reco:['info','Une annonce correspond à votre profil'],sub_ok:['ok','Votre abonnement est actif'],sub_soon:['warn','Votre abonnement se termine bientôt'],sub_end:['warn','Votre abonnement est terminé']};
   function mkWhyRow(list,c){return list.filter(function(x){return x[0]===c})[0]||null}
   function mkWhyName(list,c){var r=mkWhyRow(list,c); return r?r[1]:''}
   var MK_TERMS_V=MK_REAL?'2026-11':'2026-11-essai';
@@ -8191,7 +8212,7 @@ window.__fcnReport=report;
   /* l'équipe décide d'une annonce : un refus donne toujours un motif, que le membre lira */
   function mkAdDecide(id,ok,why,note){
     var a=mkAd(id); if(!a) return;
-    if(ok){a.status='published'; a.note=''; a.why=''; a.tnote=''; a.exp=Date.now()+MK_LIM.days*864e5; mkNotify(a.by,'ad_ok',a.id,mkAdCtx(a))}
+    if(ok){a.status='published'; a.note=''; a.why=''; a.tnote=''; a.exp=Date.now()+MK_LIM.days*864e5; mkNotify(a.by,'ad_ok',a.id,mkAdCtx(a)); mkRecoNotify(a)}
     else {a.status='refused'; a.note='Refusée par l\'équipe Faysal Interconnex.'; a.why=why||'other'; a.tnote=String(note||'').trim(); mkNotify(a.by,'ad_refused',a.id,mkAdCtx(a),a.why,a.tnote)}
     mkSave();
   }
@@ -8201,7 +8222,7 @@ window.__fcnReport=report;
     var an=r.ann?mkAd(r.ann):null,w=why||(({avance:'advance',faux:'fake',prix:'price',interdit:'prohibited'})[r.why]||'other');
     if(act==='hide'&&an){an.hidden=true; an.why=w; an.tnote=String(note||'').trim(); mkNotify(an.by,'ad_hidden',an.id,mkAdCtx(an),w,an.tnote)}
     if(act==='suspend'){var su=mkUser(r.user); if(su&&su.id!=='me'){su.suspended=true; su.approved=false; MKD.ann.forEach(function(x){if(x.by===su.id) x.hidden=true})}}
-    if(act==='close'&&an&&MKD.reports.filter(function(x){return x.ann===an.id&&x.state==='open'&&x.id!==r.id}).length===0) an.hidden=false;
+    if(act==='close'&&an&&MKD.reports.filter(function(x){return x.ann===an.id&&x.state==='open'&&x.id!==r.id}).length===0){an.hidden=false; mkRecoNotify(an)}
     MKD.reports.forEach(function(x){if(x.id===id||(act!=='close'&&x.ann&&x.ann===r.ann)||(act==='suspend'&&x.user===r.user)) x.state='closed'});
     mkSave();
   }
@@ -8310,7 +8331,11 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     over_request_rate_limit:'Trop de tentatives. Patientez quelques minutes.',
     over_email_send_rate_limit:'Trop d\'e-mails envoyés. Patientez quelques minutes.',
     signup_disabled:'La création de compte est fermée pour le moment.',
-    validation_failed:'Adresse e-mail invalide.'
+    validation_failed:'Adresse e-mail invalide.',
+    http_503:'Le paiement n\'est pas encore disponible. Réessayez plus tard.',
+    http_502:'Le service de paiement ne répond pas. Réessayez dans quelques minutes.',
+    http_400:'Paiement refusé : profil du Marché incomplet, ou plus de 10 demandes aujourd\'hui. Vérifiez votre profil ou réessayez demain.',
+    http_429:'Trop de demandes de paiement. Réessayez dans quelques minutes.'
   };
   function mkMsg(e){var c=(e&&e.message)||''; if(/^limit/.test(c)&&mkLimMsg(c)) return mkLimMsg(c); return MK_ERR[c]||('Le serveur a refusé la demande ('+String(c).slice(0,40)+'). Réessayez.')}
   function mkRnd(){var a=new Uint8Array(12); try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<a.length;i++) a[i]=Math.floor(Math.random()*256)} return [].map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
@@ -8414,7 +8439,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       avail:mkTs(r.avail+'T12:00:00'),notes:r.notes||'',ph:(r.ph||[]).map(mkPhUrl),status:r.status,created:mkTs(r.created_at),exp:mkTs(r.expires_at),
       hidden:!!r.hidden,rep:[],note:r.note||'',why:r.refuse_why||'',tnote:r.refuse_note||''};
   }
-  function mkApply(me,ms,as,bl,q){
+  function mkApply(me,ms,as,bl,q,sb){
     var D=mkBlank(),uid=me.uid,M=me.member,m=D.me,users=[];
     D.role=me.is_admin?'admin':'member';
     if(M){
@@ -8437,16 +8462,19 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       D.reports.forEach(function(r){var a=r.ann?D.ann.filter(function(x){return x.id===r.ann})[0]:null; if(a&&a.rep.indexOf(r.by)<0) a.rep.push(r.by)});
       (q.verifs||[]).forEach(function(v){var u=users.filter(function(x){return x.id===v.member})[0]; if(u){u.ask=true; u.vdoc={vid:v.id,type:v.type,num:v.num||'',name:v.name||'',dob:v.dob||'',face:v.face||'',card:v.card||'',at:+v.at||0}}});
     }
+    D.sub=sb?{until:+sb.until||0,price:+sb.price||MK_SUB.price,days:+sb.days||MK_SUB.days,pending:sb.pending||''}:null;
     MKD=D;
   }
+  function mkSubFetch(){return mkRpc('mk_sub_me').then(function(x){return x&&typeof x==='object'?x:null},function(e){if(e&&e.message==='auth') throw e; return null})}
   function mkHydrate(){
-    return mkRpc('mk_me').then(function(me){
+    /* l'abonnement se lit en même temps que le profil : pas de tour de réseau en plus (les rappels qu'il écrit apparaissent à la lecture suivante) */
+    return Promise.all([mkSubFetch(),mkRpc('mk_me')]).then(function(x){ var sb=x[0],me=x[1];
       return Promise.all([
         mkReq('GET','/rest/v1/mk_members?select=*&order=created_at.desc&limit=1000'),
         mkReq('GET','/rest/v1/mk_ads?select=*&order=created_at.desc&limit=500'),
         mkRpc('mk_my_blocks'),
         me.is_admin?mkRpc('mk_admin_queue'):Promise.resolve(null)
-      ]).then(function(R){mkApply(me,R[0],R[1],R[2],R[3])});
+      ]).then(function(R){mkApply(me,R[0],R[1],R[2],R[3],sb)});
     });
   }
 
@@ -8720,6 +8748,8 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       case 'authmode': MKR.mode=MKR.mode==='up'?'in':'up'; MKR.info=''; mkAuthRead(); mkRepage(); return true;
       case 'auth': mkAuthGo(b); return true;
       case 'retry': mkBoot(true); return true;
+      case 'subpay': mkSubPayReal(b); return true;
+      case 'subcheck': mkSubCheckReal(b); return true;
       case 'refresh': mkBoot(true); toast('Actualisation…'); return true;
       case 'reset': case 'call': case 'wa': return true;
       case 'jcancel': MKR.chg=false; MKS.jk=''; MKS.jf=null; repage('mk'); pg.scrollTop=0; return true;
@@ -8773,7 +8803,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
      5.0.0 · MARCHÉ — écrans (essai). Les données viennent de 13-marche-donnees.js.
      ===================================================================== */
   var MKS={jk:'',jf:null,fo:false,v:'list',id:'',stack:[],adm:'val',form:null,vf:null,vw:'',f:{q:'',sens:'',prod:'',dept:'',qty:'',near:false},pf:{cat:'',dept:'',now:false,near:true}};
-  var MK_TAB={list:'list',ad:'list',join:'list',pub:'mine',mine:'mine',prof:'prof',terms:'prof',verif:'prof',prest:'prest',pr:'prest',adm:'adm',notes:'prof',msgs:'prof',chat:'prof'};
+  var MK_TAB={list:'list',ad:'list',join:'list',pub:'mine',mine:'mine',prof:'prof',terms:'prof',verif:'prof',prest:'prest',pr:'prest',adm:'adm',notes:'prof',msgs:'prof',chat:'prof',sub:'prof',reco:'list'};
   function mkAd(id){return MKD.ann.filter(function(a){return a.id===id})[0]}
   function mkOpt(list,sel,first){return (first?'<option value="">'+esc(first)+'</option>':'')+list.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===sel?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
   function mkDeptOpts(sel,first){return mkOpt(MK_DEPTS.map(function(d){return [d[0],d[0]]}),sel,first)}
@@ -8811,7 +8841,8 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
     up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
     down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
-    shield:'<path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'
+    shield:'<path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+    reco:'<path d="M12 3l2.1 5.4L19.5 10l-5.4 1.6L12 17l-2.1-5.4L4.5 10l5.4-1.6z"/><path d="M19 17v4M17 19h4"/>'
   };
   var MK_ART={
     riz:'<path d="M18 8h12l-1.5 5c4.5 2.5 8 7.5 8 13.5 0 6.5-4.5 10.5-12.5 10.5S11.5 33 11.5 26.5c0-6 3.5-11 8-13.5z"/><path d="M19 13h10"/><path d="M19 25l2 5M24 22l.5 7M29 25l-2 5"/>',
@@ -8879,7 +8910,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
   function mkResHTML(){
     var L=mkFilter(MKS.f);
-    return '<p class="ob-hint mk-count" id="mkN">'+L.length+' annonce'+(L.length>1?'s':'')+'</p>'+(L.length?mkListenBtn('list','','Écouter les annonces'):'')+
+    return ((!MKS.f.q&&!MKS.f.sens&&!mkFnCount())?mkRecoBox():'')+'<p class="ob-hint mk-count" id="mkN">'+L.length+' annonce'+(L.length>1?'s':'')+'</p>'+(L.length?mkListenBtn('list','','Écouter les annonces'):'')+
       (L.length?L.map(mkCard).join(''):mkEmpty('Aucune annonce ne correspond. Retirez un filtre ou publiez la vôtre.','<button class="btn" type="button" data-mk="clearf">Retirer les filtres</button>'));
   }
   function mkFnCount(){var f=MKS.f; return (f.prod?1:0)+(f.dept?1:0)+(f.qty?1:0)+(f.near?1:0)}
@@ -9053,16 +9084,166 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     if(MK_REAL&&!MKR.notesOk) return head+'<section class="sbox"><h3 class="sec">Mes avis</h3><p class="ob-hint">Chargement…</p></section></div>';
     var L=MKD.notices||[];
     setTimeout(function(){if(pg.dataset.k==='mk'&&MKS.v==='notes'){if(MK_REAL) mkNotesMarkRead(); else {mkNoticesRead(); mkBellUpd()}}},700);
-    return head+'<section class="sbox"><h3 class="sec">Mes avis</h3>'+mkNote('Quand l\'équipe Faysal Interconnex décide de votre annonce ou de votre profil, vous le lisez ici avec le motif. Le nom d\'une personne qui vous a signalé n\'est jamais donné.')+'</section>'+
+    return head+'<section class="sbox"><h3 class="sec">Mes avis</h3>'+mkNote('Quand l\'équipe Faysal Interconnex décide de votre annonce ou de votre profil, vous le lisez ici avec le motif. Le nom d\'une personne qui vous a signalé n\'est jamais donné.'+(mkSubShow()?' Si vous êtes abonné aux recommandations, les annonces qui vous correspondent arrivent aussi ici.':''))+'</section>'+
       (L.length?L.map(function(n){
-        var K=MK_NOTICE[n.kind]||['info',n.kind],isV=/^verif/.test(n.kind),why=isV?MK_VF_WHY:MK_AD_WHY,a=n.ref&&!isV?mkAd(n.ref):null;
+        var K=MK_NOTICE[n.kind]||['info',n.kind],isV=/^verif/.test(n.kind),isS=/^sub_/.test(n.kind),why=isV?MK_VF_WHY:MK_AD_WHY,a=n.ref&&!isV?mkAd(n.ref):null;
         return '<section class="sbox cx-card mk-card mk-notice'+(n.read?'':' new')+'"><div class="cx-top"><b class="cx-name">'+esc(K[1])+'</b><span class="pill '+K[0]+'">'+(n.read?'':'Nouveau · ')+esc(mkAgo(n.at))+'</span></div>'+
-          (n.ctx?'<div class="lv-r"><span>'+(isV?'Pièce':'Annonce')+'</span><b>'+esc(isV?n.ctx:mkNoticeCtx(n.ctx))+'</b></div>':'')+
+          (n.ctx?'<div class="lv-r"><span>'+(isV?'Pièce':isS?'Jusqu\'au':'Annonce')+'</span><b>'+esc(isV?n.ctx:isS?mkSubDay(n.ctx):mkNoticeCtx(n.ctx))+'</b></div>':'')+
           mkWhyBlock(why,n.why,n.note)+mkListenBtn('notice',n.id,'Écouter cet avis')+
           (n.kind==='ad_refused'&&a&&mkSt(a)==='refused'?'<div class="act-row"><button class="btn primary" type="button" data-mk="edit" data-id="'+esc(a.id)+'">Corriger l\'annonce</button></div>':'')+
           (n.kind==='ad_hidden'?'<div class="act-row"><button class="btn" type="button" data-mk="tab" data-v="mine">Mes annonces</button></div>':'')+
-          (n.kind==='verif_refused'&&!mkIsV()?'<div class="act-row"><button class="btn primary" type="button" data-mk="askv">Envoyer de nouveau</button></div>':'')+'</section>';
+          (n.kind==='verif_refused'&&!mkIsV()?'<div class="act-row"><button class="btn primary" type="button" data-mk="askv">Envoyer de nouveau</button></div>':'')+mkNoticeActs(n,a)+'</section>';
       }).join(''):mkEmpty('Aucun avis pour le moment.'))+'</div>';
+  }
+
+  /* ---------- 5.0.0.5 · abonnement « recommandations automatiques » : 2 500 FCFA pour 21 jours ----------
+     Décisions du 14 déc. 2026 : tout membre connecté peut s'abonner ; critères tirés du profil (produits + département ; un fournisseur reçoit
+     les demandes, un grossiste les offres) ; pas de renouvellement automatique ; pas de remboursement automatique ; paiement SebPay ;
+     une annonce n'est jamais mise en avant contre paiement : l'abonnement ne change que ce que le membre reçoit. */
+  var MK_SUB={price:2500,days:21}, MK_PAYK='fcn.mk.payid';
+  /* l'achat en mode réel reste éteint tant que config.js ne dit pas mksub:true (à allumer quand les 3 clés SebPay sont posées dans le projet du Marché) */
+  var MKSUBON=!!(PAYON&&window.FCN_WEB&&FCN_WEB.mksub===true);
+  function mkSubGet(){if(MK_DEMO){if(!MKD.sub) MKD.sub={until:0}; return MKD.sub} return MKD.sub||null}
+  function mkSubActive(){var s=mkSubGet(); return !!(s&&s.until>Date.now())}
+  function mkSubLeft(){var s=mkSubGet(); return s&&s.until>Date.now()?Math.max(1,Math.ceil((s.until-Date.now())/864e5)):0}
+  function mkSubCanBuy(){return MK_DEMO||MKSUBON}
+  function mkSubElig(){var m=MKD.me,k=m.kinds&&m.kinds[0]; return !!(m.joined&&(k==='fournisseur'||k==='grossiste')&&m.prods&&m.prods.length&&m.dept)}
+  function mkSubShow(){if(!MKD.me.joined) return false; var s=mkSubGet(); if(!s) return false; return MK_DEMO||MKSUBON||s.until>0}
+  function mkSubDay(c){return /^\d{4}-\d{2}-\d{2}$/.test(String(c))?fdate(Date.parse(c+'T12:00:00')):String(c||'')}
+  function mkIsoDay(ts){return new Date(ts).toISOString().slice(0,10)}
+  function mkPendId(){var s=mkSubGet(),x=''; try{x=localStorage.getItem(MK_PAYK)||''}catch(e){} return (s&&s.pending)||x}
+  /* même règle que le fichier SQL 007 : sens inverse, produits du profil, même département, achat minimum du grossiste */
+  function mkRecoMatch(a){
+    var m=MKD.me; if(!mkSubElig()||a.by==='me'||!mkVisible(a)) return false;
+    var k=m.kinds[0]; if(!((k==='grossiste'&&a.kind==='offer')||(k==='fournisseur'&&a.kind==='demand'))) return false;
+    if((m.prods||[]).indexOf(a.prod)<0||a.dept!==m.dept) return false;
+    if(k==='grossiste'){var mq=parseInt((m.det||{}).minq,10)||0; if(a.qty<mq) return false}
+    return true;
+  }
+  function mkRecos(){return MKD.ann.filter(mkRecoMatch).sort(function(a,b){var pa=mkProx(a.dept,a.commune),pb=mkProx(b.dept,b.commune); return pa!==pb?pa-pb:b.created-a.created})}
+  function mkRecoNotify(a){
+    if(!mkSubActive()||!mkRecoMatch(a)) return;
+    if((MKD.notices||[]).some(function(n){return n.kind==='reco'&&n.ref===a.id})) return;
+    mkNotify('me','reco',a.id,mkAdCtx(a)+' · '+a.commune);
+  }
+  function mkRecoSentence(){
+    var m=MKD.me,k=m.kinds[0],mq=parseInt((m.det||{}).minq,10)||0;
+    return (k==='grossiste'?'Offres':'Demandes')+' de '+(m.prods||[]).map(mkProdName).join(', ')+' · département '+m.dept+(k==='grossiste'&&mq?' · à partir de '+fmt(mq)+' kg':'')+'.';
+  }
+  /* essai seulement : le serveur écrit les rappels en mode réel */
+  function mkSubTick(){
+    var s=mkSubGet(); if(!s||!s.until) return;
+    var day=mkIsoDay(s.until),N=MKD.notices||[],ch=false;
+    if(s.until>Date.now()&&s.until-Date.now()<=3*864e5&&!N.some(function(n){return n.kind==='sub_soon'&&n.ctx===day})){mkNotify('me','sub_soon','',day); ch=true}
+    else if(s.until<=Date.now()&&!N.some(function(n){return n.kind==='sub_end'&&n.ctx===day})){mkNotify('me','sub_end','',day); ch=true}
+    if(ch) mkSave();
+  }
+  function mkSubPaySim(){var s=mkSubGet(); s.until=Math.max(Date.now(),s.until||0)+MK_SUB.days*864e5; mkNotify('me','sub_ok','',mkIsoDay(s.until)); mkSave()}
+  function mkSubSimTime(v){var s=mkSubGet(); if(!s.until) return; s.until=v==='soon'?Date.now()+2*864e5:Date.now()-36e5; mkSave(); mkSubTick()}
+  function mkSubSimAd(){
+    if(!mkSubElig()) return null;
+    var m=MKD.me,g=m.kinds[0]==='grossiste',mq=parseInt((m.det||{}).minq,10)||0,now=Date.now();
+    var a={id:'a'+uid()+uid(),by:g?'u1':'u2',kind:g?'offer':'demand',prod:m.prods[0],qty:g?Math.max(mq,5000):8000,price:g?380:400,dept:m.dept,commune:m.commune,quartier:'',avail:now+3*864e5,notes:'Annonce simulée pour l\'essai.',ph:[],status:'published',created:now,exp:now+MK_LIM.days*864e5,hidden:false,rep:[],note:''};
+    MKD.ann.unshift(a); mkRecoNotify(a); mkSave(); return a;
+  }
+  /* mode réel : la fonction serveur « mk-sebpay » crée la session SebPay ; le serveur ne crédite qu'après avoir relu le paiement chez SebPay */
+  function mkSubPayReal(b){
+    if(!MKSUBON){toast('Le paiement n\'est pas proposé dans cette version.'); return}
+    mkRun(b,function(){return mkReq('POST','/functions/v1/mk-sebpay/create',{},{ms:20000})},function(j){
+      if(!j||!j.url){toast(MK_ERR.http_502); return}
+      try{localStorage.setItem(MK_PAYK,j.id||'')}catch(e){}
+      if(MKD.sub) MKD.sub.pending=j.id||'';
+      openUrl(j.url); toast('Page de paiement ouverte. Revenez ici une fois le paiement fait.'); mkRepage();
+    });
+  }
+  function mkSubCheckReal(b){
+    var id=mkPendId(); if(!id){mkBoot(true); return}
+    mkRun(b,function(){return mkReq('POST','/functions/v1/mk-sebpay/check',{id:id})},function(j){
+      var st=j&&j.status;
+      if(st==='confirmed'||st==='failed'){try{localStorage.removeItem(MK_PAYK)}catch(e){} toast(st==='confirmed'?'Paiement reçu : votre abonnement est actif.':'Le paiement n\'a pas abouti. Vous pouvez réessayer.')}
+      else toast('Paiement pas encore confirmé. Réessayez dans un instant.');
+      mkRepage();   /* l'écran montre tout de suite l'abonnement relu */
+    });
+  }
+  function mkSubCheckQuiet(){
+    var id=''; try{id=localStorage.getItem(MK_PAYK)||''}catch(e){}
+    if(!MK_REAL||!id||MKR.st!=='ok'||!MKR.sess||MKR.busy) return;
+    mkReq('POST','/functions/v1/mk-sebpay/check',{id:id}).then(function(j){
+      var st=j&&j.status; if(st!=='confirmed'&&st!=='failed') return;
+      try{localStorage.removeItem(MK_PAYK)}catch(e){} toast(st==='confirmed'?'Paiement reçu : votre abonnement est actif.':'Le paiement n\'a pas abouti. Vous pouvez réessayer.'); mkBoot(true);
+    },function(){});
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden) mkSubCheckQuiet()});
+  /* retour de la page SebPay : …?mkpay=ok | ko | wait (le serveur a déjà relu le paiement) */
+  setTimeout(function(){try{var m=/[?&]mkpay=(ok|ko|wait)(?:&|$|#)/.exec(location.search); if(!m) return; history.replaceState(null,'',location.pathname+location.hash);
+    if(!MK_REAL) return; MKS.stack=[]; MKS.v='sub'; MKS.id=''; mkBoot(true); openPage('mk');
+    toast(m[1]==='ok'?'Paiement reçu. Activation en cours…':m[1]==='ko'?'Le paiement n\'a pas abouti.':'Paiement en attente de confirmation.')}catch(e){}},1200);
+
+  function mkRecoTag(){return '<span class="mk-reco-tag">'+mkSvg(MK_IC.reco,14,2.2)+'Recommandé pour vous</span>'}
+  function mkRecoCard(a){return '<div class="mk-recowrap">'+mkRecoTag()+mkCard(a)+'</div>'}
+  /* en tête de la liste des annonces */
+  function mkRecoBox(){
+    if(!mkSubShow()||!mkSubElig()) return '';
+    if(mkSubActive()){
+      var L=mkRecos();
+      return '<section class="sbox mk-reco" id="mkReco"><div class="mk-reco-h"><h3 class="sec">Pour vous</h3><button class="link" type="button" data-mk="sub">Mon abonnement · encore '+mkSubLeft()+' j</button></div>'+
+        (L.length?mkNote(mkRecoSentence())+L.slice(0,3).map(mkRecoCard).join('')+(L.length>3?'<button class="btn" type="button" data-mk="reco">Voir les '+L.length+' annonces</button>':'')
+                 :mkNote('Aucune annonce ne correspond pour le moment. Vous recevrez un avis dès qu\'une nouvelle annonce validée correspond : '+mkRecoSentence()))+'</section>';
+    }
+    var ended=mkSubGet().until>0;
+    return '<section class="sbox mk-reco-ad"><h3 class="sec">'+(ended?'Votre abonnement est terminé':'Recevez les annonces qui vous correspondent')+'</h3>'+
+      mkNote(ended?'Les recommandations se sont arrêtées. Le reste du Marché ne change pas.':'Un avis dans la cloche dès qu\'une annonce validée correspond à votre profil. Le Marché reste complet sans abonnement.')+
+      '<button class="btn" type="button" data-mk="sub">'+(ended?'Se réabonner':'Voir l\'abonnement')+'</button></section>';
+  }
+  function mkRecoHTML(){
+    if(!mkSubActive()) return mkSubHTML();
+    var L=mkRecos();
+    return '<div class="sheet-in">'+mkHead()+'<button class="link mk-back" type="button" data-mk="back">← Retour</button>'+
+      '<section class="sbox mk-reco"><div class="mk-reco-h"><h3 class="sec">Pour vous</h3><button class="link" type="button" data-mk="sub">Mon abonnement · encore '+mkSubLeft()+' j</button></div>'+mkNote(mkRecoSentence())+'</section>'+
+      (L.length?'<p class="ob-hint mk-count">'+L.length+' annonce'+(L.length>1?'s':'')+'</p>'+L.map(mkRecoCard).join(''):mkEmpty('Aucune annonce ne correspond pour le moment. Vous recevrez un avis dès qu\'une nouvelle annonce validée correspond à votre profil.'))+'</div>';
+  }
+  function mkNoticeActs(n,a){
+    if(n.kind==='reco') return a&&mkVisible(a)?'<div class="act-row"><button class="btn primary" type="button" data-mk="ad" data-id="'+esc(a.id)+'">Voir l\'annonce</button></div>':mkNote('Cette annonce n\'est plus affichée.');
+    if(/^sub_/.test(n.kind)) return '<div class="act-row"><button class="btn'+(n.kind==='sub_ok'?'':' primary')+'" type="button" data-mk="sub">'+(n.kind==='sub_ok'?'Mon abonnement':'Prolonger l\'abonnement')+'</button></div>';
+    return '';
+  }
+  function mkSubProfHTML(){
+    if(!mkSubShow()) return '';
+    var s=mkSubGet(),act=mkSubActive();
+    return '<section class="sbox"><h3 class="sec">Recommandations</h3>'+
+      (act?'<span class="pill ok">Actif · encore '+mkSubLeft()+' jour'+(mkSubLeft()>1?'s':'')+'</span>':s.until>0?'<span class="pill warn">Abonnement terminé</span>':mkNote('Recevez les annonces qui correspondent à votre profil.'))+
+      '<button class="btn" type="button" data-mk="sub">Mon abonnement</button></section>';
+  }
+  function mkSubHTML(){
+    var s=mkSubGet(),head='<div class="sheet-in">'+mkHead()+'<button class="link mk-back" type="button" data-mk="back">← Retour</button>';
+    if(!s) return head+'<section class="sbox"><h3 class="sec">Recommandations</h3>'+mkNote('Cette fonction n\'est pas encore disponible. Réessayez plus tard.')+'</section></div>';
+    var m=MKD.me,k=(m.kinds||[])[0],act=mkSubActive(),elig=mkSubElig(),left=mkSubLeft(),ended=!act&&s.until>0,pend=MK_REAL?mkPendId():'',price=s.price||MK_SUB.price,days=s.days||MK_SUB.days,mq=parseInt((m.det||{}).minq,10)||0;
+    var h=head+'<section class="sbox"><h3 class="sec">Recommandations automatiques</h3>'+
+      (act?'<span class="pill ok">Actif jusqu\'au '+esc(fdate(s.until))+' · encore '+left+' jour'+(left>1?'s':'')+'</span>':ended?'<span class="pill warn">Terminé le '+esc(fdate(s.until))+'</span>':'<span class="pill info">Pas encore activé</span>')+
+      mkNote('Quand une annonce validée correspond à votre profil, vous recevez un avis dans la cloche et l\'annonce apparaît en tête de la liste, dans « Pour vous ».')+'</section>';
+    if(!elig){
+      return h+'<section class="sbox"><h3 class="sec">Votre profil</h3>'+mkNote('Les recommandations existent pour les fournisseurs, qui reçoivent les demandes des acheteurs, et pour les grossistes, qui reçoivent les offres. Indiquez vos produits et votre département dans votre profil.')+
+        '<button class="btn primary" type="button" data-mk="tab" data-v="prof">Modifier mon profil</button></section></div>';
+    }
+    h+='<section class="sbox"><h3 class="sec">Ce que vous recevez</h3>'+
+      '<div class="lv-r"><span>Annonces</span><b>'+(k==='grossiste'?'Offres des fournisseurs':'Demandes des acheteurs')+'</b></div>'+
+      '<div class="lv-r"><span>Produits</span><b>'+esc((m.prods||[]).map(mkProdName).join(', '))+'</b></div>'+
+      '<div class="lv-r"><span>Département</span><b>'+esc(m.dept)+'</b></div>'+
+      (k==='grossiste'&&mq?'<div class="lv-r"><span>Quantité</span><b>À partir de '+esc(fmt(mq))+' kg</b></div>':'')+
+      mkNote('Ces critères viennent de votre profil. Pour les changer, modifiez votre profil.')+
+      '<button class="btn" type="button" data-mk="tab" data-v="prof">Modifier mon profil</button></section>';
+    h+='<section class="sbox"><h3 class="sec">Prix</h3><p class="mk-price"><b>'+esc(fmt(price))+' FCFA</b> pour '+days+' jours</p>'+
+      mkNote('Pas de renouvellement automatique : vous décidez de prolonger. Si vous prolongez avant la fin, les jours restants sont gardés. Un rappel arrive 3 jours avant la fin.')+
+      mkNote('Sans abonnement, vous voyez toutes les annonces et vous publiez comme avant. Une annonce n\'est jamais mise en avant contre paiement : l\'abonnement ne change que ce que vous recevez.')+
+      mkNote('Pas de remboursement automatique. En cas de problème, écrivez à l\'équipe Faysal Interconnex : elle peut annuler ou rembourser à la main.')+
+      (MK_DEMO?'<p class="mk-warn">Essai : aucun vrai paiement. Le bouton simule un paiement réussi.</p>':mkNote('Paiement par Mobile Money avec SebPay.'))+
+      (pend?mkNote('Un paiement est en cours de vérification.')+'<button class="btn" type="button" data-mk="subcheck">Vérifier mon paiement</button>':'')+
+      (mkSubCanBuy()?'<button class="btn primary" type="button" data-mk="subpay">'+(act?'Prolonger de '+days+' jours':'S\'abonner')+' · '+esc(fmt(price))+' FCFA</button>'
+                    :mkNote('L\'abonnement n\'est pas proposé dans cette version de l\'appli.'))+'</section>';
+    if(MK_DEMO) h+='<details class="faq mk-demo"><summary>Essai : simuler</summary><p class="ob-hint">Rien de réel : ces boutons montrent ce qui se passe sans attendre.</p>'+
+      '<div class="act-row"><button class="btn" type="button" data-mk="subsim" data-v="ad">Une annonce qui me correspond est publiée</button></div>'+
+      (s.until?'<div class="act-row"><button class="btn" type="button" data-mk="subsim" data-v="soon">Il reste 2 jours</button><button class="btn" type="button" data-mk="subsim" data-v="end">Abonnement terminé</button></div>':'')+'</details>';
+    return h+'</div>';
   }
 
   /* ---------- 5. Mon profil ---------- */
@@ -9190,7 +9371,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     if(svc) h+='<section class="sbox"><h3 class="sec">Ma disponibilité</h3>'+
       (av?'<span class="pill ok">Disponible : '+esc(av.place)+' · encore '+mkNb(mkUntil(av.until))+'</span><button class="btn" type="button" data-mk="unavail">Je ne suis plus disponible</button>'
          :mkNote('Dites où vous êtes et pour combien de temps. L\'indication disparaît d\'elle-même. Aucun GPS n\'est utilisé.')+'<button class="btn primary" type="button" data-mk="avail">Je suis disponible maintenant</button>')+'</section>';
-    h+=mkVerifHTML();
+    h+=mkVerifHTML()+mkSubProfHTML();
     h+='<section class="sbox"><h3 class="sec">Conditions du marché</h3>'+(MKD.terms?'<span class="pill ok">Acceptées le '+esc(fdate(MKD.terms.at))+'</span>':mkNote('À accepter avant la première publication.'))+'<button class="btn" type="button" data-mk="terms">Lire les conditions</button></section>';
     h+='<section class="sbox"><h3 class="sec">Personnes bloquées</h3>'+(MKD.blocked.length?MKD.blocked.map(function(id){var u=mkUser(id); return '<div class="cx-row"><div class="cx-main"><b>'+esc(u?u.name:(MKD.blockedN[id]||'Membre'))+'</b></div><button class="btn" type="button" data-mk="unblock" data-id="'+esc(id)+'">Débloquer</button></div>'}).join(''):'<p class="ob-hint">Aucune personne bloquée.</p>')+'</section>'+(MK_REAL?mkAcctHTML():'')+'</div>';
     return h;
@@ -9387,7 +9568,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
   function mkNoticeSpeech(n){
     var K=MK_NOTICE[n.kind]||['',n.kind],isV=/^verif/.test(n.kind),r=mkWhyRow(isV?MK_VF_WHY:MK_AD_WHY,n.why);
-    return K[1]+'. '+(n.ctx?(isV?n.ctx:mkNoticeCtx(n.ctx))+'. ':'')+(r?'Motif : '+r[1]+'. Que faire : '+r[2]+' ':'')+(n.note?'Remarque de l\'équipe : '+n.note:'');
+    return K[1]+'. '+(n.ctx?(isV?n.ctx:/^sub_/.test(n.kind)?'jusqu\'au '+mkSubDay(n.ctx):mkNoticeCtx(n.ctx))+'. ':'')+(r?'Motif : '+r[1]+'. Que faire : '+r[2]+' ':'')+(n.note?'Remarque de l\'équipe : '+n.note:'');
   }
   function mkSayText(what,id){
     if(what==='ad'){var a=mkAd(id); return a?mkAdSpeech(a,a.by==='me'?MKD.me:mkUser(a.by)):''}
@@ -9516,11 +9697,12 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
 
   /* ---------- page et navigation ---------- */
   PAGES.mk=function(){
+    if(MK_DEMO&&MKD) mkSubTick();
     if(MK_REAL){var rg=mkRealHTML(); if(rg) return rg}
     if(mkGate()) return mkJoinHTML();
     switch(MKS.v){
       case 'ad': return mkAdHTML(); case 'pub': return mkPubHTML(); case 'mine': return mkMineHTML(); case 'prof': return mkProfHTML();
-      case 'verif': return mkVerifFormHTML(); case 'terms': return mkTermsHTML(); case 'prest': return mkPrestHTML(); case 'pr': return mkPrHTML(); case 'adm': return mkAdmHTML(); case 'notes': return mkNotesHTML(); case 'msgs': return MK_MSG?mkMsgsHTML():mkListHTML(); case 'chat': return MK_MSG?mkChatHTML():mkListHTML();
+      case 'verif': return mkVerifFormHTML(); case 'terms': return mkTermsHTML(); case 'prest': return mkPrestHTML(); case 'pr': return mkPrHTML(); case 'adm': return mkAdmHTML(); case 'notes': return mkNotesHTML(); case 'sub': return mkSubHTML(); case 'reco': return mkRecoHTML(); case 'msgs': return MK_MSG?mkMsgsHTML():mkListHTML(); case 'chat': return MK_MSG?mkChatHTML():mkListHTML();
       default: return mkListHTML();
     }
   };
@@ -9699,6 +9881,10 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       dlg('<h3>Conversation signalée</h3><div class="mk-thread mk-ro">'+cr.msgs.map(function(m){return mkBubble(m,true)}).join('')+'</div><p class="ob-hint">Lecture enregistrée dans le journal.</p><div class="act-row"><button class="btn primary" type="button" id="mkRdX">Fermer</button></div>',function(d){d.querySelector('#mkRdX').onclick=function(){d.remove()}});
     }
     else if(a==='notes'){if(MK_REAL) MKR.notesOk=false; mkGo('notes'); if(MK_REAL) mkNotesOpen()}
+    else if(a==='sub') mkGo('sub');
+    else if(a==='reco') mkGo('reco');
+    else if(a==='subpay') arm(b,'Confirmer le paiement (simulation)',function(){mkSubPaySim(); toast('Essai : abonnement activé. Aucun vrai paiement.'); repage('mk')});
+    else if(a==='subsim'){var sv=b.dataset.v; if(sv==='ad'){var sa=mkSubSimAd(); toast(sa?(mkSubActive()?'Annonce publiée : vous recevez un avis.':'Annonce publiée. Sans abonnement actif, aucun avis n\'est envoyé.'):'Complétez d\'abord votre profil : produits et département.')} else mkSubSimTime(sv); repage('mk'); mkBellUpd()}
     else if(a==='admtab'){MKS.adm=b.dataset.v; if(MK_REAL&&MKS.adm==='set') MKR.setOk=false; repage('mk')}
     else if(a==='setsave'||a==='refsave') mkSetClick(b,a)
     else if(a==='apv'||a==='rej') mkDoAd(b,id,a==='apv');
@@ -9813,14 +9999,132 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     var b=e.target.closest('[data-start]'); if(!b) return;
     app.set.start=b.dataset.start==='ops'?'ops':'mk'; save(); refreshSettings();
   });
-  /* à l'ouverture : on ne dérange ni la première utilisation, ni les liens (suivi, chauffeur, mot de passe), ni un retour de paiement, ni un écran déjà ouvert */
+  /* =====================================================================
+     5.0.0.5 · navigation : dernier écran au retour, menu du bas permanent, réglages par catégories
+     ===================================================================== */
+  Object.assign(TX,{
+    cat_acct:["Mon compte","My account","",""],
+    cat_disp:["Affichage et langue","Display and language","",""],
+    cat_inp:["Saisie","Input","",""],
+    cat_data:["Données","Data","",""],
+    cat_dev:["Développeur","Developer","",""],
+    cat_oth:["Autres","Other","",""],
+    nv_title:["Menu du bas","Bottom menu","",""],
+    nv_hint:["Choisissez les onglets affichés en bas de l'écran. Marché, Opérations et Réglages restent toujours là.","Choose which tabs appear at the bottom. Marché, Operations and Settings always stay.","",""],
+    nv_on:["Affiché","Shown","",""],
+    nv_off:["Masqué","Hidden","",""],
+    sg_hint:["Écran qui s'ouvre après une longue absence (plus de 2 h). Si vous revenez plus vite, l'appli rouvre l'écran où vous étiez. Les opérations restent toujours accessibles par le menu du bas.","Screen shown after a long absence (over 2 h). If you come back sooner, the app reopens where you were. Operations are always one tap away in the bottom menu.","",""]
+  });
+  Object.assign(IC,{nav:'<rect x="3" y="14" width="18" height="6" rx="2"/><path d="M8 17h.01M12 17h.01M16 17h.01"/>',datefmt:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'});
+  var BOOTLAST=null; try{BOOTLAST=JSON.parse(localStorage.getItem('fcn.last')||'null')}catch(e){}
+  var NV_RESTORING=true, NV_SYNC=function(){};
+  var NV_TABS=['list','prest','mine','prof','adm','msgs','notes'], NV_PGS=['sups','clis','stock','dist','camps','trash','cash','debts','point'];
+  function nvHid(){return (app.set&&app.set.navHide)||{}}
+  function nvBill(){return !!(window.FCN_WEB&&FCN_WEB.billing===true)}
+
+  /* -- réglages : « Menu du bas » (masquer Suivi et Offres) -- */
+  SMENU.splice(Math.max(0,SMENU.map(function(x){return x[0]}).indexOf('start'))+1,0,['nav','nv_title']);
+  SFN.nav=function(){
+    var H=nvHid(), rows=[['track','nav_track']].concat(nvBill()?[['offers','nav_offers']]:[]);
+    return '<section class="sbox"><p class="ob-hint">'+esc(t('nv_hint'))+'</p><div class="opts">'+rows.map(function(r){var on=!H[r[0]];
+      return '<button type="button" class="opt" data-nv="'+r[0]+'" aria-pressed="'+on+'"><b>'+esc(t(r[1]))+'</b><span>'+esc(t(on?'nv_on':'nv_off'))+'</span></button>'}).join('')+'</div></section>';
+  };
+  setBody.addEventListener('click',function(e){
+    var b=e.target.closest('[data-nv]'); if(!b) return;
+    var h=Object.assign({},nvHid()); h[b.dataset.nv]=!h[b.dataset.nv]; app.set.navHide=h; save(); refreshSettings(); NV_SYNC();
+  });
+
+  /* -- réglages : catégories dépliables -- */
+  var NV_CATS=[['acct','cat_acct',['profile','security','sync','bill','roles']],['disp','cat_disp',['lang','start','fonts','colors','datefmt','cur','awake','nav']],['inp','cat_inp',['voice']],['data','cat_data',['data','stats']],['dev','cat_dev',['journal','dash']]];
+  var settingsHTML0=settingsHTML;
+  settingsHTML=function(){
+    if(setPage) return settingsHTML0();
+    var used={}, open=app.set.catOpen||[];
+    function grp(id,label,rows){
+      if(!rows.length) return '';
+      var o=open.indexOf(id)>=0;
+      return '<div class="mgroup"><button type="button" class="mrow scat-h" data-scat="'+id+'" aria-expanded="'+o+'"><span>'+esc(label)+'</span><small>'+rows.length+'</small>'+ic('chev',18)+'</button>'+
+        (o?'<div class="scat-b">'+rows.map(function(m){return mrow(m[0],t(m[1]),m[0],'data-sp')}).join('')+'</div>':'')+'</div>';
+    }
+    var h=NV_CATS.map(function(c){
+      var rows=SMENU.filter(function(m){return c[2].indexOf(m[0])>=0}); rows.forEach(function(m){used[m[0]]=1});
+      return grp(c[0],t(c[1]),rows);
+    }).join('');
+    h+=grp('oth',t('cat_oth'),SMENU.filter(function(m){return !used[m[0]]}));
+    return h+'<div class="mgroup">'+SBOT.map(function(m){return mrow(m[0],t(m[1]),m[2],'data-x')}).join('')+'</div>'+
+      '<p class="hello" style="text-align:center">Faysal Interconnex · '+esc(t('h_ver'))+' '+VERSION+'</p>';
+  };
+  setBody.addEventListener('click',function(e){
+    var b=e.target.closest('[data-scat]'); if(!b) return;
+    var k=b.dataset.scat, a=(app.set.catOpen||[]).slice(), i=a.indexOf(k); if(i>=0) a.splice(i,1); else a.push(k);
+    app.set.catOpen=a; save(); refreshSettings();
+  });
+
+  /* -- menu du bas : reste visible sous le Marché et sous les réglages ; onglet actif ; mémoire du dernier écran -- */
   (function(){
-    if(!app.profile.onboarded||startPref()==='ops'||VW||DW||RECOV||HERR||/[?&]pay=/.test(location.search||'')) return;
+    var nav=$('#bnav'); if(!nav) return;
+    var rt=0;
+    function cur(){
+      if(app.view!=='home') return {k:'op'};
+      if(!setEl.hidden) return {k:'set',p:setPage||''};
+      if(!pg.hidden){
+        var k=pg.dataset.k;
+        if(k==='mk') return {k:'mk',v:NV_TABS.indexOf(MKS.v)>=0?MKS.v:'list'};
+        if(NV_PGS.indexOf(k)>=0) return {k:'pg',p:k};
+        return {k:'ops'};
+      }
+      return {k:'ops'};
+    }
+    function rec(now){
+      if(NV_RESTORING) return;
+      clearTimeout(rt);
+      var go=function(){var c=cur(); c.t=Date.now(); try{localStorage.setItem('fcn.last',JSON.stringify(c))}catch(e){}};
+      if(now) go(); else rt=setTimeout(go,300);
+    }
+    function sync(){
+      var H=nvHid(), bT=$('#bnTrack'), bO=$('#bnOffers');
+      if(bT) bT.hidden=!!H.track;
+      if(bO) bO.hidden=!(nvBill()&&!H.offers);
+      var onMk=!pg.hidden&&pg.dataset.k==='mk';
+      document.body.classList.toggle('nav-sheet',!nav.hidden&&(!setEl.hidden||onMk));
+      var c=!setEl.hidden?(setPage==='sync'&&!H.track?'bnTrack':setPage==='bill'&&nvBill()&&!H.offers?'bnOffers':'bnSet'):(onMk?'bnMk':'bnOps');
+      ['bnMk','bnOps','bnTrack','bnOffers','bnSet'].forEach(function(id){var b=$('#'+id); if(!b) return; if(id===c) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current')});
+      rec(false);
+    }
+    NV_SYNC=sync;
+    function leaveMk(){ if(!pg.hidden&&pg.dataset.k==='mk'){try{mkSpeakStop()}catch(e){} closePage()} }
+    $('#bnOps').addEventListener('click',function(){ if(!setEl.hidden) closeSettings(); leaveMk(); window.scrollTo(0,0); sync() });
+    ['bnTrack','bnOffers','bnSet'].forEach(function(id){var b=$('#'+id); if(b) b.addEventListener('click',function(){ leaveMk(); sync() })});
+    var bm=$('#bnMk'); if(bm) bm.addEventListener('click',function(){ if(!setEl.hidden){setEl.hidden=true; setPage=null} sync() });
+    var mo=new MutationObserver(sync);
+    mo.observe(setEl,{attributes:true,attributeFilter:['hidden']});
+    mo.observe(pg,{attributes:true,attributeFilter:['hidden','data-k'],childList:true});
+    mo.observe(setBody,{childList:true});
+    mo.observe(nav,{attributes:true,attributeFilter:['hidden']});
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) rec(true) });
+    window.addEventListener('pagehide',function(){ rec(true) });
+    sync();
+  })();
+
+  function mkOpenTab(v){MKS.stack=[]; MKS.v=v; MKS.id=''; if(MK_REAL) mkBoot(v==='adm'||v==='mine'); openPage('mk')}
+  function restoreLast(L){
+    if(L.k==='mk'&&NV_TABS.indexOf(L.v)>=0) mkOpenTab(L.v);
+    else if(L.k==='set'){ closeKp(); setPage=(L.p&&SMENU.some(function(m){return m[0]===L.p}))?L.p:null; refreshSettings(); setEl.hidden=false; setEl.scrollTop=0 }
+    else if(L.k==='pg'&&PAGES[L.p]) openPage(L.p);
+  }
+  /* à l'ouverture : on ne dérange ni la première utilisation, ni les liens (suivi, chauffeur, mot de passe), ni un retour de paiement, ni un écran déjà ouvert.
+     Retour dans l'appli moins de 2 h après : on rouvre le dernier écran. Sinon : écran d'ouverture choisi (Marché ou opérations). */
+  (function(){
+    var L=BOOTLAST, fresh=!!(L&&L.k&&L.t&&(Date.now()-L.t)<2*3600*1000);
+    function done(){NV_RESTORING=false; NV_SYNC()}
+    if(!app.profile.onboarded||VW||DW||RECOV||HERR||/[?&](mk)?pay=/.test(location.search||'')){done();return}
     setTimeout(function(){
       try{
-        if(app.view!=='home'||!pg.hidden||!setEl.hidden||!onbEl.hidden||(app.drv&&app.drv.on)) return;
-        mkOpen();
+        if(app.view==='home'&&pg.hidden&&setEl.hidden&&onbEl.hidden&&!(app.drv&&app.drv.on)){
+          if(fresh) restoreLast(L); else if(startPref()==='mk') mkOpen();
+        }
       }catch(e){}
+      setTimeout(done,700);
     },450);
   })();
 

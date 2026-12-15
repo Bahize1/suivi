@@ -3,5 +3,5 @@
 window.FCN_SENTINEL = {
   enabled: true,
   endpoint: "https://lnejzgasypajeqsnyjgh.supabase.co/functions/v1/sentinel-ingest",
-  appVersion: "5.0.0.4"
+  appVersion: "5.0.0.5"
 };
