@@ -10,6 +10,9 @@ window.FCN_WEB={
   billing:true,
   /* Moyen de paiement unique : SebPay. Retirer cette ligne ou mettre false pour l'eteindre. */
   sebpay:true,
+  /* Marche : abonnement « recommandations » (2 500 FCFA pour 21 jours), paye par SebPay via le relais du projet de la pesee.
+     Retirer cette ligne pour eteindre l'achat (les abonnements deja payes continuent). */
+  mksub:true,
   /* Paiement manuel Mobile Money retire. Pour le remettre : supprimer la ligne man:false. Kkiapay retire : pour le remettre, ajouter kk:{key:"...",sandbox:false}. */
   man:false,
   /* Marche : base Supabase SEPAREE (projet Faysal-Interconnex-Marche). Cle publique aussi. Retirer cette ligne = retour a l'essai fictif. */
