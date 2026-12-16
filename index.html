@@ -1251,6 +1251,20 @@ body.nav-sheet .mk-fab{bottom:calc(86px + var(--safe-area-inset-bottom,env(safe-
 .mk-reco-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font:800 12px/1 var(--f-body);color:var(--accent);padding:2px 2px 4px}
 .mk-price{margin:0;font:600 17px/1.3 var(--f-body)}
 .mk-price b{font-weight:800;font-size:22px}
+/* Assistant (IA) des utilisateurs et avis de l'assistant pour l'équipe du Marché */
+.ai-thread{max-height:none;min-height:96px;padding:4px 0}
+.ai-act{align-self:stretch;display:flex;flex-direction:column;gap:8px;padding:12px;border:1px dashed var(--accent);border-radius:14px;background:var(--bg)}
+.ai-act b{font:800 14px/1.35 var(--f-body);color:var(--ink)}
+.ai-act .act-row{margin:0}
+.ai-in{display:flex;gap:8px;align-items:flex-end}
+.ai-in textarea{flex:1;min-width:0;resize:vertical;min-height:56px}
+.ai-wait{align-self:flex-start;opacity:.75;font-style:italic}
+.mk-ai{display:flex;flex-direction:column;gap:8px}
+.mk-ai-r{gap:6px;border:1px solid var(--line);background:var(--tint)}
+/* ajout du numéro à un compte e-mail (pesée et Marché) */
+.ac-add{margin:10px 0 4px;padding:12px 0 2px;border-top:1px solid var(--line,rgba(0,0,0,.12));display:flex;flex-direction:column;gap:8px}
+.ac-add>.btn,.ac-add>.link{align-self:flex-start}
+.ac-add .ob-note,.ac-add .ob-hint{margin:0}
 </style>
 <meta name="google-site-verification" content="-xF9Lk29EVjgxUsVA2YeN4IDR39rYt3ZjMbobuorQUE" />
 <title>Faysal Interconnex – carnet de pesée et feuille de chargement</title>
@@ -1434,7 +1448,7 @@ body.nav-sheet .mk-fab{bottom:calc(86px + var(--safe-area-inset-bottom,env(safe-
 
 <script>
 (function(){try{
-var VER='v5.0.0.5',Q={},sent=0,boxed=false,last=null;
+var VER='v5.0.0.6',Q={},sent=0,boxed=false,last=null;
 function h53(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
 function off(){try{return localStorage.getItem('fcn_nolog')==='1'}catch(e){return false}}
 function plat(){try{return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?'android':'web'}catch(e){return 'web'}}
@@ -1495,6 +1509,9 @@ window.__fcnReport=report;
   var $=function(s,r){return (r||document).querySelector(s)};
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var uid=function(){return Math.random().toString(36).slice(2,9)};
+  /* revue 16/12/2026 : un identifiant reçu d'un autre téléphone (peseur, invitation) ne peut contenir que des signes simples ;
+     sinon il est remplacé par une empreinte stable (le même identifiant donne toujours le même remplaçant) */
+  var safeId=function(v){var s=String(v==null?'':v); if(/^[A-Za-z0-9_.:-]{1,64}$/.test(s)) return s; var h=5381; for(var i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return 'x'+(h>>>0).toString(36)};
   var inSandbox=(function(){try{return window.top!==window.self}catch(e){return true}})();
 
     /* ---------- Langues : fr, en, ha (haoussa), ar ---------- */
@@ -1692,6 +1709,8 @@ window.__fcnReport=report;
   var deacc2=function(s){return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()};
   var fmt=function(n){return r2(n).toLocaleString(LOCALE[lang],{maximumFractionDigits:2})};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  /* lecture d'un texte JSON venu du réseau ou d'un fichier : une clé « __proto__ » est ignorée */
+  var jparse=function(tx){return JSON.parse(tx,function(k,v){return k==='__proto__'?undefined:v})};
   var decl=function(l){var d=parseFloat(String(l.declared==null?'':l.declared).replace(',','.'));return isNaN(d)?null:d};
   var price=function(l){var p=parseFloat(String(l.price==null?'':l.price).replace(',','.'));return isNaN(p)?null:p};
   var numOrNull=function(v){if(v==null||String(v).trim()==='') return null; var p=parseFloat(String(v).replace(/\s/g,'').replace(',','.')); return isNaN(p)?null:p};
@@ -1699,18 +1718,40 @@ window.__fcnReport=report;
      Seules les operations creees avant cette version gardent leur ancien calcul (prix de la pesee). */
   function buyPrice(o,l){
     var b=numOrNull(l.buy); if(b!==null) return b;
-    if(o&&app.buyCut&&(o.created||0)<app.buyCut){var p=price(l); if(p===null) return null; var r=rateOf(l.cur||'XOF'); return r===null?null:p*r}
+    if(o&&app.buyCut&&(o.created||0)<app.buyCut){var p=price(l); if(p===null) return null; var r=rateFor(o,l.cur||'XOF'); return r===null?null:p*r}
     return null;
   }
   /* Monnaies : le prix se saisit dans la monnaie du lot ; les totaux sont ramenes en FCFA */
   var CURS=['XOF','NGN','GHS','USD','EUR'];
   var cc=function(c){return (!c||c==='XOF')?'FCFA':c};
   function rateOf(c){if(!c||c==='XOF') return 1; var r=app.rates&&app.rates.r&&Number(app.rates.r[c]); if(r>0) return r; return c==='EUR'?655.957:null}
-  function lotCalc(l,s){var p=price(l); if(p===null) return null; var m=Math.round(s*p), c=l.cur||'XOF', r=rateOf(c); return {p:p,m:m,c:c,f:r===null?null:Math.round(m*r)}}
+  /* décision du 16/12 (8A) : chaque opération garde les taux de change du jour où elle a été faite (o.rates = {NGN:…, GHS:…}).
+     Pris à la création ; pour une ancienne opération, au premier démarrage de cette version ; une monnaie encore inconnue
+     est ajoutée quand l'opération est modifiée. Les taux des réglages ne servent qu'aux nouvelles opérations. */
+  function snapRates(){var o={}; try{var R=app&&app.rates&&app.rates.r||{}; Object.keys(R).forEach(function(c){var v=Number(R[c]); if(v>0) o[c]=v})}catch(e){} return o}
+  function fillRates(o){
+    if(!o||o.example||!Array.isArray(o.lots)) return;
+    if(!o.rates||typeof o.rates!=='object') o.rates={};
+    o.lots.forEach(function(l){var c=l&&l.cur; if(!c||c==='XOF'||Number(o.rates[c])>0) return; var g=rateOf(c); if(g!==null) o.rates[c]=g});
+  }
+  var LOTOP=(typeof WeakMap==='function')?new WeakMap():null;
+  function opOfLot(l){
+    if(!l||typeof l!=='object') return null;
+    var o=LOTOP&&LOTOP.get(l); if(o&&o.lots&&o.lots.indexOf(l)>=0) return o;
+    o=null; (app.ops||[]).some(function(x){if(x&&Array.isArray(x.lots)&&x.lots.indexOf(l)>=0){o=x; return true} return false});
+    if(!o&&state&&Array.isArray(state.lots)&&state.lots.indexOf(l)>=0) o=state;
+    if(o&&LOTOP) LOTOP.set(l,o); return o;
+  }
+  function rateFor(o,c){
+    if(!c||c==='XOF') return 1;
+    var v=o&&o.rates&&typeof o.rates==='object'?Number(o.rates[c]):0;
+    return v>0?v:rateOf(c);
+  }
+  function lotCalc(l,s){var p=price(l); if(p===null) return null; var m=Math.round(s*p), c=l.cur||'XOF', o=opOfLot(l), r=rateFor(o,c); return {p:p,m:m,c:c,o:o,f:r===null?null:Math.round(m*r)}}
   var tcur=function(o){return (o&&o.cur)||'XOF'};
-  function inCur(q,tc){if(!q) return null; if(q.c===tc) return q.m; var a=rateOf(q.c),b=rateOf(tc); return (a===null||b===null)?null:Math.round(q.m*a/b)}
+  function inCur(q,tc){if(!q) return null; if(q.c===tc) return q.m; var a=rateFor(q.o,q.c),b=rateFor(q.o,tc); return (a===null||b===null)?null:Math.round(q.m*a/b)}
   var rfmt=function(r){return r.toLocaleString(LOCALE[lang],{maximumFractionDigits:r<10?4:2})};
-  function rnote(lots,tc){var seen={},out=[],b=rateOf(tc); lots.forEach(function(l){var c=l.cur||'XOF'; if(c===tc||seen[c]||price(l)===null) return; seen[c]=1; var r=rateOf(c); out.push('1 '+cc(c)+' = '+((r===null||b===null)?'?':rfmt(r/b))+' '+cc(tc))}); return out.join(' · ')}
+  function rnote(lots,tc){var seen={},out=[],o=lots&&lots.length?opOfLot(lots[0]):null,b=rateFor(o,tc); lots.forEach(function(l){var c=l.cur||'XOF'; if(c===tc||seen[c]||price(l)===null) return; seen[c]=1; var r=rateFor(o,c); out.push('1 '+cc(c)+' = '+((r===null||b===null)?'?':rfmt(r/b))+' '+cc(tc))}); return out.join(' · ')}
   var lotNums=function(l){return l.lines.reduce(function(a,x){return a.concat(nums(x.text))},[])};
   var pl=function(n,a,b){return n===1?t(a):t(b)};
 
@@ -1719,7 +1760,7 @@ window.__fcnReport=report;
   function L(){return {id:uid(),text:Array.prototype.slice.call(arguments).join(' + ')}}
   function newLot(){return {id:uid(),name:'',declared:'',price:'',lines:[]}}
   function pf(k){return (typeof app!=='undefined'&&app&&app.profile&&app.profile[k])||''}
-  function makeOp(){return {id:uid(),title:'',buyer:'',place:'',truck:'',driver:'',driverTel:'',weigher:pf('name'),weigherTel:pf('phone'),perLine:10,created:Date.now(),updated:Date.now(),lots:[newLot()]}}
+  function makeOp(){return {id:uid(),title:'',buyer:'',place:'',truck:'',driver:'',driverTel:'',weigher:pf('name'),weigherTel:pf('phone'),perLine:10,created:Date.now(),updated:Date.now(),lots:[newLot()],rates:snapRates()}}
   function seed(){
     var o=makeOp(); o.example=true;
     o.title=t('loadingOf')+' '+fdate();
@@ -1768,7 +1809,8 @@ window.__fcnReport=report;
   function opHay(o){return deacc2([opLabel(o),o.title,o.buyer,o.place,o.truck,o.driver,o.weigher,fdate(o.created)].join(' ')+' '+o.lots.map(lotHay).join(' '))}
   function opMatch(o,q){q=deacc2(q); return !q||opHay(o).indexOf(q)>=0}
   function initials(n){var w=String(n||'').trim().split(/\s+/).filter(Boolean); return w.length?(w[0][0]+(w[1]?w[1][0]:'')).toUpperCase():'?'}
-  function avatarInner(){return app.profile.photo?'<img alt="" src="'+app.profile.photo+'">':esc(initials(app.profile.name))}
+  function photoOk(v){return typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)}
+  function avatarInner(){return photoOk(app.profile.photo)?'<img alt="" src="'+esc(app.profile.photo)+'">':esc(initials(app.profile.name))}
 
   /* ---------- Textes statiques et langue ---------- */
   function applyStatic(){
@@ -1828,14 +1870,14 @@ window.__fcnReport=report;
     var list=app.ops.slice().sort(function(a,b){return (b.updated||0)-(a.updated||0)}).filter(function(o){return opMatch(o,hq)});
     $('#opList').innerHTML=(list.length?'':'<p class="empty">'+esc(t('s_none'))+'</p>')+list.map(function(o){
       var c=opCalc(o);
-      return '<button class="home-card" type="button" data-op="'+o.id+'"><span class="hc-title">'+esc(opLabel(o))+(o.draft?' <span class="pill warn">'+esc(t('draft'))+'</span>':'')+'</span>'+
+      return '<button class="home-card" type="button" data-op="'+esc(o.id)+'"><span class="hc-title">'+esc(opLabel(o))+(o.draft?' <span class="pill warn">'+esc(t('draft'))+'</span>':'')+'</span>'+
         '<span class="hc-meta">'+fdate(o.created)+' · '+c.lots+' '+pl(c.lots,'lot1','lotN')+(o.place?' · '+esc(o.place):'')+'</span>'+
         '<span class="card-total">'+fmt(c.kg)+' kg'+(c.amt?'<small class="hc-amt">'+fmt(c.amt)+' '+cc(c.cur)+'</small>':'')+'</span></button>';
     }).join('');
   }
   function renderTabs(){
     $('#tabs').innerHTML=app.ops.map(function(o){
-      return '<button class="tab" type="button" role="tab" data-op="'+o.id+'" aria-selected="'+(o===state)+'">'+esc(opLabel(o))+'</button>';
+      return '<button class="tab" type="button" role="tab" data-op="'+esc(o.id)+'" aria-selected="'+(o===state)+'">'+esc(opLabel(o))+'</button>';
     }).join('')+'<button class="tab add" type="button" data-newtab="1" aria-label="'+esc(t('newop'))+'">+</button>';
   }
   /* ---------- opération vide : créée puis quittée sans rien saisir ---------- */
@@ -1892,7 +1934,7 @@ window.__fcnReport=report;
   /* ---------- Feuille de l'opération ---------- */
   var lotsEl=$('#lots');
   function lotHTML(l){
-    return '<section class="lot'+(l.fold?' folded':'')+'" data-lot="'+l.id+'">'+
+    return '<section class="lot'+(l.fold?' folded':'')+'" data-lot="'+esc(l.id)+'">'+
       '<div class="nb"><div class="lines" data-o="lines"></div>'+
       '<div class="entry"><div class="q" tabindex="0" role="textbox" aria-readonly="true" aria-label="'+esc(t('qAria'))+'" data-ph="'+esc(t('qPh'))+'"></div></div></div>'+
       '<div class="lot-sum">'+
@@ -1929,7 +1971,7 @@ window.__fcnReport=report;
     if(!l.lines.length) return '<p class="empty">'+esc(t('noW'))+'</p>';
     return l.lines.map(function(ln,i){
       var a=nums(ln.text);
-      return '<div class="ln" data-line="'+ln.id+'"><span class="cnt" title="'+esc(t('cntTip'))+'">'+a.length+'</span>'+
+      return '<div class="ln" data-line="'+esc(ln.id)+'"><span class="cnt" title="'+esc(t('cntTip'))+'">'+a.length+'</span>'+
         '<div class="ln-in" role="textbox" aria-label="'+esc(t('lineN'))+' '+(i+1)+'">'+chipsHTML(ln.text)+'</div>'+
         '<output class="ln-sum">'+fmt(sum(a))+'</output>'+
         '<button class="plus" type="button" data-act="plus" aria-label="'+esc(t('plusIns'))+'">+</button></div>';
@@ -2190,11 +2232,12 @@ window.__fcnReport=report;
     var fr=new FileReader();
     fr.onload=function(){
       try{
-        var d=JSON.parse(fr.result), list=d.type==='all'?d.ops:(d.op?[d.op]:null);
+        var d=jparse(fr.result), list=d.type==='all'?d.ops:(d.op?[d.op]:null);
         if(d.app!=='faysal-calcnote'||!Array.isArray(list)) throw 0;
         list.forEach(function(o){
           if(!o||!Array.isArray(o.lots)) return;
           var n=Object.assign(makeOp(),o); n.id=uid(); n.example=false; n.updated=Date.now();
+          ['inv','invs','invT','invOff','metaH','sync'].forEach(function(k){delete n[k]});   /* liens d'équipe et de suivi : propres au compte d'origine */
           if(BILL){delete n.reg;delete n.locked;delete n.charge;delete n.sid;delete n.sync;delete n.log;n.reg=entAvail()>0?'pending':'prov'}
           n.lots=o.lots.map(function(l){return Object.assign(newLot(),l,{id:uid(),lines:(l.lines||[]).map(function(x){return {id:uid(),text:String(x.text||'')}})})});
           app.ops.push(n);
@@ -2488,7 +2531,7 @@ window.__fcnReport=report;
   function settingsHTML(){
     if(!setPage){
       return '<div class="mgroup">'+SMENU.map(function(m){return mrow(m[0],t(m[1]),m[0],'data-sp')}).join('')+'</div>'+
-        '<div class="mgroup">'+SBOT.map(function(m){return mrow(m[0],t(m[1]),m[2],'data-x')}).join('')+'</div>'+
+        '<div class="mgroup">'+SBOT.filter(function(m){return m[0]!=='ai'||aiOn()}).map(function(m){return mrow(m[0],t(m[1]),m[2],'data-x')}).join('')+aiProbeTag()+'</div>'+
         '<p class="hello" style="text-align:center">Faysal Interconnex · '+esc(t('h_ver'))+' '+VERSION+'</p>';
     }
     var m=SMENU.filter(function(x){return x[0]===setPage})[0]||SMENU[0];
@@ -2556,9 +2599,9 @@ window.__fcnReport=report;
     h+='<h3 class="d-sec">'+esc(t('d_ops'))+' ('+list.length+')</h3><div class="d-search"><input class="txt-in" id="drSearch" type="search" autocomplete="off" placeholder="'+esc(t('s_files'))+'"></div>';
     h+=list.map(function(o){
       var c=opCalc(o);
-      return '<div class="d-op'+(o===state&&app.view==='op'?' on':'')+'" data-hay="'+esc(opHay(o))+'"><button type="button" class="d-open" data-do="'+o.id+'"><b>'+esc(opLabel(o))+(o.draft?' · '+esc(t('draft')):'')+'</b><span>'+esc(fdate(o.created))+' · '+fmt(c.kg)+' kg'+(c.amt?' · '+fmt(c.amt)+' '+cc(c.cur):'')+'</span></button>'+
-        '<button type="button" class="d-dots" data-dm="'+o.id+'" aria-label="'+esc(t('menu'))+'">'+ic('dots',20)+'</button>'+
-        (drOpen===o.id?'<div class="d-act"><button type="button" class="btn" data-do="'+o.id+'">'+esc(t('d_open'))+'</button><button type="button" class="btn danger" data-dd="'+o.id+'">'+esc(t('delOp'))+'</button></div>':'')+'</div>';
+      return '<div class="d-op'+(o===state&&app.view==='op'?' on':'')+'" data-hay="'+esc(opHay(o))+'"><button type="button" class="d-open" data-do="'+esc(o.id)+'"><b>'+esc(opLabel(o))+(o.draft?' · '+esc(t('draft')):'')+'</b><span>'+esc(fdate(o.created))+' · '+fmt(c.kg)+' kg'+(c.amt?' · '+fmt(c.amt)+' '+cc(c.cur):'')+'</span></button>'+
+        '<button type="button" class="d-dots" data-dm="'+esc(o.id)+'" aria-label="'+esc(t('menu'))+'">'+ic('dots',20)+'</button>'+
+        (drOpen===o.id?'<div class="d-act"><button type="button" class="btn" data-do="'+esc(o.id)+'">'+esc(t('d_open'))+'</button><button type="button" class="btn danger" data-dd="'+esc(o.id)+'">'+esc(t('delOp'))+'</button></div>':'')+'</div>';
     }).join('');
     return h;
   }
@@ -2641,7 +2684,7 @@ window.__fcnReport=report;
 
     /* ---------- Extras : exports, corbeille, aide, à propos, démarrage ---------- */
   var DEV={name:'Bah Amadou Faïçal',phone:'0160771445',intl:'2290160771445'};
-  var VERSION='v5.0.0.5';
+  var VERSION='v5.0.0.6';
   var DEVPHOTO='data:image/jpeg;base64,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';
   Object.assign(TX,{
     pdf:["PDF","PDF","PDF","PDF"],
@@ -2685,7 +2728,7 @@ window.__fcnReport=report;
     cur_norate:["taux manquant","rate missing","babu ƙima","السعر غير متوفر"],
     cur_rates:["Taux utilisés","Rates used","Ƙimar da aka yi amfani","الأسعار المستخدمة"],
     cur_title:["Monnaies et taux de change","Currencies and exchange rates","Kuɗaɗe da ƙimar musaya","العملات وأسعار الصرف"],
-    cur_hint:["Valeur de 1 unité en FCFA. Mis à jour automatiquement quand le téléphone est connecté ; vous pouvez aussi saisir votre propre taux.","Value of 1 unit in FCFA. Updated automatically when online; you can also enter your own rate.","Ƙimar raka'a 1 a FCFA. Yana sabuntawa idan akwai intanet; za ka iya sa naka.","قيمة وحدة واحدة بالفرنك. يتحدث تلقائيا عند الاتصال، ويمكنك إدخال سعرك."],
+    cur_hint:["Valeur de 1 unité en FCFA. Mis à jour automatiquement quand le téléphone est connecté ; vous pouvez aussi saisir votre propre taux. Chaque opération garde le taux du jour où elle a été faite : un nouveau taux ne change que les nouvelles opérations.","Value of 1 unit in FCFA. Updated automatically when online; you can also enter your own rate. Each operation keeps the rate of the day it was made: a new rate only changes new operations.","Ƙimar raka'a 1 a FCFA. Yana sabuntawa idan akwai intanet; za ka iya sa naka.","قيمة وحدة واحدة بالفرنك. يتحدث تلقائيا عند الاتصال، ويمكنك إدخال سعرك."],
     cur_refresh:["Actualiser les taux","Refresh rates","Sabunta ƙimar","تحديث الأسعار"],
     cur_auto:["auto","auto","kai tsaye","تلقائي"],
     cur_upd:["Mis à jour le","Updated on","An sabunta","آخر تحديث"],
@@ -2975,7 +3018,7 @@ window.__fcnReport=report;
       else{title=x.name||d.name||t('noName');meta=t('tr_lot')+' · '+fmt(sum(lotNums(d)))+' kg'}
       return '<div class="tr-card"><div class="tr-top"><b class="tr-title">'+esc(title)+'</b><span class="tr-days'+(left<=5?' low':'')+'">'+left+' '+esc(t('tr_left'))+'</span></div>'+
         '<div class="tr-meta">'+esc(meta)+' · '+esc(fdate(x.at))+'</div>'+
-        '<div class="act-row"><button class="btn primary" type="button" data-x="restore" data-id="'+x.id+'">'+esc(t('tr_restore'))+'</button><button class="btn" type="button" data-x="purge" data-id="'+x.id+'">'+esc(t('tr_purge'))+'</button></div></div>';
+        '<div class="act-row"><button class="btn primary" type="button" data-x="restore" data-id="'+esc(x.id)+'">'+esc(t('tr_restore'))+'</button><button class="btn" type="button" data-x="purge" data-id="'+esc(x.id)+'">'+esc(t('tr_purge'))+'</button></div></div>';
     }).join('');
     return h+'</div>';
   }
@@ -3181,7 +3224,7 @@ window.__fcnReport=report;
   function swHTML(k,label,on,dis){return '<div class="srow"><span>'+esc(label)+'</span><button type="button" class="sw" role="switch" data-sw="'+k+'" aria-checked="'+(!!on)+'"'+(dis?' disabled':'')+'></button></div>'}
 
   /* --- Politique de confidentialité --- */
-  var PRIV={"fr": {"title": "Politique de confidentialité", "upd": "Dernière mise à jour : novembre 2026", "s": [["Qui sommes-nous", "Faysal Interconnex est une application de pesée et de feuille de chargement développée par Bah Amadou Faïçal (Glazoué, Bénin)."], ["Données que vous saisissez", "Vos opérations (poids, fournisseurs, prix, acheteur, camion, chauffeur, peseur), votre nom, votre numéro et votre photo restent enregistrés sur votre téléphone. L'application n'a pas de compte, pas de publicité et n'envoie ces données à aucun serveur du développeur."], ["Sauvegarde", "Si la sauvegarde automatique Android est activée sur votre téléphone, Google peut sauvegarder les données de l'application dans votre compte Google (Wi-Fi ou données mobiles selon vos réglages Google). Vous pouvez aussi exporter un fichier de sauvegarde et le partager vous-même."], ["Position (GPS)", "La position n'est lue que lorsque vous appuyez sur « Position du véhicule ». Elle est enregistrée dans l'opération, sur votre téléphone, et n'est partagée que si vous choisissez de l'envoyer (WhatsApp, etc.). L'application ne suit pas votre position en arrière-plan."], ["Synchronisation en direct (facultative)", "Si vous activez la synchronisation, l'opération partagée (poids, fournisseurs, montants, positions) est envoyée au serveur que vous avez vous-même configuré (Supabase). Ce serveur est le vôtre : le développeur n'y a pas accès. En mode chauffeur, la position du téléphone est envoyée régulièrement tant que le suivi est actif ; le chauffeur peut l'arrêter à tout moment. Seules les personnes qui ont le code de suivi peuvent voir l'opération et la position."], ["Rapports de panne", "Quand l'application plante, un court rapport anonyme (message d'erreur, version de l'application, type de téléphone et de navigateur) peut être envoyé au développeur pour corriger le problème. Il ne contient aucune pesée, aucun nom, aucun numéro de téléphone ni aucune position. Il est conservé 90 jours au plus. Vous pouvez le refuser dans Réglages > Sécurité."], ["Taux de change", "Pour afficher les taux (naira, cedi, dollar, euro), l'application interroge un service public de taux de change lorsque le téléphone est connecté. Cette requête ne contient aucune de vos données ; comme toute connexion internet, elle révèle votre adresse IP au service."], ["Verrouillage et sécurité", "Le code de verrouillage est stocké sous forme d'empreinte chiffrée (hachage) sur votre téléphone. L'empreinte digitale ou le visage sont gérés uniquement par Android : l'application ne les reçoit jamais."], ["Notifications", "Les notifications (par exemple la mise à jour des taux) sont locales, générées par l'application sur votre téléphone, et peuvent être désactivées."], ["Partage avec des tiers", "Nous ne vendons, ne partageons et ne collectons aucune donnée personnelle."], ["Vos droits", "Vous pouvez à tout moment modifier ou supprimer vos données dans l'application (corbeille, suppression définitive) ou en désinstallant l'application."], ["Enfants", "L'application s'adresse à un usage professionnel et n'est pas destinée aux enfants."], ["Contact", "WhatsApp / téléphone : +229 01 60 77 14 45"]]}, "en": {"title": "Privacy policy", "upd": "Last updated: November 2026", "s": [["Who we are", "Faysal Interconnex is a weighing and loading-sheet app developed by Bah Amadou Faïçal (Glazoué, Benin)."], ["Data you enter", "Your operations (weights, suppliers, prices, buyer, truck, driver, weigher), your name, number and photo are stored on your phone. The app has no account, no ads, and does not send this data to any server of the developer."], ["Backup", "If Android auto-backup is on, Google may back up the app data to your Google account (Wi-Fi or mobile data depending on your Google settings). You can also export a backup file and share it yourself."], ["Location (GPS)", "Your location is read only when you tap \"Vehicle position\". It is saved in the operation, on your phone, and is shared only if you choose to send it (WhatsApp, etc.). The app does not track you in the background."], ["Live sync (optional)", "If you turn on sync, the shared operation (weights, suppliers, amounts, positions) is sent to the server you configured yourself (Supabase). That server is yours: the developer has no access to it. In driver mode, the phone's position is sent regularly while tracking is on; the driver can stop it at any time. Only people with the follow code can see the operation and the position."], ["Crash reports", "When the app crashes, a short anonymous report (error message, app version, phone and browser type) may be sent to the developer to fix the problem. It contains no weights, names, phone numbers or location. It is kept for 90 days at most. You can turn it off in Settings > Security."], ["Exchange rates", "To show rates (naira, cedi, dollar, euro), the app queries a public exchange-rate service when the phone is online. The request contains none of your data; like any internet connection it reveals your IP address to that service."], ["Lock and security", "The lock code is stored as an encrypted fingerprint (hash) on your phone. Fingerprint or face data is handled by Android only: the app never receives it."], ["Notifications", "Notifications (for example rate updates) are local, generated by the app on your phone, and can be turned off."], ["Sharing with third parties", "We do not sell, share or collect personal data."], ["Your rights", "You can edit or delete your data at any time in the app (trash, permanent delete) or by uninstalling it."], ["Children", "The app is for professional use and is not intended for children."], ["Contact", "WhatsApp / phone: +229 01 60 77 14 45"]]}};
+  var PRIV={"fr": {"title": "Politique de confidentialité", "upd": "Dernière mise à jour : 16 décembre 2026", "s": [["Qui est responsable", "Faysal Interconnex est éditée par Faysal CalcNote (RCCM RB/ABY/26 A 39576), représentée par Bah Amadou Faïçal, à Glazoué (Bénin). Pour toute question sur vos données : WhatsApp ou téléphone au +229 01 60 77 14 45."], ["En bref", "Sans compte, vos données de travail restent sur votre téléphone. Avec un compte, une copie est gardée sur le serveur de l'éditeur pour que vous la retrouviez sur un autre téléphone. Ce que vous partagez (invitation d'un peseur, lien de suivi, relevé, annonce du Marché) est vu par les personnes à qui vous le donnez ou par les membres du Marché. Pas de publicité, pas d'outil de mesure d'audience, pas de vente de données."], ["Sur votre téléphone", "Vos opérations de pesée (poids, lots, fournisseurs, prix, acheteur, camion, chauffeur, peseur), la caisse, le carnet des fournisseurs et des clients, les campagnes, vos réglages, votre nom, votre numéro, votre photo de profil et l'empreinte de votre code de verrouillage. Elles y restent jusqu'à ce que vous les supprimiez ou que vous désinstalliez l'application. Si la sauvegarde automatique d'Android est activée, Google peut en garder une copie dans votre compte Google."], ["Compte et copie en ligne (facultatifs)", "Pour créer un compte, vous donnez votre numéro de téléphone (ou une adresse e-mail) et un mot de passe ; un code de vérification vous est envoyé par WhatsApp ou par SMS. Le mot de passe est gardé sous forme d'empreinte chiffrée, que l'éditeur ne peut pas lire. Une fois connecté, l'application envoie une copie de vos opérations, de la caisse, du carnet, des campagnes, de votre profil (nom, numéro, photo) et de vos réglages, pour les sauvegarder et les retrouver ailleurs. Si vous saisissez des informations sur d'autres personnes (chauffeur, peseur, fournisseurs, clients), prévenez-les."], ["Ce que vous partagez", "Peseur invité : il voit le titre de l'opération, le lieu, le camion, l'acheteur et le nom des lots ; ses pesées vous reviennent avec son nom. Lien de suivi : toute personne qui a le lien voit l'opération partagée (poids, fournisseurs, prix et montants, noms et numéros du chauffeur et du peseur, positions). Relevé publié (point, fournisseur, client) : toute personne qui a le code voit le relevé. Vous pouvez retirer une invitation, un lien ou un relevé à tout moment."], ["Position", "Les boutons « Position avant le départ » et « Position après le départ » lisent la position une seule fois et l'enregistrent dans l'opération. En mode chauffeur, tant que le suivi est actif, que l'application est ouverte et que l'écran est allumé, la position du téléphone (latitude, longitude, précision, vitesse) est envoyée régulièrement au serveur ; elle est vue par les personnes qui ont le lien de suivi. L'application ne lit jamais votre position en arrière-plan."], ["Marché", "Le Marché a son propre compte (numéro de téléphone ou adresse e-mail, et mot de passe). L'éditeur y traite votre profil (nom affiché, catégorie, département, commune, quartier si vous le donnez, produits, réponses propres à votre catégorie, numéro WhatsApp, badge « vérifié »), vos annonces (offre ou demande, produit, quantité, prix indicatif, lieu, disponibilité, notes, jusqu'à 3 photos), ainsi que les signalements, les blocages, les conditions acceptées et un journal des contacts affichés, pour lutter contre les abus. Les membres voient les profils et les annonces, pas les numéros ; un membre vérifié voit un numéro en touchant « Voir le contact », et chaque affichage est enregistré. Pour être vérifié, vous envoyez une photo de votre visage et une photo de votre pièce d'identité : elles sont gardées dans un espace privé, vues seulement par l'équipe, puis effacées après sa décision ou si vous annulez la demande."], ["Paiements", "Les achats (crédits de pesée, abonnement « recommandations » du Marché) se paient sur la page de SebPay, prestataire de paiement au Bénin. L'éditeur ne voit jamais votre numéro Mobile Money ni votre carte : il reçoit l'état du paiement, son montant et sa référence. Si votre compte a une adresse e-mail, elle peut être transmise à SebPay pour le reçu."], ["Surveillance technique", "Pour corriger les pannes, l'application peut envoyer à l'éditeur des signaux de bon fonctionnement (démarrage, erreur réduite à une empreinte, connexion perdue ou retrouvée, avec la version, la plateforme et un identifiant d'installation tiré au hasard) et, en cas de panne, un rapport (message d'erreur, trace technique, version, type de téléphone et de navigateur, écran ouvert). Ils ne sont pas faits pour contenir vos pesées, noms, numéros ou positions, mais le texte d'une erreur peut, rarement, en contenir un fragment. Ils sont gardés 90 jours au plus. Vous pouvez les refuser dans Paramètres > Mon compte > Sécurité (« Envoyer les rapports de panne »)."], ["Autres services utilisés", "Supabase héberge les comptes et les données en ligne (serveurs en Irlande, Union européenne). SebPay traite les paiements. Meta (WhatsApp) et Plivo (SMS) envoient les codes de vérification : ils reçoivent votre numéro et le code. Anthropic (Claude) fait fonctionner l'assistant, si vous l'utilisez : il reçoit votre question, le nom de l'écran ouvert et les derniers échanges de la conversation, rien d'autre ; pour l'équipe du Marché, il peut lire une annonce ou un profil en attente (texte et photos de l'annonce, jamais les pièces d'identité). Google distribue l'application (Google Play), fait la sauvegarde Android si vous l'avez activée, assure la dictée et la lecture à voix haute de votre téléphone et fournit les polices de la version web. GitHub Pages héberge le site. open.er-api.com et jsDelivr donnent les taux de change. OpenStreetMap affiche la carte du suivi. WhatsApp transmet les messages que vous choisissez d'envoyer. Ces services voient au moins votre adresse IP. Vos données sont donc traitées hors du Bénin."], ["Autorisations Android", "Position : boutons de position du véhicule et suivi du chauffeur. Micro : dictée, traitée par le service vocal du téléphone. Notifications : rappels créés sur le téléphone. Empreinte digitale ou visage : gérés par Android ; l'application reçoit seulement « reconnu » ou « refusé ». Photos : vous choisissez vous-même la photo de profil ou d'annonce ; l'application ne parcourt pas votre galerie. Vous pouvez refuser chaque autorisation : seule la fonction concernée s'arrête."], ["Durée de conservation", "Sur le téléphone : jusqu'à suppression ou désinstallation. Compte et copie en ligne : jusqu'à la suppression du compte. Annonces du Marché : 30 jours, sauf renouvellement. Photos de vérification : jusqu'à la décision de l'équipe. Signaux et rapports techniques : 90 jours au plus. Journal des codes de vérification envoyés (empreinte du numéro, canal, date) : 30 jours. Assistant : ni les questions ni les réponses ne sont gardées par l'éditeur, seulement le nombre de questions par jour (30 jours). Les copies de sécurité de l'hébergeur peuvent garder un compte supprimé pendant une courte durée. Les signalements et le journal des contacts peuvent être gardés plus longtemps, contre la fraude et les abus."], ["Vos droits", "Vous pouvez accéder à vos données, les corriger, les supprimer, vous opposer à leur traitement et retirer votre consentement. Dans l'application : modifiez ou supprimez vos données, exportez une sauvegarde, supprimez votre compte (Paramètres > Mon compte > Compte et partage en direct ; pour le Marché, « Supprimer mon compte du Marché » dans votre profil). Sans l'application : envoyez « Supprimer mon compte Faysal Interconnex » avec le numéro ou l'adresse e-mail du compte, par WhatsApp au +229 01 60 77 14 45 ; l'éditeur vérifie que la demande vient de vous, puis efface le compte et ses données en ligne. Vous pouvez aussi saisir l'Autorité de protection des données personnelles du Bénin (APDP, apdp.bj)."], ["Sécurité", "Les échanges avec le serveur sont chiffrés (HTTPS). Le mot de passe du compte et le code de verrouillage sont gardés sous forme d'empreinte. Les règles d'accès de la base limitent chaque compte à ses propres données. L'application ne contient aucune clé secrète. Aucun système n'est infaillible : gardez votre mot de passe secret et activez le verrouillage de l'application."], ["Mineurs", "Faysal Interconnex est une application professionnelle réservée aux personnes majeures (18 ans et plus)."], ["Changements", "Cette politique peut changer ; la date en haut de la page indique la dernière mise à jour."]]}, "en": {"title": "Privacy policy", "upd": "Last updated: 16 December 2026", "s": [["Who is responsible", "Faysal Interconnex is published by Faysal CalcNote (RCCM RB/ABY/26 A 39576), represented by Bah Amadou Faïçal, in Glazoué (Benin). For any question about your data: WhatsApp or phone +229 01 60 77 14 45."], ["In short", "Without an account, your work data stays on your phone. With an account, a copy is kept on the publisher's server so that you can find it on another phone. What you share (a weigher invitation, a tracking link, a statement, a Market ad) is seen by the people you give it to or by Market members. No advertising, no audience analytics, no sale of data."], ["On your phone", "Your weighing operations (weights, lots, suppliers, prices, buyer, truck, driver, weigher), cash book, supplier and client book, campaigns, settings, your name, number, profile photo and the fingerprint of your lock code. They stay there until you delete them or uninstall the app. If Android automatic backup is on, Google may keep a copy in your Google account."], ["Account and online copy (optional)", "To create an account you give your phone number (or an email address) and a password; a verification code is sent to you by WhatsApp or SMS. The password is stored as an encrypted fingerprint that the publisher cannot read. Once you are logged in, the app sends a copy of your operations, cash book, supplier book, campaigns, profile (name, number, photo) and settings, to back them up and find them elsewhere. If you enter information about other people (driver, weigher, suppliers, clients), let them know."], ["What you share", "Invited weigher: sees the operation title, place, truck, buyer and lot names; their weighings come back to you with their name. Tracking link: anyone with the link sees the shared operation (weights, suppliers, prices and amounts, driver and weigher names and numbers, positions). Published statement (point, supplier, client): anyone with the code sees the statement. You can withdraw an invitation, a link or a statement at any time."], ["Location", "The “Position before departure” and “Position after departure” buttons read the position once and store it in the operation. In driver mode, while tracking is on, the app is open and the screen is on, the phone's position (latitude, longitude, accuracy, speed) is sent to the server regularly; people who have the tracking link can see it. The app never reads your location in the background."], ["Market", "The Market has its own account (phone number or email address, and password). The publisher processes your profile (display name, category, department, commune, neighbourhood if you give it, products, answers specific to your category, WhatsApp number, “verified” badge), your ads (offer or request, product, quantity, indicative price, place, availability, notes, up to 3 photos), and reports, blocks, accepted terms and a log of contacts shown, to fight abuse. Members see profiles and ads, not phone numbers; a verified member sees a number by tapping “Voir le contact” (See contact), and each display is logged. To be verified, you send a photo of your face and a photo of your ID document: they are kept in a private area, seen only by the team, then erased after its decision or if you cancel the request."], ["Payments", "Purchases (weighing credits, the Market “recommendations” subscription) are paid on the page of SebPay, a payment provider in Benin. The publisher never sees your Mobile Money number or card: it receives the payment status, amount and reference. If your account has an email address, it may be passed to SebPay for the receipt."], ["Technical monitoring", "To fix failures, the app may send the publisher health signals (start, error reduced to a fingerprint, connection lost or restored, with the version, platform and a random installation identifier) and, when something fails, a report (error message, technical trace, version, phone and browser type, open screen). They are not designed to contain your weighings, names, numbers or positions, but an error text may rarely contain a fragment of them. They are kept for 90 days at most. You can refuse them in Settings > My account > Security (“Send crash reports”)."], ["Other services used", "Supabase hosts accounts and online data (servers in Ireland, European Union). SebPay processes payments. Meta (WhatsApp) and Plivo (SMS) send the verification codes: they receive your number and the code. Anthropic (Claude) runs the assistant, if you use it: it receives your question, the name of the open screen and the latest messages of the conversation, nothing else; for the Market team, it may read a pending ad or profile (ad text and photos, never ID documents). Google distributes the app (Google Play), runs Android backup if you turned it on, provides your phone's dictation and read-aloud and serves the web version's fonts. GitHub Pages hosts the website. open.er-api.com and jsDelivr provide exchange rates. OpenStreetMap displays the tracking map. WhatsApp carries the messages you choose to send. These services see at least your IP address. Your data is therefore processed outside Benin."], ["Android permissions", "Location: the vehicle position buttons and driver tracking. Microphone: dictation, processed by the phone's voice service. Notifications: reminders created on the phone. Fingerprint or face: handled by Android; the app only receives “recognised” or “refused”. Photos: you pick the profile or ad photo yourself; the app does not browse your gallery. You can refuse each permission: only the related feature stops."], ["Retention", "On the phone: until deletion or uninstall. Account and online copy: until the account is deleted. Market ads: 30 days unless renewed. Verification photos: until the team's decision. Technical signals and reports: 90 days at most. Log of verification codes sent (fingerprint of the number, channel, date): 30 days. Assistant: the publisher keeps neither questions nor answers, only the number of questions per day (30 days). The host's safety backups may keep a deleted account for a short time. Reports and the contact log may be kept longer, against fraud and abuse."], ["Your rights", "You can access, correct and delete your data, object to its processing and withdraw your consent. In the app: edit or delete your data, export a backup, delete your account (Settings > My account > Account and live sharing; for the Market, “Supprimer mon compte du Marché” in your profile). Without the app: send “Delete my Faysal Interconnex account” with the account's phone number or email address by WhatsApp to +229 01 60 77 14 45; the publisher checks that the request comes from you, then erases the account and its online data. You can also contact Benin's personal data protection authority (APDP, apdp.bj)."], ["Security", "Exchanges with the server are encrypted (HTTPS). The account password and the lock code are stored as fingerprints. Database access rules limit each account to its own data. The app contains no secret key. No system is infallible: keep your password secret and turn on the app lock."], ["Minors", "Faysal Interconnex is a professional app for adults only (18 and over)."], ["Changes", "This policy may change; the date at the top shows the last update."]]}};
   function privHTML(){
     var P=PRIV[lang]||PRIV.fr;
     return '<div class="sheet-in">'+pageHead(P.title)+'<p class="hello">'+esc(P.upd)+'</p>'+P.s.map(function(s){return '<section class="sbox"><h3 class="sec">'+esc(s[0])+'</h3><p class="bio" style="font-size:15px">'+esc(s[1])+'</p></section>'}).join('')+'</div>';
@@ -3276,10 +3319,10 @@ window.__fcnReport=report;
     return hashPin(key,salt).then(function(h){app.sec.rs=salt;app.sec.rh=h;save();rkShow(key)});
   }
   function showRecover(){
-    lk.mode='recover'; var acct=!!(app.acct&&app.acct.email&&app.acct.at!==undefined&&syReady());
+    lk.mode='recover'; var acct=!!(app.acct&&(app.acct.email||app.acct.phone)&&app.acct.at!==undefined&&syReady());
     lockEl.innerHTML='<div class="lock-in rk-in"><div class="lock-ic">'+ic('lock',34)+'</div><h2>'+esc(t('rk_forgot'))+'</h2><p class="lock-msg" role="alert">'+esc(lk.msg||'')+'</p>'+
       (app.sec.rh?'<label class="srow"><span style="flex:1 1 100%">'+esc(t('rk_enter'))+'</span><input class="txt-in" id="rkIn" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX" dir="ltr"></label><button class="btn primary" type="button" data-lk="rk">'+esc(t('rk_go'))+'</button>':'<p class="ob-hint">'+esc(t('rk_none'))+'</p>')+
-      (acct?'<label class="srow"><span style="flex:1 1 100%">'+esc(t('rk_acct'))+' ('+esc(app.acct.email)+')</span><input class="txt-in" id="rkPw" type="password" autocomplete="current-password"></label><button class="btn" type="button" data-lk="rkacc">'+esc(t('rk_acct_go'))+'</button>':'')+
+      (acct?'<label class="srow"><span style="flex:1 1 100%">'+esc(t('rk_acct'))+' ('+esc(acctId())+')</span><input class="txt-in" id="rkPw" type="password" autocomplete="current-password"></label><button class="btn" type="button" data-lk="rkacc">'+esc(t('rk_acct_go'))+'</button>':'')+
       '<button type="button" class="btn danger" data-lk="wipe">'+esc(t('lk_reset'))+'</button><button type="button" class="link" data-lk="rkback">'+esc(t('rk_back'))+'</button></div>';
   }
   function recoverDone(){
@@ -3293,7 +3336,7 @@ window.__fcnReport=report;
   function recoverAcct(){
     var pw=($('#rkPw')||{}).value||''; if(!pw){lk.msg=t('rk_bad');showRecover();return}
     lk.msg=t('rk_wait'); showRecover();
-    authReq('token?grant_type=password',{email:app.acct.email,password:pw}).then(function(){recoverDone()},function(){lk.msg=t('rk_bad');showRecover()});
+    authReq('token?grant_type=password',acctCred(pw)).then(function(){recoverDone()},function(){lk.msg=t('rk_bad');showRecover()});
   }
   lockEl.addEventListener('click',function(e){
     var b=e.target.closest('[data-lk]'); if(!b) return; var k=b.dataset.lk;
@@ -3304,7 +3347,7 @@ window.__fcnReport=report;
     if(k==='rkback'){lk.mode='unlock';lkDraw();return}
     if(k==='rk'){recoverKey();return}
     if(k==='rkacc'){recoverAcct();return}
-    if(k==='wipe'){arm(b,t('confDel'),function(){try{localStorage.removeItem(KEY2);localStorage.removeItem(KEY1)}catch(x){}location.reload()});return}
+    if(k==='wipe'){arm(b,t('confDel'),function(){try{Object.keys(localStorage).forEach(function(x){if(/^(fcn|faysal-calcnote|calcnote)/.test(x)) localStorage.removeItem(x)})}catch(x){}location.reload()});return}
     if(lk.buf.length>=lkLen()) return;
     lk.buf+=k; lk.msg=''; lkDraw();
     if(lk.buf.length===lkLen()) setTimeout(lkSubmit,120);
@@ -3398,10 +3441,11 @@ window.__fcnReport=report;
       } else rej(new Error('nogeo'));
     });
   }
-  var mapUrl=function(g){return 'https://www.google.com/maps?q='+g.lat+','+g.lon};
+  var gN=function(v){var n=Number(v); return isFinite(n)?n:0};   /* une position reçue (fichier, lien) est toujours lue comme un nombre */
+  var mapUrl=function(g){return 'https://www.google.com/maps?q='+gN(g.lat)+','+gN(g.lon)};
   var geoLabel=function(g){return t(g.k==='after'?'geo_after':'geo_before')};
   function geoTime(g){var d=new Date(g.t),p=function(n){return (n<10?'0':'')+n};return fdate(g.t)+' '+p(d.getHours())+':'+p(d.getMinutes())}
-  function geoText(g){return geoTime(g)+' · '+g.lat+', '+g.lon+(g.acc?' (±'+g.acc+' m)':'')+' · '+mapUrl(g)}
+  function geoText(g){return geoTime(g)+' · '+gN(g.lat)+', '+gN(g.lon)+(g.acc?' (±'+Math.round(gN(g.acc))+' m)':'')+' · '+mapUrl(g)}
   function geoPrint(o){
     var G=(o.geo||[]); if(!G.length) return '';
     return '<div class="ps-sub"><b>'+esc(t('geo_t'))+(o.truck?' ('+esc(o.truck)+')':'')+'</b><br>'+G.map(function(g){return esc(geoLabel(g))+' : '+esc(geoText(g))}).join('<br>')+'</div>';
@@ -3410,8 +3454,8 @@ window.__fcnReport=report;
     var box=$('#geoBox'),G=state.geo||[];
     box.innerHTML='<h3 class="sec">'+esc(t('geo_t'))+'</h3><p class="ob-hint">'+esc(t('geo_hint'))+'</p>'+
       '<div class="act-row"><button type="button" class="btn" data-geo="before">'+ic('pin',18)+' '+esc(t('geo_before'))+'</button><button type="button" class="btn" data-geo="after">'+ic('pin',18)+' '+esc(t('geo_after'))+'</button></div>'+
-      G.map(function(g,i){return '<div class="geo-i"><b>'+esc(geoLabel(g))+'</b><span>'+esc(geoTime(g))+'</span><span dir="ltr">'+g.lat+', '+g.lon+(g.acc?' · '+esc(t('geo_acc'))+' ±'+g.acc+' m':'')+'</span>'+
-        '<div class="act-row"><a class="btn" target="_blank" rel="noopener" href="'+mapUrl(g)+'">'+esc(t('geo_map'))+'</a><button type="button" class="btn" data-geos="'+i+'">'+esc(t('geo_share'))+'</button></div>'+
+      G.map(function(g,i){return '<div class="geo-i"><b>'+esc(geoLabel(g))+'</b><span>'+esc(geoTime(g))+'</span><span dir="ltr">'+gN(g.lat)+', '+gN(g.lon)+(g.acc?' · '+esc(t('geo_acc'))+' ±'+Math.round(gN(g.acc))+' m':'')+'</span>'+
+        '<div class="act-row"><a class="btn" target="_blank" rel="noopener" href="'+esc(mapUrl(g))+'">'+esc(t('geo_map'))+'</a><button type="button" class="btn" data-geos="'+i+'">'+esc(t('geo_share'))+'</button></div>'+
         '<button type="button" class="link danger" data-geod="'+i+'">'+esc(t('tr_purge'))+'</button></div>'}).join('');
   }
   function shareText(txt){
@@ -3547,6 +3591,110 @@ window.__fcnReport=report;
     pw_new2:["Répétez le nouveau mot de passe","Repeat the new password","",""],
     pw_save:["Enregistrer","Save","",""],
     pw_done:["Mot de passe modifié","Password changed","",""],
+    pw_done_login:["Mot de passe modifié. Connectez-vous avec votre adresse e-mail et le nouveau mot de passe.","Password changed. Log in with your email address and the new password.","",""],
+    pw_short:["Mot de passe trop court : 8 caractères au moins.","Password too short: 8 characters minimum.","",""],
+    tel_lab:["Numéro de téléphone","Phone number","",""],
+    tel_hint:["Bénin : tapez le numéro à 10 chiffres (01…). Autre pays : commencez par + et l'indicatif.","Benin: type the 10-digit number (01…). Other country: start with + and the country code.","",""],
+    tel_bad:["Numéro invalide. Bénin : 10 chiffres commençant par 01. Autre pays : + et l'indicatif.","Invalid number. Benin: 10 digits starting with 01. Other country: + and the country code.","",""],
+    tel_new_h:["Nouveau ici ? Entrez votre numéro et choisissez un mot de passe. Un code vous est envoyé par WhatsApp (ou par SMS) pour vérifier le numéro. Vos données sont sauvegardées dans le compte : vous les retrouvez en vous connectant sur un autre téléphone.","New here? Enter your number and choose a password. A code is sent to you by WhatsApp (or SMS) to check the number. Your data is saved in the account: you get it back by logging in on another phone.","",""],
+    tel_back_h:["J'ai déjà un compte : entrez le numéro et le mot de passe pour retrouver mes données sur ce téléphone.","I already have an account: enter the number and password to get my data back on this phone.","",""],
+    tel_get:["Recevoir un code","Get a code","",""],
+    tel_code_t:["Entrez le code reçu","Enter the code you received","",""],
+    tel_code_h:["Un code a été envoyé au %s : regardez WhatsApp, ou vos SMS. Utilisez le dernier code reçu.","A code was sent to %s: check WhatsApp, or your SMS. Use the latest code received.","",""],
+    tel_code:["Code à 6 chiffres","6-digit code","",""],
+    tel_ok:["Valider le code","Confirm the code","",""],
+    tel_sms:["Recevoir le code par SMS","Get the code by SMS","",""],
+    tel_sms_in:["Recevoir par SMS (dans %s s)","Get it by SMS (in %s s)","",""],
+    tel_change:["Changer de numéro","Change number","",""],
+    tel_sent:["Code envoyé. Regardez WhatsApp, ou vos SMS.","Code sent. Check WhatsApp, or your SMS.","",""],
+    tel_resent:["Nouveau code envoyé par SMS.","New code sent by SMS.","",""],
+    tel_code_bad:["Code incorrect ou expiré. Vérifiez le dernier code reçu, ou demandez-en un nouveau.","Wrong or expired code. Check the latest code, or ask for a new one.","",""],
+    tel_limit:["Trop de codes demandés pour ce numéro aujourd'hui. Réessayez demain.","Too many codes requested for this number today. Try again tomorrow.","",""],
+    tel_fail:["Envoi du code impossible pour le moment. Réessayez dans une minute.","Could not send the code right now. Try again in a minute.","",""],
+    tel_none:["Aucun compte avec ce numéro. Créez un compte.","No account with this number. Create one.","",""],
+    tel_off:["La connexion par numéro n'est pas encore ouverte. Utilisez une adresse e-mail.","Phone login is not open yet. Use an e-mail address.","",""],
+    tel_badlogin:["Numéro ou mot de passe incorrect.","Wrong number or password.","",""],
+    tel_exists_pw:["Ce numéro a déjà un compte. Connectez-vous, ou touchez « Mot de passe oublié ? ».","This number already has an account. Log in, or tap “Forgot password?”.","",""],
+    tel_use_mail:["Utiliser une adresse e-mail à la place","Use an e-mail address instead","",""],
+    tel_use_tel:["Utiliser mon numéro de téléphone","Use my phone number","",""],
+    tel_forgot_t:["Entrez votre numéro : nous vous envoyons un code par WhatsApp (ou SMS) pour choisir un nouveau mot de passe.","Enter your number: we send you a code by WhatsApp (or SMS) to choose a new password.","",""],
+    tel_reset_t:["Nouveau mot de passe","New password","",""],
+    tel_pw_done:["Mot de passe modifié : vous êtes connecté.","Password changed: you are logged in.","",""],
+    tel_pw_same:["Ce mot de passe était déjà le vôtre : vous êtes connecté.","This was already your password: you are logged in.","",""],
+    tel_demo:["Page d'essai : aucun code n'est envoyé. Tapez 123456 pour voir la suite.","Demo page: no code is sent. Type 123456 to see the next step.","",""],
+    tel_demo_end:["Page d'essai : aucun compte n'est créé. Dans l'appli, vous seriez maintenant connecté.","Demo page: no account is created. In the app, you would now be logged in.","",""],
+    tel_demo_in:["Page d'essai : pas de connexion réelle.","Demo page: no real login.","",""],
+    tel_add_btn:["Ajouter mon numéro","Add my number","",""],
+    tel_add_go:["Ajouter","Add","",""],
+    tel_add_why:["Ajoutez votre numéro : vous pourrez vous connecter et retrouver votre compte avec lui. Votre adresse e-mail et votre mot de passe restent valables.","Add your number: you will be able to log in and recover your account with it. Your e-mail address and password stay valid.","",""],
+    tel_add_h:["Un code vous est envoyé par WhatsApp (ou par SMS) pour vérifier ce numéro.","A code is sent by WhatsApp (or SMS) to check this number.","",""],
+    tel_add_done:["Numéro ajouté : vous pouvez vous connecter avec lui.","Number added: you can log in with it.","",""],
+    tel_add_has:["Numéro du compte :","Account number:","",""],
+    tel_add_chg:["Pour changer de numéro, écrivez au support : %s.","To change your number, contact support: %s.","",""],
+    tel_add_taken:["Ce numéro est déjà utilisé par un autre compte.","This number is already used by another account.","",""],
+    tel_add_nag:["Ajoutez votre numéro pour vous connecter avec lui.","Add your number to log in with it.","",""],
+    tel_add_demo_go:["Voir l'ajout d'un numéro à un compte e-mail","See how to add a number to an e-mail account","",""],
+    tel_add_demo:["Page d'essai : compte e-mail d'exemple, rien n'est enregistré.","Demo page: sample e-mail account, nothing is saved.","",""],
+    tel_add_demo_end:["Page d'essai : aucun numéro n'est enregistré. Dans l'appli, votre numéro serait ajouté.","Demo page: no number is saved. In the app, your number would be added.","",""],
+    tel_add_demo_x:["Fermer l'exemple","Close the example","",""],
+    ai_title:["Assistant","Assistant","",""],
+    ai_entry:["Posez une question sur l'appli, à l'écrit ou à la voix. L'assistant peut aussi préparer une action (ouvrir un écran, créer une opération, ajouter des pesées, chercher au Marché, préparer une annonce) que vous confirmez.","Ask a question about the app, in writing or by voice. The assistant can also prepare an action (open a screen, create an operation, add weighings, search the Market, prepare an ad) that you confirm.","",""],
+    ai_open:["Demander à l'assistant","Ask the assistant","",""],
+    ai_intro:["Je réponds à vos questions sur Faysal Interconnex. Seule votre question est envoyée, avec le nom de l'écran ouvert, au service d'IA Claude (Anthropic) : pas vos pesées, ni vos fournisseurs, ni vos comptes. 20 questions par jour, gratuit. Ne donnez jamais de mot de passe ni de code.","I answer your questions about Faysal Interconnex. Only your question is sent, with the name of the open screen, to the Claude AI service (Anthropic): not your weighings, suppliers or accounts. 20 questions a day, free. Never give a password or a code.","",""],
+    ai_ph:["Votre question…","Your question…","",""],
+    ai_send:["Envoyer","Send","",""],
+    ai_wait:["L'assistant réfléchit…","The assistant is thinking…","",""],
+    ai_left:["%s questions restantes aujourd'hui","%s questions left today","",""],
+    ai_say:["Écouter","Listen","",""],
+    ai_do:["Faire","Do it","",""],
+    ai_dont:["Non merci","No thanks","",""],
+    ai_done:["Fait.","Done.","",""],
+    ai_no:["Laissé de côté.","Skipped.","",""],
+    ai_clear:["Effacer la conversation","Clear the conversation","",""],
+    ai_login:["Connectez-vous à votre compte pour utiliser l'assistant (Réglages > Mon compte).","Log in to your account to use the assistant (Settings > My account).","",""],
+    ai_limit:["Vous avez posé vos questions d'aujourd'hui. Réessayez demain, ou consultez l'aide.","You have used today's questions. Try again tomorrow, or read the help.","",""],
+    ai_busy:["L'assistant est très demandé aujourd'hui. Réessayez plus tard.","The assistant is very busy today. Try again later.","",""],
+    ai_off:["L'assistant n'est pas encore ouvert. Consultez l'aide ou écrivez à l'équipe.","The assistant is not open yet. Read the help or write to the team.","",""],
+    ai_err:["L'assistant ne répond pas pour le moment. Réessayez dans une minute.","The assistant is not answering right now. Try again in a minute.","",""],
+    ai_need_op:["Ouvrez d'abord l'opération concernée, puis redemandez.","First open the operation concerned, then ask again.","",""],
+    ai_new_lot:["nouveau lot","new lot","",""],
+    ai_op_ok:["Opération créée.","Operation created.","",""],
+    ai_w_ok:["Pesées ajoutées.","Weighings added.","",""],
+    ai_ad_rev:["Vous relisez l'annonce et la publiez vous-même.","You check the ad and publish it yourself.","",""],
+    ai_a_open:["Ouvrir","Open","",""],
+    ai_a_op:["Créer une opération","Create an operation","",""],
+    ai_a_w:["Ajouter %n pesée(s), %k kg, au lot « %f »","Add %n weighing(s), %k kg, to lot “%f”","",""],
+    ai_a_wd:["Poids : %p · opération : %o","Weights: %p · operation: %o","",""],
+    ai_a_find:["Chercher au Marché : « %s »","Search the Market: “%s”","",""],
+    ai_a_ad:["Préparer une annonce : %s","Prepare an ad: %s","",""],
+    ai_offer:["offre","offer","",""],
+    ai_demand:["demande","request","",""],
+    ai_f_titre:["Titre","Title","",""],
+    ai_f_acheteur:["Acheteur","Buyer","",""],
+    ai_f_lieu:["Lieu","Place","",""],
+    ai_f_camion:["Camion","Truck","",""],
+    ai_f_chauffeur:["Chauffeur","Driver","",""],
+    ai_demo:["Page d'essai : réponse d'exemple, aucun service n'est appelé. Dans l'appli, l'assistant répond à votre question avec le guide de l'appli et peut préparer une action, comme celle-ci.","Demo page: sample answer, no service is called. In the app, the assistant answers your question using the app guide and can prepare an action, like this one.","",""],
+    ai_s_operations:["Opérations","Operations","",""],
+    ai_s_marche:["Marché","Market","",""],
+    ai_s_marche_publier:["Publier une annonce au Marché","Publish a Market ad","",""],
+    ai_s_reglages:["Réglages","Settings","",""],
+    ai_s_compte:["Mon compte","My account","",""],
+    ai_s_credits:["Crédits et abonnement","Credits and subscription","",""],
+    ai_s_caisse:["Caisse","Cash book","",""],
+    ai_s_fournisseurs:["Fournisseurs","Suppliers","",""],
+    ai_s_clients:["Clients","Clients","",""],
+    ai_s_stock:["Stock","Stock","",""],
+    ai_s_campagnes:["Campagnes","Campaigns","",""],
+    ai_s_corbeille:["Corbeille","Trash","",""],
+    ai_s_aide:["Aide","Help","",""],
+    ai_s_confidentialite:["Politique de confidentialité","Privacy policy","",""],
+    ai_s_suivi:["Suivi","Tracking","",""],
+    lo_conf:["Toucher encore : envoyer vos données au compte, puis les retirer de ce téléphone","Tap again: send your data to the account, then remove it from this phone","",""],
+    lo_offline:["Connectez-vous à internet pour vous déconnecter : vos données doivent d'abord partir dans votre compte.","Go online to log out: your data must first be sent to your account.","",""],
+    lo_sending:["Envoi de vos données dans votre compte…","Sending your data to your account…","",""],
+    lo_fail:["Envoi impossible pour l'instant : rien n'a été effacé, vous restez connecté. Réessayez avec internet.","Sending failed: nothing was erased, you are still logged in. Try again online.","",""],
+    lo_done:["Déconnecté. Les données de ce compte ont été retirées de ce téléphone ; elles reviennent quand vous vous reconnectez.","Logged out. This account's data was removed from this phone; it comes back when you log in again.","",""],
     pw_diff:["Les deux mots de passe ne sont pas identiques","The two passwords do not match","",""],
     pw_reset_title:["Choisir un nouveau mot de passe","Choose a new password","",""],
     pw_link_bad:["Lien expiré ou déjà utilisé. Demandez un nouveau lien.","Link expired or already used. Ask for a new link.","",""],
@@ -3577,7 +3725,7 @@ window.__fcnReport=report;
   });
   Object.assign(IC,{sync:'<path d="M20 12a8 8 0 0 0-14-5.3L4 9M4 4v5h5M4 12a8 8 0 0 0 14 5.3L20 15M20 20v-5h-5"/>'});
   app.sync=Object.assign({url:'',anon:'',site:''},app.sync||{}); delete app.sync.key;
-  app.acct=Object.assign({email:'',uid:'',at:'',rt:'',exp:0},app.acct||{});
+  app.acct=Object.assign({email:'',phone:'',uid:'',at:'',rt:'',exp:0},app.acct||{});
   var VW=(String(location.hash).match(/^#suivi=([A-Za-z0-9]{6,24})/)||[])[1]||'';
   if(window.FCN_WEB){['url','anon','site'].forEach(function(k){if(FCN_WEB[k]&&!/VOTRE/.test(FCN_WEB[k])) app.sync[k]=String(FCN_WEB[k]).trim()})}
   var DW=(String(location.hash).match(/^#chauffeur=([A-Za-z0-9]{6,24})/)||[])[1]||'';
@@ -3611,15 +3759,15 @@ window.__fcnReport=report;
   function sbHead(tok){var hd={'apikey':app.sync.anon,'Content-Type':'application/json'}; if(tok) hd.Authorization='Bearer '+tok; else if(String(app.sync.anon).indexOf('eyJ')===0) hd.Authorization='Bearer '+app.sync.anon; return hd}
   function sbFetch(url,tok,body){
     return fetch(url,{method:'POST',headers:sbHead(tok),body:JSON.stringify(body)})
-      .then(function(r){return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){} if(!r.ok) throw new Error((j&&(j.message||j.msg||j.error_description||j.hint))||('HTTP '+r.status)); return j})});
+      .then(function(r){return r.text().then(function(tx){var j=null;try{j=tx?jparse(tx):null}catch(e){} if(!r.ok) throw new Error((j&&(j.message||j.msg||j.error_description||j.hint))||('HTTP '+r.status)); return j})});
   }
   function sbReq(method,url,tok,body){
     return fetch(url,{method:method,headers:sbHead(tok),body:body==null?undefined:JSON.stringify(body)})
-      .then(function(r){return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){} if(!r.ok) throw new Error((j&&(j.message||j.msg||j.error_description||j.hint))||('HTTP '+r.status)); return j})});
+      .then(function(r){return r.text().then(function(tx){var j=null;try{j=tx?jparse(tx):null}catch(e){} if(!r.ok) throw new Error((j&&(j.message||j.msg||j.error_description||j.hint))||('HTTP '+r.status)); return j})});
   }
   function authReq(path,body){return sbFetch(sbBase()+'/auth/v1/'+path,'',body)}
-  function setSession(j){app.acct={email:j.user&&j.user.email||app.acct.email,uid:j.user&&j.user.id||app.acct.uid,at:j.access_token,rt:j.refresh_token,exp:Date.now()+Math.max(60,(j.expires_in||3600)-60)*1000}; save()}
-  function clearSession(){app.acct={email:'',uid:'',at:'',rt:'',exp:0}; save()}
+  function setSession(j){var u=j.user; app.acct={email:u?(u.email||''):app.acct.email,phone:u?(u.phone||''):(app.acct.phone||''),uid:u&&u.id||app.acct.uid,at:j.access_token,rt:j.refresh_token,exp:Date.now()+Math.max(60,(j.expires_in||3600)-60)*1000}; save()}
+  function clearSession(){app.acct={email:'',phone:'',uid:'',at:'',rt:'',exp:0}; save()}
   function ensureTok(){
     if(!app.acct.at) return Promise.reject(new Error(t('ac_need')));
     if(Date.now()<app.acct.exp) return Promise.resolve(app.acct.at);
@@ -3629,6 +3777,44 @@ window.__fcnReport=report;
     return (AUTHFN[fn]?ensureTok():Promise.resolve('')).then(function(tok){return sbFetch(sbBase()+'/rest/v1/rpc/'+fn,tok,args||{})});
   }
   function acErr(e){var m=String(e&&e.message||e); if(/not confirmed/i.test(m)) return t('ac_unconf'); if(/rate limit|too many|only request this after|seconds/i.test(m)) return t('ac_rate'); if(/already registered|already been/i.test(m)) return t('ac_exists'); if(/invalid login|credentials/i.test(m)) return t('ac_bad'); if(/at least|valid|password|email/i.test(m)) return t('ac_short'); if(/limite/i.test(m)) return t('ac_limit'); return m}
+  /* --- Comptes par numéro de téléphone (décision du 16/12/2026) : Bénin (+229) par défaut, tout pays avec « + » ;
+     l'e-mail reste possible. Le numéro n'est proposé que si le serveur l'a ouvert (réglage « Phone » de Supabase). --- */
+  var TELDEMO=!window.FCN_WEB&&!document.querySelector('script[src$="config.js"]');   /* page d'essai : aucun serveur, parcours montré avec le code 123456 */
+  function telNorm(v){
+    var s=String(v||'').trim(), intl=/^(\+|00)/.test(s), d=s.replace(/\D/g,'');
+    if(/^00/.test(s)) d=d.slice(2);
+    if(!intl){ if(d.length===8) d='01'+d; d='229'+d }   /* ancien numéro béninois à 8 chiffres : 01 devant */
+    if(/^229\d{8}$/.test(d)) d='22901'+d.slice(3);
+    if(/^229/.test(d)&&!/^22901\d{8}$/.test(d)) return '';
+    return /^[1-9]\d{7,14}$/.test(d)?d:'';
+  }
+  function telShow(d){d=String(d||'').replace(/\D/g,''); if(!d) return ''; return /^229\d{10}$/.test(d)?'+229 '+d.slice(3).replace(/(\d{2})(?=\d)/g,'$1 '):'+'+d}
+  function acctId(){var A=app.acct; return A.email||telShow(A.phone)}
+  function acctCred(pw){var A=app.acct; return (!A.email&&A.phone)?{phone:'+'+A.phone,password:pw}:{email:A.email,password:pw}}
+  var authSet=(function(){try{return JSON.parse(localStorage.getItem('fcn.authset')||'null')||{}}catch(e){return {}}})(), authSetT=0;
+  function telOn(){return TELDEMO||!!authSet.phone}
+  function authSetLoad(){
+    if(TELDEMO||!syReady()||Date.now()-authSetT<300000) return; authSetT=Date.now();
+    fetch(sbBase()+'/auth/v1/settings',{headers:sbHead('')}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.external) return; var on=!!j.external.phone; if(on===!!authSet.phone) return;
+      authSet={phone:on}; try{localStorage.setItem('fcn.authset',JSON.stringify(authSet))}catch(e){}
+      var a=document.activeElement; if(!setEl.hidden&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) refreshSettings();
+      if(on) telNag();
+    }).catch(function(){});
+  }
+  function telErr(e){
+    var m=String(e&&e.message||e);
+    if(/phone number has already been registered|phone_exists/i.test(m)) return t('tel_add_taken');
+    if(/trop de codes|too many codes/i.test(m)) return t('tel_limit');
+    if(/only request this after|rate limit|too many requests|over_sms/i.test(m)) return t('ac_rate');
+    if(/expired or is invalid|otp_expired|invalid otp|token has expired/i.test(m)) return t('tel_code_bad');
+    if(/signups not allowed for otp|otp_disabled|user not found/i.test(m)) return t('tel_none');
+    if(/phone.{0,20}(disabled|not enabled)|phone_provider_disabled|unsupported phone provider/i.test(m)) return t('tel_off');
+    if(/phone number format|e\.164|invalid phone|num[ée]ro ou code invalide|invalid number or code/i.test(m)) return t('tel_bad');
+    if(/envoi du code|could not send the code|hook|sms|sending/i.test(m)) return t('tel_fail');
+    if(/invalid login|credentials/i.test(m)) return t('tel_badlogin');
+    return acErr(e);
+  }
   function rcode(n){
     var al='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='',a=new Uint8Array(n);
     if(window.crypto&&crypto.getRandomValues) crypto.getRandomValues(a); else for(var i=0;i<n;i++) a[i]=Math.floor(Math.random()*256);
@@ -3695,43 +3881,185 @@ window.__fcnReport=report;
   /* bloc compte : séparé, tout en bas de la page ; deux onglets distincts, connexion et création */
   var acMode='login', acEmail='';
   function acMailRow(A){return '<label class="srow"><span style="flex:1 1 100%">'+esc(t('ac_mail'))+'</span><input class="txt-in" id="acMail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" value="'+esc(acEmail||A.email||'')+'"></label>'}
+  var acWay='tel', acTel='', telStep=null, telTimer=0;
+  function acWayNow(){return telOn()?acWay:'mail'}
+  function acWayLink(){return telOn()?'<button class="link" type="button" data-sy="acway">'+esc(t(acWay==='tel'?'tel_use_mail':'tel_use_tel'))+'</button>':''}
+  function acTelRow(){return '<label class="srow"><span style="flex:1 1 100%">'+esc(t('tel_lab'))+'</span><input class="txt-in" id="acTel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01 97 00 00 00" value="'+esc(acTel||(app.profile&&app.profile.phone)||'')+'"></label><p class="ob-hint">'+esc(t('tel_hint'))+'</p>'}
+  function telCodeHTML(){
+    var S=telStep, rs=S.kind==='reset';
+    setTimeout(telTick,30);
+    return '<p class="ac-lead">'+esc(t(rs?'tel_reset_t':'tel_code_t'))+'</p><p class="ob-hint">'+esc(t('tel_code_h').replace('%s',telShow(S.tel)))+'</p>'+
+      '<label class="srow"><span style="flex:1 1 100%">'+esc(t('tel_code'))+'</span><input class="txt-in" id="acCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr"></label>'+
+      (rs?'<label class="srow"><span style="flex:1 1 100%">'+esc(t('pw_new'))+'</span><input class="txt-in" id="acPw" type="password" autocomplete="new-password"></label>'+
+        '<label class="srow"><span style="flex:1 1 100%">'+esc(t('pw_new2'))+'</span><input class="txt-in" id="acPw2" type="password" autocomplete="new-password"></label>':'')+
+      '<button class="btn primary wide" type="button" data-sy="telverify">'+esc(t(rs?'pw_save':'tel_ok'))+'</button>'+
+      '<button class="btn" type="button" id="acSms" data-sy="telsms" disabled>'+esc(t('tel_sms'))+'</button>'+
+      '<button class="link" type="button" data-sy="telback">'+esc(t('tel_change'))+'</button>';
+  }
+  function telTick(){
+    clearTimeout(telTimer); var b=document.getElementById('acSms'); if(!b||!telStep) return;
+    var left=Math.max(0,60-Math.floor((Date.now()-telStep.at)/1000));
+    b.disabled=left>0; b.textContent=left?t('tel_sms_in').replace('%s',left):t('tel_sms');
+    if(left) telTimer=setTimeout(telTick,1000);
+  }
+  function telGo(kind,tel,msg){telStep={kind:kind,tel:tel,at:Date.now()}; refreshSettings(); toast(t(msg||'tel_sent'))}
+  function telIn(j,msg){setSession(j); telStep=null; pwForgot=false; acMode='login'; acTel=''; refreshSettings(); toast(t(msg))}
+  function telAuth(k,b){
+    var raw=($('#acTel')||{}).value||'', tel=telNorm(raw), pw=($('#acPw')||{}).value||'';
+    acTel=raw;
+    if(!tel){toast(t('tel_bad'));return}
+    if(pw.length<8){toast(t('pw_short'));return}
+    if(k==='signup'&&pw!==(($('#acPw2')||{}).value||'')){toast(t('pw_diff'));return}
+    if(TELDEMO){ if(k==='signup') telGo('signup',tel,'tel_demo'); else toast(t('tel_demo_in')); return }
+    if(!syReady()){toast(t('sy_missing'));return}
+    var P='+'+tel, login=function(){return authReq('token?grant_type=password',{phone:P,password:pw})};
+    b.disabled=true;
+    var flow=(k==='login')?login().then(function(j){return {j:j}},function(e){
+        /* compte jamais confirmé : on renvoie un code */
+        if(/not confirmed/i.test(String(e.message))) return authReq('resend',{type:'sms',phone:P}).then(function(){return {kind:'confirm'}});
+        throw e;
+      })
+      :authReq('signup',{phone:P,password:pw,data:{lang:lang}}).then(function(j){
+        if(j&&j.access_token) return {j:j};
+        /* pas de session : nouveau compte (code envoyé) ou numéro déjà inscrit (aucun code) ; le mot de passe tranche */
+        return login().then(function(s){return {j:s,existed:1}},function(e){ if(/not confirmed/i.test(String(e.message))) return {kind:'signup'}; throw new Error('EXISTS_PW') });
+      },function(e){
+        if(/already registered|already been|already exists/i.test(String(e.message))) return login().then(function(s){return {j:s,existed:1}},function(){throw new Error('EXISTS_PW')});
+        throw e;
+      });
+    flow.then(function(r){
+      if(r.j) telIn(r.j,k==='signup'?(r.existed?'ac_exists_in':'ac_created'):'ac_in');
+      else telGo(r.kind,tel);
+    },function(e){
+      b.disabled=false;
+      if(String(e&&e.message)==='EXISTS_PW'){acMode='login'; refreshSettings(); toast(t('tel_exists_pw'))}
+      else toast(telErr(e));
+    });
+  }
+  function telReset(b){
+    var raw=($('#acTel')||{}).value||'', tel=telNorm(raw); acTel=raw;
+    if(!tel){toast(t('tel_bad'));return}
+    if(TELDEMO){telGo('reset',tel,'tel_demo');return}
+    if(!syReady()){toast(t('sy_missing'));return}
+    b.disabled=true;
+    authReq('otp',{phone:'+'+tel,create_user:false}).then(function(){telGo('reset',tel)},function(e){b.disabled=false; toast(telErr(e))});
+  }
+  function telVerify(b){
+    var S=telStep; if(!S) return;
+    var code=(($('#acCode')||{}).value||'').replace(/\D/g,''), n1='';
+    if(code.length<6){toast(t('tel_code_bad'));return}
+    if(S.kind==='reset'){ n1=($('#acPw')||{}).value||''; if(n1.length<8){toast(t('pw_short'));return} if(n1!==(($('#acPw2')||{}).value||'')){toast(t('pw_diff'));return} }
+    if(TELDEMO){ if(code!=='123456'){toast(t('tel_code_bad'));return} if(S.kind==='add') acDemoTel=S.tel; telStep=null; pwForgot=false; refreshSettings(); toast(t(S.kind==='add'?'tel_add_demo_end':'tel_demo_end')); return }
+    if(!syReady()){toast(t('sy_missing'));return}
+    b.disabled=true;
+    authReq('verify',{type:S.kind==='add'?'phone_change':'sms',phone:'+'+S.tel,token:code}).then(function(j){
+      if(!j||!j.access_token) throw new Error('Token has expired or is invalid');
+      if(S.kind!=='reset') return {j:j};
+      return sbReq('PUT',sbBase()+'/auth/v1/user',j.access_token,{password:n1}).then(function(){return {j:j}},function(e){
+        if(/same.?password|different from the old/i.test(String(e.message))) return {j:j,same:1};
+        throw e;
+      });
+    }).then(function(r){telIn(r.j,S.kind==='reset'?(r.same?'tel_pw_same':'tel_pw_done'):S.kind==='add'?'tel_add_done':(S.kind==='confirm'?'ac_in':'ac_created'))},function(e){b.disabled=false; toast(telErr(e))});
+  }
+  function telSms(b){
+    var S=telStep; if(!S||Date.now()-S.at<60000) return;
+    if(TELDEMO){S.at=Date.now(); refreshSettings(); toast(t('tel_demo')); return}
+    if(!syReady()){toast(t('sy_missing'));return}
+    b.disabled=true;
+    (S.kind==='reset'?authReq('otp',{phone:'+'+S.tel,create_user:false}):S.kind==='add'?telAddReq(S.tel):authReq('resend',{type:'sms',phone:'+'+S.tel}))
+      .then(function(){S.at=Date.now(); refreshSettings(); toast(t('tel_resent'))},function(e){b.disabled=false; toast(telErr(e))});
+  }
+  /* --- Ajouter son numéro à un compte e-mail (décision du 16/12/2026 : « ok » = 1A, 2A, 3A) : bouton dans « Mon compte »
+     et un rappel discret une seule fois ; le code part au NOUVEAU numéro (vérification « phone_change » de Supabase) ;
+     changer de numéro passe par le support pour l'instant. Un numéro ne va qu'à un seul compte (refus « phone_exists »). --- */
+  var telAddOpen=false, acDemoMail=false, acDemoTel='';
+  function telAddReq(tel){return ensureTok().then(function(tok){return sbReq('PUT',sbBase()+'/auth/v1/user',tok,{phone:'+'+tel})})}
+  function telAddHTML(){
+    var ph=TELDEMO?acDemoTel:app.acct.phone;
+    if(ph) return '<div class="ac-add"><p class="ob-note">'+esc(t('tel_add_has'))+' <b dir="ltr">'+esc(telShow(ph))+'</b></p><p class="ob-hint">'+esc(t('tel_add_chg').replace('%s',telShow(DEV.intl).replace(/ /g,'\u00a0')))+'</p></div>';
+    if(!telOn()) return '';
+    if(telStep&&telStep.kind==='add') return '<div class="ac-add">'+telCodeHTML()+'</div>';
+    if(telAddOpen) return '<div class="ac-add"><p class="ac-lead">'+esc(t('tel_add_btn'))+'</p><p class="ob-hint">'+esc(t('tel_add_h'))+'</p>'+acTelRow()+
+      '<div class="act-row"><button class="btn primary" type="button" data-sy="teladdgo">'+esc(t('tel_get'))+'</button><button class="btn" type="button" data-sy="teladdx">'+esc(t('cancel'))+'</button></div></div>';
+    return '<div class="ac-add"><p class="ob-hint">'+esc(t('tel_add_why'))+'</p><button class="btn" type="button" data-sy="teladd">'+esc(t('tel_add_btn'))+'</button></div>';
+  }
+  function telAddGo(b){
+    var raw=($('#acTel')||{}).value||'', tel=telNorm(raw); acTel=raw;
+    if(!tel){toast(t('tel_bad'));return}
+    if(TELDEMO){telAddOpen=false; telGo('add',tel,'tel_demo');return}
+    if(!syReady()){toast(t('sy_missing'));return}
+    b.disabled=true;
+    telAddReq(tel).then(function(u){
+      telAddOpen=false;
+      /* déjà le numéro du compte : rien n'est envoyé, on le note simplement */
+      if(u&&String(u.phone||'').replace(/\D/g,'')===tel){app.acct.phone=tel; save(); acTel=''; refreshSettings(); toast(t('tel_add_done')); return}
+      telGo('add',tel);
+    },function(e){b.disabled=false; toast(telErr(e))});
+  }
+  /* ouvre « Mon compte » sur l'ajout du numéro */
+  function telAddShow(){
+    closeKp(); setPage='sync'; telAddOpen=true; refreshSettings(); setEl.hidden=false;
+    setTimeout(function(){var ab=$('#acctBox'); if(ab) ab.scrollIntoView({block:'start'}); var i=$('#acTel'); if(i){try{i.focus()}catch(e){}}},80);
+  }
+  /* rappel discret, une seule fois par compte : compte e-mail sans numéro, connexion par numéro ouverte sur le serveur */
+  function telNag(){
+    if(TELDEMO||!loggedIn()||!app.acct.email||app.acct.phone||!telOn()) return;
+    var id=app.acct.uid||app.acct.email, seen={};
+    try{seen=JSON.parse(localStorage.getItem('fcn.telnag')||'{}')||{}}catch(e){return}
+    if(seen[id]) return; seen[id]=Date.now();
+    try{localStorage.setItem('fcn.telnag',JSON.stringify(seen))}catch(e){return}
+    toast(t('tel_add_nag'),{label:t('tel_add_go'),fn:telAddShow});
+  }
+  setTimeout(function(){ if(!TELDEMO&&loggedIn()&&app.acct.email&&!app.acct.phone){authSetLoad(); setTimeout(telNag,2500)} },4000);
   function acSyncLine(){
     var ok=app.asy&&app.asy.ok, pend=app.ops.filter(function(o){return !o.example&&(o.updated||0)>((app.asy.pushed||{})[o.id]||0)}).length;
     return '<p class="ob-hint">'+esc(ok?t('ac_last')+' '+new Date(ok).toLocaleString(LOCALE[lang],{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):t('ac_never'))+(pend?' · '+pend+' '+esc(t('ac_pend')):'')+'</p>';
   }
   function acctHTML(){
-    var A=app.acct, h='<section class="sbox ac-box" id="acctBox"><h3 class="sec">'+esc(t('ac_title'))+'</h3>';
+    var A=app.acct, h='<section class="sbox ac-box" id="acctBox"><h3 class="sec">'+esc(t('ac_title'))+'</h3>', tw=acWayNow()==='tel';
+    authSetLoad();
+    if(TELDEMO&&acDemoMail&&!A.at){
+      return h+'<p class="ob-note"><b>'+esc(t('ac_in'))+'</b> · <span dir="ltr">awa@exemple.bj</span></p><p class="ob-hint">'+esc(t('tel_add_demo'))+'</p>'+telAddHTML()+
+        '<button class="link" type="button" data-sy="acdemox">'+esc(t('tel_add_demo_x'))+'</button></section>';
+    }
     if(A.at){
-      h+='<p class="ob-note"><b>'+esc(t('ac_in'))+'</b> · '+esc(A.email)+'</p>'+acSyncLine()+
+      h+='<p class="ob-note"><b>'+esc(t('ac_in'))+'</b> · <span dir="ltr">'+esc(acctId())+'</span></p>'+acSyncLine()+(A.email?telAddHTML():'')+
         '<p class="ob-hint">'+esc(t('ac_saved'))+'</p>'+
         '<div class="act-row"><button class="btn primary" type="button" data-sy="syncnow">'+esc(t('ac_now'))+'</button></div>'+
         '<div class="act-row"><button class="btn" type="button" data-sy="logout">'+esc(t('ac_logout'))+'</button><button class="btn" type="button" data-sy="pwopen">'+esc(t('pw_change'))+'</button></div>'+
         '<button class="link danger" type="button" data-sy="delacct">'+esc(t('ac_del'))+'</button>';
+    } else if(telStep&&telOn()){
+      h+=telCodeHTML();
     } else if(pwForgot){
-      h+='<p class="ob-hint">'+esc(t('pw_forgot_t'))+'</p>'+acMailRow(A)+
+      if(tw) h+='<p class="ob-hint">'+esc(t('tel_forgot_t'))+'</p>'+acTelRow()+
+        '<div class="act-row"><button class="btn primary" type="button" data-sy="telreset">'+esc(t('tel_get'))+'</button><button class="btn" type="button" data-sy="pwback">'+esc(t('cancel'))+'</button></div>';
+      else h+='<p class="ob-hint">'+esc(t('pw_forgot_t'))+'</p>'+acMailRow(A)+
         '<div class="act-row"><button class="btn primary" type="button" data-sy="pwsend">'+esc(t('pw_send'))+'</button><button class="btn" type="button" data-sy="pwback">'+esc(t('cancel'))+'</button></div>';
+      h+=acWayLink();
     } else {
       var su=acMode==='signup';
       h+='<div class="ac-tabs" role="tablist"><button type="button" role="tab" class="ac-tab" aria-selected="'+(!su)+'" data-sy="acm-login">'+esc(t('ac_login'))+'</button><button type="button" role="tab" class="ac-tab" aria-selected="'+su+'" data-sy="acm-signup">'+esc(t('ac_signup'))+'</button></div>';
       if(su){
-        h+='<p class="ac-lead">'+esc(t('ac_new_t'))+'</p><p class="ob-hint">'+esc(t('ac_new_h'))+'</p>'+acMailRow(A)+
+        h+='<p class="ac-lead">'+esc(t('ac_new_t'))+'</p><p class="ob-hint">'+esc(t(tw?'tel_new_h':'ac_new_h'))+'</p>'+(tw?acTelRow():acMailRow(A))+
           '<label class="srow"><span style="flex:1 1 100%">'+esc(t('ac_pw'))+'</span><input class="txt-in" id="acPw" type="password" autocomplete="new-password"></label>'+
           '<label class="srow"><span style="flex:1 1 100%">'+esc(t('ac_pw2'))+'</span><input class="txt-in" id="acPw2" type="password" autocomplete="new-password"></label>'+
           '<button class="btn primary wide" type="button" data-sy="signup">'+esc(t('ac_create'))+'</button>'+
           '<p class="ob-hint">'+esc(t('ac_terms'))+' <a href="privacy-policy.html" target="_blank" rel="noopener">'+esc(t('ac_terms_l'))+'</a></p>'+
-          '<button class="link" type="button" data-sy="acm-login">'+esc(t('ac_have'))+'</button>';
+          acWayLink()+'<button class="link" type="button" data-sy="acm-login">'+esc(t('ac_have'))+'</button>';
       } else {
-        h+='<p class="ac-lead">'+esc(t('ac_back_t'))+'</p><p class="ob-hint">'+esc(t('ac_back_h'))+'</p>'+acMailRow(A)+
+        h+='<p class="ac-lead">'+esc(t('ac_back_t'))+'</p><p class="ob-hint">'+esc(t(tw?'tel_back_h':'ac_back_h'))+'</p>'+(tw?acTelRow():acMailRow(A))+
           '<label class="srow"><span style="flex:1 1 100%">'+esc(t('ac_pw1'))+'</span><input class="txt-in" id="acPw" type="password" autocomplete="current-password"></label>'+
           '<button class="btn primary wide" type="button" data-sy="login">'+esc(t('ac_login'))+'</button>'+
-          '<button class="link" type="button" data-sy="pwforgot">'+esc(t('pw_forgot'))+'</button>'+(pendMail?'<button class="link" type="button" data-sy="resend">'+esc(t('ac_resend'))+'</button>':'')+
-          '<button class="link" type="button" data-sy="acm-signup">'+esc(t('ac_nohave'))+'</button>';
+          '<button class="link" type="button" data-sy="pwforgot">'+esc(t('pw_forgot'))+'</button>'+(pendMail&&!tw?'<button class="link" type="button" data-sy="resend">'+esc(t('ac_resend'))+'</button>':'')+
+          acWayLink()+'<button class="link" type="button" data-sy="acm-signup">'+esc(t('ac_nohave'))+'</button>';
       }
+      if(TELDEMO) h+='<button class="link" type="button" data-sy="acdemo">'+esc(t('tel_add_demo_go'))+'</button>';
     }
     return h+'</section>';
   }
   setBody.addEventListener('input',function(e){
     if(e.target.id==='acMail') acEmail=e.target.value;
+    if(e.target.id==='acTel') acTel=e.target.value;
     var m={syUrl:'url',syAnon:'anon',syWeb:'site'}[e.target.id]; if(m){app.sync[m]=e.target.value.trim();save()}
   });
   setBody.addEventListener('click',function(e){
@@ -3744,6 +4072,17 @@ window.__fcnReport=report;
       rpc('room_get',{p_code:'TEST'}).then(function(){toast(t('sy_ok'))},function(){toast(t('sy_ko'))});
     }
     else if(k==='acm-login'||k==='acm-signup'){acMode=k==='acm-signup'?'signup':'login'; refreshSettings()}
+    else if(k==='acway'){acWay=acWay==='tel'?'mail':'tel'; refreshSettings()}
+    else if((k==='login'||k==='signup')&&acWayNow()==='tel') telAuth(k,b);
+    else if(k==='telreset') telReset(b);
+    else if(k==='telverify') telVerify(b);
+    else if(k==='telsms') telSms(b);
+    else if(k==='telback'){if(telStep&&telStep.kind==='add') telAddOpen=true; telStep=null; refreshSettings()}
+    else if(k==='teladd'){telAddOpen=true; refreshSettings(); setTimeout(function(){var i=$('#acTel'); if(i){try{i.focus()}catch(e){}}},30)}
+    else if(k==='teladdx'){telAddOpen=false; acTel=''; refreshSettings()}
+    else if(k==='teladdgo') telAddGo(b);
+    else if(k==='acdemo'){acDemoMail=true; acDemoTel=''; telAddOpen=false; telStep=null; refreshSettings()}
+    else if(k==='acdemox'){acDemoMail=false; acDemoTel=''; telAddOpen=false; telStep=null; refreshSettings()}
     else if(k==='gotoacct'){var ab=$('#acctBox'); if(ab) ab.scrollIntoView({behavior:'smooth',block:'start'})}
     else if(k==='syncnow'){
       if(!syReady()||!loggedIn()){toast(t('ac_need'));return}
@@ -3768,7 +4107,7 @@ window.__fcnReport=report;
       });
       flow.then(function(j){
         pendMail='';
-        if(j&&j.access_token){setSession(j);app.acct.email=em;save();acMode='login';acEmail='';toast(t(k==='signup'?(existed?'ac_exists_in':'ac_created'):'ac_in'))} else {pendMail=em;acMode='login';toast(t('ac_confirm'))}
+        if(j&&j.access_token){setSession(j);app.acct.email=em;save();acMode='login';acEmail='';toast(t(k==='signup'?(existed?'ac_exists_in':'ac_created'):'ac_in')); setTimeout(telNag,3200)} else {pendMail=em;acMode='login';toast(t('ac_confirm'))}
         refreshSettings();
       },function(e){
         b.disabled=false; var m=String(e&&e.message||e);
@@ -3804,12 +4143,12 @@ window.__fcnReport=report;
         if(n1.length<8){toast(t('ac_short'));return}
         if(n1!==n2){toast(t('pw_diff'));return}
         bt.disabled=true;
-        authReq('token?grant_type=password',{email:app.acct.email,password:cu}).then(function(j){
+        authReq('token?grant_type=password',acctCred(cu)).then(function(j){
           setSession(j); return sbReq('PUT',sbBase()+'/auth/v1/user',j.access_token,{password:n1});
         }).then(function(){d.remove();toast(t('pw_done'));refreshSettings()},function(e){bt.disabled=false;toast(acErr(e))});
       });
     }
-    else if(k==='logout'){clearSession();refreshSettings()}
+    else if(k==='logout') arm(b,t('lo_conf'),function(){logoutWipe(b)});
     else if(k==='delacct') arm(b,t('confDel'),function(){rpc('account_delete',{}).then(function(){clearSession();if(state&&state.sync){delete state.sync;save()}toast(t('ac_deleted'));refreshSettings()},function(e){toast(acErr(e))})});
     else if(k.indexOf('stg-')===0){
       var sg=k.slice(4),ss=state&&state.sync; if(!ss||!ss.on) return;
@@ -3838,7 +4177,7 @@ window.__fcnReport=report;
     var h='<section class="sbox"><p class="hello"><span class="dot'+(fresh?' on':'')+'"></span> '+esc(t('sy_live'))+' · '+esc(ago(lv.upd))+(lv.err?' · '+esc(lv.err):'')+'</p>'+
       '<h3 class="home-name" style="font-size:24px">'+esc((d.title||'').trim()||d.label||opLabel(d))+(d.draft?' <span class="pill warn">'+esc(t('draft'))+'</span>':'')+'</h3>'+
       TRIP.filter(function(k){return d[k]&&String(d[k]).trim()}).map(function(k){return '<div class="lv-r"><span>'+esc(t(k))+'</span><b>'+esc(d[k])+'</b></div>'}).join('')+'</section>';
-    var nb=d.red?(d.nw||0):0; if(!d.red) d.lots.forEach(function(l){nb+=lotNums(l).length});
+    var nb=d.red?(Math.max(0,parseInt(d.nw,10))||0):0; if(!d.red) d.lots.forEach(function(l){nb+=lotNums(l).length});
     h+='<section class="sbox"><div class="lv-big"><b>'+fmt(c.kg)+'</b> kg</div><div class="lv-r"><span>'+esc(t('cp_nb'))+'</span><b>'+nb+'</b></div>'+(c.amt?'<div class="lv-r"><span>'+esc(t('totalAmt'))+'</span><b>'+fmt(c.amt)+' '+cc(c.cur)+'</b></div>':'')+'</section>';
     h+=d.red?'':d.lots.map(function(l){var n=lotNums(l);return '<details class="faq"><summary>'+esc(l.name||t('noName'))+' — '+fmt(sum(n))+' kg · '+n.length+' '+pl(n.length,'w1','wN')+'</summary><p style="font-family:var(--f-mono)">'+
       l.lines.map(function(ln){var a=nums(ln.text);return a.length?esc(terms(ln.text).join(' + '))+' = <b>'+fmt(sum(a))+'</b>':''}).filter(Boolean).join('<br>')+'</p></details>'}).join('');
@@ -3853,14 +4192,15 @@ window.__fcnReport=report;
       return hd+'<p class="ob-hint">'+esc(t('gp_offer'))+'</p>'+(PAYON?'<button class="btn primary" type="button" data-gpspay="1">'+esc(t('gp_pay'))+'</button>':'<p class="ob-note">'+esc(t('gp_soon'))+'</p>')+(lv.paying?'<p class="ob-note">'+esc(t('gp_wait'))+'</p>':'');
     }
     if(mt.gps==='ended') return hd+'<p class="ob-note">'+esc(t('gp_ended'))+'</p>';
-    if(!L) return hd+'<p class="ob-hint">'+esc(t('sy_nopos'))+'</p>';
+    if(L) L={lat:Number(L.lat),lon:Number(L.lon),acc:Number(L.acc)||0,spd:L.spd==null?null:Number(L.spd),t:L.t};
+    if(!L||!isFinite(L.lat)||!isFinite(L.lon)) return hd+'<p class="ob-hint">'+esc(t('sy_nopos'))+'</p>';
     var stale=lvStale(L),dl=0.01,url='https://www.openstreetmap.org/export/embed.html?bbox='+(L.lon-dl)+'%2C'+(L.lat-dl*0.6)+'%2C'+(L.lon+dl)+'%2C'+(L.lat+dl*0.6)+'&layer=mapnik&marker='+L.lat+'%2C'+L.lon;
     var sp=L.spd!=null&&L.spd>=0?' · '+esc(t('sy_speed'))+' '+Math.round(L.spd*3.6)+' km/h':'';
     return hd+(stale?'<p class="ob-err"><b>'+esc(t('gp_off'))+'</b> · '+esc(t('gp_last'))+' '+esc(hhmm(L.t))+'</p>':'<p class="hello"><span class="dot on"></span> '+esc(t('sy_live'))+'</p>')+
       '<div class="lv-r"><span>'+esc(ago(new Date(L.t).getTime()-(lv.skew||0)))+' · ±'+Math.round(L.acc||0)+' m'+sp+'</span><b dir="ltr">'+L.lat.toFixed(5)+', '+L.lon.toFixed(5)+'</b></div>'+
       '<iframe class="lv-map" title="map" loading="lazy" src="'+url+'"></iframe>'+
       '<div class="act-row"><a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps?q='+L.lat+','+L.lon+'">'+esc(t('geo_map'))+'</a></div>'+
-      '<h3 class="sec" style="margin-top:8px">'+esc(t('sy_recent'))+'</h3>'+P.slice(-8).reverse().map(function(p){return '<div class="lv-r"><span>'+esc(new Date(p.t).toLocaleTimeString(LOCALE[lang]))+'</span><b dir="ltr">'+p.lat.toFixed(5)+', '+p.lon.toFixed(5)+'</b></div>'}).join('');
+      '<h3 class="sec" style="margin-top:8px">'+esc(t('sy_recent'))+'</h3>'+P.slice(-8).reverse().map(function(p){return '<div class="lv-r"><span>'+esc(new Date(p.t).toLocaleTimeString(LOCALE[lang]))+'</span><b dir="ltr">'+gN(p.lat).toFixed(5)+', '+gN(p.lon).toFixed(5)+'</b></div>'}).join('');
   }
   function liveTimeline(){
     var st=(lv.meta&&lv.meta.stages)||[]; if(!st.length) return '';
@@ -3868,7 +4208,7 @@ window.__fcnReport=report;
   }
   function liveGeoHTML(){
     var G=(lv.data&&lv.data.geo)||[]; if(!G.length) return '';
-    return '<section class="sbox"><h3 class="sec">'+esc(t('geo_t'))+'</h3>'+G.map(function(g){return '<div class="lv-r"><span>'+esc(geoLabel(g))+' · '+esc(geoTime(g))+'</span><b><a href="'+mapUrl(g)+'" target="_blank" rel="noopener">'+esc(t('geo_map'))+'</a></b></div>'}).join('')+'</section>';
+    return '<section class="sbox"><h3 class="sec">'+esc(t('geo_t'))+'</h3>'+G.map(function(g){return '<div class="lv-r"><span>'+esc(geoLabel(g))+' · '+esc(geoTime(g))+'</span><b><a href="'+esc(mapUrl(g))+'" target="_blank" rel="noopener">'+esc(t('geo_map'))+'</a></b></div>'}).join('')+'</section>';
   }
   function liveHTML(){
     return '<div class="sheet-in">'+pageHead(t('sy_follow'))+'<div id="liveInfo" class="sheet-in" style="gap:14px"></div><div id="liveGeo"></div><section class="sbox" id="liveMap"></section></div>';
@@ -3987,8 +4327,9 @@ window.__fcnReport=report;
         if(!syReady()){toast(t('sy_missing'));return}
         var bt=this; bt.disabled=true;
         sbReq('PUT',sbBase()+'/auth/v1/user',RECOV.access_token,{password:n1}).then(function(u){
-          setSession({access_token:RECOV.access_token,refresh_token:RECOV.refresh_token,expires_in:+RECOV.expires_in||3600,user:{id:u&&u.id,email:u&&u.email}});
-          d.remove(); toast(t('pw_done')); refreshSettings();
+          /* revue 16/12/2026 : un lien envoyé par quelqu'un d'autre ouvrirait SON compte et l'appli y enverrait vos données ;
+             on change seulement le mot de passe, puis vous vous connectez vous-même avec votre adresse */
+          d.remove(); toast(t('pw_done_login')); try{openSettings(); setPage='sync'; refreshSettings()}catch(x){}
         },function(e){bt.disabled=false; toast(/expired|invalid|jwt/i.test(String(e.message))?t('pw_link_bad'):acErr(e))});
       });
     },900);
@@ -4079,6 +4420,14 @@ window.__fcnReport=report;
   function online(){return navigator.onLine!==false}
   function netErr(e){return !online()||/failed to fetch|networkerror|load failed|network request|fetch/i.test(String(e&&e.message||e))}
   function sidOf(o){if(!o.sid){o.sid='o'+rcode(15);save()} return o.sid}
+  /* décision du 16/12 (7A) : le serveur vérifie qu'une opération est enregistrée (payée) avant une invitation de peseur
+     ou un relevé ; on l'enregistre d'abord si besoin (même chemin que le partage), puis on envoie son identifiant serveur */
+  function regReady(o){
+    if(!BILL||!o) return Promise.resolve(null);
+    if(o.reg==='validated') return Promise.resolve(sidOf(o));
+    return rpc('op_register',{p_op:sidOf(o)}).then(function(r){ if(r.status!=='validated'){openBill();throw new Error('stop')} o.reg='validated'; o.charge=r.charge; save(); return o.sid });
+  }
+  function regErr(e){ if(e&&e.message==='stop') return; toast(acErr(e)) }
   function subOk(e){return !!(e&&(e.dev||(e.sub_until&&new Date(e.sub_until).getTime()>Date.now())))}
   function pendCount(){return app.ops.filter(function(o){return o.reg==='pending'}).length}
   function provCount(){return app.ops.filter(function(o){return o.reg==='prov'}).length}
@@ -4148,7 +4497,7 @@ window.__fcnReport=report;
   window.addEventListener('offline',function(){billUI()});
 
   /* --- paiements (confirmés par le serveur uniquement) --- */
-  function openUrl(u){var w=null; try{w=window.open(u,'_blank')}catch(e){} if(!w) location.href=u}
+  function openUrl(u){if(!/^https?:\/\//i.test(String(u||''))) return; var w=null; try{w=window.open(u,'_blank')}catch(e){} if(!w) location.href=u}
   var payFail=function(){};  /* échec avant l'ouverture de la page de paiement : la fenêtre blanche préparée est refermée (définie plus bas) */
   var payT=0;
   function fetchPayments(){
@@ -4484,6 +4833,19 @@ window.__fcnReport=report;
     var billSync1=billSync; billSync=function(m){return billSync1(m).then(flushLocks)};
     setInterval(flushLocks,45000);
     var acErr1=acErr; acErr=function(e){var m=String(e&&e.message||e); if(/credits insuffisants/i.test(m)) return t('bl_fix_nocredit'); return acErr1(e)};
+    /* messages du serveur ajoutés le 16/12 (décision 7A) : avant le test « valid… » qui les prendrait pour un mot de passe */
+    Object.assign(TX,{
+      bl_reg_need:["Opération pas encore enregistrée par le serveur : connectez-vous à internet et réessayez (1 crédit, inclus avec l'abonnement).","Operation not yet registered by the server: go online and try again (1 credit, included with the plan).","",""],
+      upd_need:["Mettez à jour l'application pour continuer.","Update the app to continue.","",""],
+      bl_locked_srv:["Opération clôturée : touchez « Corriger » (1 crédit) pour la modifier.","Operation closed: tap “Correct” (1 credit) to change it.","",""],
+      pl_late:["Des pesées de votre équipe sont arrivées après la clôture : elles attendent. Touchez « Corriger » (1 crédit, inclus avec l'abonnement) pour les ajouter.","Weighings from your team arrived after closing: they are waiting. Tap “Correct” (1 credit, included with the plan) to add them.","",""]
+    });
+    var acErr2=acErr; acErr=function(e){var m=String(e&&e.message||e);
+      if(/operation non validee/i.test(m)) return t('bl_reg_need');
+      if(/mettez a jour/i.test(m)) return t('upd_need');
+      if(/operation verrouillee/i.test(m)) return t('bl_locked_srv');
+      if(/operation differente/i.test(m)) return t('sy_err');
+      return acErr2(e)};
     document.addEventListener('click',function(e){
       var g=e.target.closest&&e.target.closest('.bl-box [data-bl="go"]'); if(g) setTimeout(function(){refreshEnt()},1800);
     });
@@ -4501,6 +4863,7 @@ window.__fcnReport=report;
   }
   payFail=function(){clearTimeout(payWinT); try{if(PAYWIN){PAYWIN.close();PAYWIN=null}}catch(e){}};
   openUrl=function(u){
+    if(!/^https?:\/\//i.test(String(u||''))) return;   /* jamais javascript:, data:, etc. */
     var B=CPL('Browser');
     if(NATV&&B&&B.open){ B.open({url:u}).catch(function(){location.href=u}); return }
     clearTimeout(payWinT);
@@ -5103,18 +5466,18 @@ window.__fcnReport=report;
         dd.querySelector('#stCp').onclick=function(){copyText(cur(),function(){toast(t('copied'))})};
         dd.querySelector('#stLk').onclick=function(){
           if(!(loggedIn()&&syReady()&&online())){toast(t('pt_link_need'));return}
-          rpc('pt_publish',{p_op:o.id,p_kind:'sup',p_subj:l.id,p_data:d}).then(function(code){
+          regReady(o).then(function(sid){return rpc('pt_publish',{p_op:o.id,p_kind:'sup',p_subj:l.id,p_data:d,p_sid:sid})}).then(function(code){
             link=siteLink('releve',code); scode=code; app.pubSup=app.pubSup||{}; app.pubSup[o.id+'|'+l.id]=code; save(); dd.querySelector('#stTxt').textContent=cur(); toast(t('pt_link_ok'));
-          },function(e){toast(acErr(e))});
+          },regErr);
         };
       });
   }
   function publishPoint(cb){
     if(!(loggedIn()&&syReady()&&online())){toast(t('pt_link_need'));return}
     var o=state;
-    rpc('pt_publish',{p_op:o.id,p_kind:'point',p_subj:'',p_data:pointData(o)}).then(function(code){
+    regReady(o).then(function(sid){return rpc('pt_publish',{p_op:o.id,p_kind:'point',p_subj:'',p_data:pointData(o),p_sid:sid})}).then(function(code){
       ptLink={op:o.id,code:code,url:siteLink('point',code)}; cb&&cb(ptLink.url); if(pg.dataset.k==='point') repage('point');
-    },function(e){toast(acErr(e))});
+    },regErr);
   }
   pg.addEventListener('click',function(e){
     var b=e.target.closest('[data-cx]'); if(!b||!state) return;
@@ -5204,6 +5567,18 @@ window.__fcnReport=report;
     return h!==asySig(o);
   }
   function asyMark(o){app.asy.h[o.id]=asySig(o)}
+  /* 8A : anciennes opérations sans taux gardés : on garde ceux du jour ; une opération déjà envoyée au compte n'est pas
+     marquée « à renvoyer » pour autant (elle partira avec sa prochaine modification) */
+  (function(){var ch=false;
+    app.ops.forEach(function(o){
+      if(!o||o.example||(o.rates&&typeof o.rates==='object')) return;
+      var clean=app.asy.h[o.id]!==undefined&&!asyDirty(o);
+      o.rates=snapRates(); fillRates(o); ch=true;
+      if(clean) asyMark(o);
+    });
+    if(ch) save();   /* gardé sur le téléphone dès maintenant : un taux qui change demain ne touchera pas ces opérations */
+  })();
+  var saveRates=save; save=function(){ if(app.view==='op'&&state) fillRates(state); return saveRates.apply(this,arguments) };
   function asyReady(){return !!(loggedIn()&&syReady()&&online()&&!document.body.classList.contains('viewer'))}
   function asyKick(ms){clearTimeout(asyT); asyT=setTimeout(asyRun,ms==null?4000:ms)}
   function asyRun(){
@@ -5228,6 +5603,28 @@ window.__fcnReport=report;
       });
     },Promise.resolve());
   }
+  /* décision du 16/12 (5B) : se déconnecter = tout envoyer au compte, PUIS retirer de ce téléphone les données du compte.
+     Si l'envoi échoue (pas d'internet), rien n'est effacé : on reste connecté et on réessaie plus tard. */
+  function asyFlush(){
+    return new Promise(function(res,rej){var n=0;(function w(){if(!asyBusy) return res(); if(++n>80) return rej(new Error('busy')); setTimeout(w,250)})()})
+      .then(function(){asyBusy=true; return asyPull().then(asyPush).then(function(){asyBusy=false},function(e){asyBusy=false; throw e})});
+  }
+  function asyLeft(){return app.ops.some(function(o){return !o.example&&asyDirty(o)})||(typeof bookOut==='function'&&!!bookOut())||(typeof profOut==='function'&&!!profOut())}
+  function logoutWipe(b){
+    if(!asyReady()){toast(t('lo_offline')); return}
+    if(b) b.disabled=true; toast(t('lo_sending'));
+    asyFlush().then(function(){
+      if(asyLeft()) throw new Error('left');
+      /* on garde seulement l'apparence, la langue, les taux publics et l'adresse du serveur ; tout le reste part (le code de verrouillage aussi) */
+      var keep={v:2,set:app.set,rates:app.rates,sync:app.sync,profile:{name:'',phone:'',photo:'',onboarded:true}};
+      clearTimeout(timer);
+      Object.keys(app).forEach(function(k){delete app[k]}); Object.assign(app,keep);
+      app.ops=[blank()]; app.active=app.ops[0].id;   /* créée APRÈS l'effacement du profil : sans le nom ni le numéro de l'ancien compte */
+      try{localStorage.setItem(KEY2,JSON.stringify(app)); sessionStorage.setItem('fcn.lo','1')}catch(e){}
+      location.reload();
+    }).catch(function(){if(b) b.disabled=false; toast(t('lo_fail'))});
+  }
+  try{if(sessionStorage.getItem('fcn.lo')){sessionStorage.removeItem('fcn.lo'); setTimeout(function(){toast(t('lo_done'))},1500)}}catch(e){}
   function asyPull(){
     function step(){
       return rpc('acct_pull',{p_since:app.asy.since||0}).then(function(items){
@@ -5445,7 +5842,7 @@ window.__fcnReport=report;
   function opFromInvite(code,meta,data){
     var o=makeOp7(); o.inv=code; o.role='pes'; o.reg='validated'; o.weigher=app.profile.name||o.weigher;
     meta=meta||{}; o.title=meta.title||''; o.place=meta.place||''; o.truck=meta.truck||''; o.buyer=meta.buyer||'';
-    o.lots=(meta.lots||[]).map(function(l){return {id:l.id,name:l.name||'',declared:'',price:'',lines:[]}});
+    o.lots=(meta.lots||[]).map(function(l){return {id:safeId(l.id),name:l.name||'',declared:'',price:'',lines:[]}});
     mergePesData(o,data);
     if(!o.lots.length) o.lots=[newLot()];
     return o;
@@ -5453,10 +5850,10 @@ window.__fcnReport=report;
   function mergePesData(o,data){
     if(!data||!Array.isArray(data.lots)) return;
     data.lots.forEach(function(x){
-      var l=o.lots.filter(function(z){return z.id===x.id})[0];
-      if(!l){l={id:x.id,name:x.name||'',declared:'',price:'',lines:[]}; o.lots.push(l)}
+      var xid=safeId(x.id),l=o.lots.filter(function(z){return z.id===xid})[0];
+      if(!l){l={id:xid,name:x.name||'',declared:'',price:'',lines:[]}; o.lots.push(l)}
       if(!l.price&&x.price) l.price=String(x.price);
-      if(!l.lines.length&&Array.isArray(x.lines)) l.lines=x.lines.map(function(z){return {id:z.id||uid(),text:String(z.text||'')}});
+      if(!l.lines.length&&Array.isArray(x.lines)) l.lines=x.lines.map(function(z){return {id:z.id?safeId(z.id):uid(),text:String(z.text||'')}});
     });
   }
   function joinAsPeseur(code){
@@ -5491,7 +5888,7 @@ window.__fcnReport=report;
         var o=app.ops.filter(function(x){return x.inv===it.code})[0];
         if(!o){o=opFromInvite(it.code,it.meta,it.data); app.ops.push(o); if(it.t) app.asy.pes[it.code]=it.t; ch=true}
         else{
-          (it.meta&&it.meta.lots||[]).forEach(function(m){if(!o.lots.some(function(l){return l.id===m.id})){o.lots.push({id:m.id,name:m.name||'',declared:'',price:'',lines:[]}); ch=true}});
+          (it.meta&&it.meta.lots||[]).forEach(function(m){var mid=safeId(m.id); if(!o.lots.some(function(l){return l.id===mid})){o.lots.push({id:mid,name:m.name||'',declared:'',price:'',lines:[]}); ch=true}});
           if(o.invOff){o.invOff=false; ch=true}
         }
       });
@@ -5517,29 +5914,34 @@ window.__fcnReport=report;
     var withInv=app.ops.filter(function(o){return Array.isArray(o.invs)&&o.invs.length});
     if(!withInv.length||!asyReady()) return Promise.resolve();
     return teamList().then(function(list){
-      var jobs=[];
+      var jobs=[],lateNew=false;
       withInv.forEach(function(o){
         o.invT=o.invT||{};
         o.invs.forEach(function(code){
           var it=list.filter(function(x){return x.code===code})[0]; if(!it||it.status==='revoque') return;
           if(o.metaH!==metaHash(o)){jobs.push(rpc('inv_meta',{p_code:code,p_meta:metaOf(o)}).catch(function(){}))}
           if(it.status==='actif'&&(it.t||0)>(o.invT[code]||0)){
-            jobs.push(rpc('pes_pull',{p_code:code}).then(function(r){applyPes(o,code,r.data,r.t)},function(){}));
+            /* décision du 16/12 (9) : opération clôturée → les nouvelles pesées attendent ; « Corriger » (1 crédit) les ajoute */
+            if(o.locked){o.pesLate=o.pesLate||{}; if((o.pesLate[code]||0)<(it.t||0)){o.pesLate[code]=it.t||Date.now(); save(); lateNew=true}}
+            else jobs.push(rpc('pes_pull',{p_code:code}).then(function(r){applyPes(o,code,r.data,r.t)},function(){}));
           }
         });
         o.metaH=metaHash(o);
       });
+      if(lateNew) toast(t('pl_late'));
       return Promise.all(jobs).then(function(){ if(!pg.hidden&&pg.dataset.k==='team') repage('team') });
     });
   }
   function applyPes(o,code,data,tt){
+    if(o.locked){o.pesLate=o.pesLate||{}; o.pesLate[code]=Math.max(o.pesLate[code]||0,tt||Date.now()); save(); return}   /* décision 9 : rien ne bouge après la clôture */
+    if(o.pesLate){delete o.pesLate[code]; if(!Object.keys(o.pesLate).length) delete o.pesLate}
     o.invT=o.invT||{}; o.invT[code]=tt||Date.now();
     var seen={};
     (data&&data.lots||[]).forEach(function(x){
-      var l=o.lots.filter(function(z){return z.id===x.id})[0];
-      if(!l){l={id:x.id,name:x.name||'',declared:'',price:'',lines:[],src:code}; o.lots.push(l)}
+      var xid=safeId(x.id),l=o.lots.filter(function(z){return z.id===xid})[0];
+      if(!l){l={id:xid,name:x.name||'',declared:'',price:'',lines:[],src:code}; o.lots.push(l)}
       if(x.name&&(l.src===code||!String(l.name||'').trim())&&l.name!==x.name) l.name=x.name;
-      l.pes=l.pes||{}; l.pes[code]={p:x.price||'',lines:(x.lines||[]).map(function(z){return {id:z.id,text:String(z.text||'')}})}; seen[l.id]=1;
+      l.pes=l.pes||{}; l.pes[code]={p:x.price||'',lines:(x.lines||[]).map(function(z){return {id:safeId(z.id),text:String(z.text||'')}})}; seen[l.id]=1;
     });
     o.lots.forEach(function(l){if(l.pes&&l.pes[code]&&!seen[l.id]) delete l.pes[code]});
     o.updated=Date.now(); save();
@@ -5551,6 +5953,7 @@ window.__fcnReport=report;
     var mine=(o.invs||[]).map(function(c){return list.filter(function(x){return x.code===c})[0]||{code:c,status:'invite',n:0}});
     var logged=loggedIn();
     var h='<div class="sheet-in">'+subHead(t('tm_title'),opLabel(o))+
+      (o.locked&&o.pesLate&&Object.keys(o.pesLate).length?'<section class="sbox"><p class="ob-err">'+esc(t('pl_late'))+'</p></section>':'')+
       '<section class="sbox"><button class="btn primary wide" type="button" data-tm="new">'+esc(t('tm_new'))+'</button>'+(logged?'':'<p class="ob-hint">'+esc(t('tm_need'))+'</p>')+'</section>';
     h+='<section class="sbox"><h3 class="sec">'+esc(t('tm_list'))+'</h3>'+(mine.length?mine.map(function(x){
       var st=x.status==='actif'?['ok',t('tm_on')]:(x.status==='revoque'?['warn',t('tm_rev')]:['warn',t('tm_wait')]);
@@ -5571,9 +5974,9 @@ window.__fcnReport=report;
     var a=b.dataset.tm,o=state;
     if(a==='new'){
       if(!asyReady()){toast(t('tm_need')); return}
-      rpc('inv_create',{p_op:o.id,p_meta:metaOf(o)}).then(function(code){
+      regReady(o).then(function(sid){return rpc('inv_create',{p_op:o.id,p_meta:metaOf(o),p_sid:sid})}).then(function(code){
         o.invs=o.invs||[]; o.invs.push(code); o.metaH=metaHash(o); touch(o); return teamList();
-      },function(er){toast(acErr(er))}).then(function(){repage('team')});
+      },regErr).then(function(){repage('team')});
     }
     else if(a==='wa') openUrl('https://wa.me/?text='+encodeURIComponent(inviteText(b.dataset.c)));
     else if(a==='cp') copyText(inviteText(b.dataset.c),function(){toast(t('copied'))});
@@ -6999,8 +7402,8 @@ window.__fcnReport=report;
       (d.want?'<div class="cx-bar"><i style="width:'+bar+'%"></i></div><div class="pt-ln"><span>'+esc(t('cl_want_t'))+'</span><b>'+fmt(d.want)+' t</b></div>':'')+
       '<div class="pt-ln"><span>'+esc(t('cl_loaded'))+'</span><b>'+esc(tfmt(d.kg))+'</b></div>'+
       (d.want?'<div class="pt-ln big"><span>'+esc(t('cl_left'))+'</span><b>'+fmt(d.leftT)+' t</b></div>':'')+
-      '<div class="pt-ln"><span>'+esc(t('cl_trucks'))+' '+esc(t('cl_done'))+'</span><b>'+d.nDone+(d.nNow?' + '+d.nNow+' '+esc(t('cl_now')):'')+'</b></div>'+
-      (d.trucks||[]).map(function(k){return '<div class="pt-ln"><span>'+esc(t('cl_truck'))+' '+k.n+' · '+esc(t('cl_state_'+k.st))+'</span><b>'+(k.kg>0?fmt(k.kg)+' kg · '+k.pes:'—')+'</b></div>'}).join('')+
+      '<div class="pt-ln"><span>'+esc(t('cl_trucks'))+' '+esc(t('cl_done'))+'</span><b>'+esc(d.nDone)+(d.nNow?' + '+esc(d.nNow)+' '+esc(t('cl_now')):'')+'</b></div>'+
+      (d.trucks||[]).map(function(k){return '<div class="pt-ln"><span>'+esc(t('cl_truck'))+' '+esc(k.n)+' · '+esc(t('cl_state_'+k.st))+'</span><b>'+(k.kg>0?fmt(k.kg)+' kg · '+esc(k.pes):'—')+'</b></div>'}).join('')+
       '<h4 class="pt-sec">'+esc(t('cl_money'))+'</h4>'+
       '<div class="pt-ln"><span>'+esc(t('cl_in'))+'</span><b>'+fmt(d.ins)+'</b></div>'+
       Object.keys(CATL).map(function(c){return d.cat&&d.cat[c]?'<div class="pt-ln"><span>&nbsp;&nbsp;'+esc(t(CATL[c]))+'</span><b>'+fmt(d.cat[c])+'</b></div>':''}).join('')+
@@ -7773,7 +8176,8 @@ window.__fcnReport=report;
         var l=o.lots.filter(function(x){return x.id===ij[1]})[0]; if(!l) return;
         var d=stmtData(o,l), h=JSON.stringify(Object.assign({},d,{date:''}));
         if(last[k]===h) return; last[k]=h;
-        rpc('pt_publish',{p_op:o.id,p_kind:'sup',p_subj:l.id,p_data:d}).catch(function(){delete last[k]});
+        if(BILL&&o.reg!=='validated') return;   /* 7A : seulement pour une opération enregistrée */
+        rpc('pt_publish',{p_op:o.id,p_kind:'sup',p_subj:l.id,p_data:d,p_sid:BILL?sidOf(o):null}).catch(function(){delete last[k]});
       });
     }
     var s0=save; save=function(){s0.apply(this,arguments); clearTimeout(T0); T0=setTimeout(run,6000)};
@@ -8107,7 +8511,7 @@ window.__fcnReport=report;
       return true;
     });
     L.sort(function(a,b){
-      if(f.near){var pa=mkProx(a.dept,a.commune),pb=mkProx(b.dept,b.commune); if(pa!==pb) return pa-pb; var va=mkUser(a.by).verified?0:1,vb=mkUser(b.by).verified?0:1; if(va!==vb) return va-vb}
+      if(f.near){var pa=mkProx(a.dept,a.commune),pb=mkProx(b.dept,b.commune); if(pa!==pb) return pa-pb; var va=(mkUser(a.by)||{}).verified?0:1,vb=(mkUser(b.by)||{}).verified?0:1; if(va!==vb) return va-vb}
       return b.created-a.created;
     });
     return L;
@@ -8185,7 +8589,10 @@ window.__fcnReport=report;
     if(MKD.reports.some(function(r){return r.by==='me'&&r.state==='open'&&r.ann===(annId||'')&&r.user===who})) return 'dup';
     MKD.reports.push({id:'r'+uid()+uid(),ann:annId||'',user:who,by:'me',why:why,at:Date.now(),state:'open'});
     var hid=false;
-    if(a){ if(a.rep.indexOf('me')<0) a.rep.push('me'); if(a.rep.length>=MK_LIM.reportsHide&&!a.hidden){a.hidden=true; hid=true} }
+    if(a){ if(a.rep.indexOf('me')<0) a.rep.push('me');
+      /* décision du 16/12 (1A) : seuls les signalements de membres vérifiés masquent l'annonce ; les autres vont à l'équipe */
+      var nv=a.rep.filter(function(u){return !!(mkUser(u)||{}).verified}).length;
+      if(nv>=MK_LIM.reportsHide&&!a.hidden){a.hidden=true; hid=true} }
     mkSave(); return hid?'hidden':'';
   }
   function mkBlock(who){if(who&&who!=='me'&&MKD.blocked.indexOf(who)<0){MKD.blocked.push(who); mkSave()}}
@@ -8307,6 +8714,20 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
      ===================================================================== */
   var MKR={st:'init',sess:null,mode:'in',mail:'',info:'',busy:false,hy:false,err:'',t:0,chg:false,rp:null,purging:false,blobs:{}};
   var MK_SK='fcn.mk.sess.1';
+  /* comptes par numéro (16/12/2026) : proposés seulement si le projet du Marché a ouvert la connexion par numéro */
+  MKR.way='tel'; MKR.tel=''; MKR.step=null; MKR.fgt=false; MKR.smsT=0; MKR.asetT=0;
+  MKR.aset=(function(){try{return JSON.parse(localStorage.getItem('fcn.mk.aset')||'null')||{}}catch(e){return {}}})();
+  function mkTelOn(){return !!MKR.aset.phone}
+  function mkAsetLoad(){
+    if(!MK_REAL||Date.now()-MKR.asetT<300000) return; MKR.asetT=Date.now();
+    fetch(MKC.url+'/auth/v1/settings',{headers:mkHdr(null)}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.external) return; var on=!!j.external.phone; if(on===mkTelOn()) return;
+      MKR.aset={phone:on}; try{localStorage.setItem('fcn.mk.aset',JSON.stringify(MKR.aset))}catch(e){}
+      if(!MKR.sess) mkRepage(); else if(on) mkTelNag();
+    }).catch(function(){});
+  }
+  function mkSessId(){var x=MKR.sess; return x?(x.email||telShow(x.phone)):''}
+  function mkSessTel(){var p=String((MKR.sess&&MKR.sess.phone)||'').replace(/\D/g,''); return /^229\d{10}$/.test(p)?p.slice(3):(p?'+'+p:'')}
   var MK_ERR={
     net:'Pas de connexion. Vérifiez votre réseau et réessayez.',
     auth:'Votre session du Marché a expiré. Reconnectez-vous.',
@@ -8323,6 +8744,9 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     bad_ad:'Vérifiez les informations de l\'annonce (quantité, prix, date).',
     bad_file:'Photo refusée. Choisissez-en une autre.',
     too_big:'Photo trop lourde. Choisissez-en une autre.',
+    limit_reports:'Vous avez fait 10 signalements aujourd\'hui. Réessayez demain, ou écrivez à l\'équipe.',
+    limit_burst:'Trop d\'actions en peu de temps. Patientez une heure puis réessayez.',
+    banned_phone:'Ce numéro ne peut pas être utilisé au Marché. Contactez l\'équipe Faysal Interconnex.',
     invalid_credentials:'Adresse e-mail ou mot de passe incorrect.',
     user_already_exists:'Cette adresse a déjà un compte : connectez-vous.',
     email_exists:'Cette adresse a déjà un compte : connectez-vous.',
@@ -8332,6 +8756,15 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     over_email_send_rate_limit:'Trop d\'e-mails envoyés. Patientez quelques minutes.',
     signup_disabled:'La création de compte est fermée pour le moment.',
     validation_failed:'Adresse e-mail invalide.',
+    bad_tel:'Numéro invalide. Bénin : 10 chiffres commençant par 01. Autre pays : + et l\'indicatif.',
+    phone_exists:'Ce numéro a déjà un compte : connectez-vous, ou touchez « Mot de passe oublié ? ».',
+    phone_not_confirmed:'Numéro pas encore confirmé : entrez le code reçu.',
+    otp_expired:'Code incorrect ou expiré. Vérifiez le dernier code reçu, ou demandez-en un nouveau.',
+    otp_disabled:'Aucun compte du Marché avec ce numéro. Créez un compte.',
+    phone_provider_disabled:'La connexion par numéro n\'est pas encore ouverte. Utilisez une adresse e-mail.',
+    sms_send_failed:'Envoi du code impossible pour le moment. Réessayez dans une minute.',
+    sms_day_limit:'Trop de codes demandés pour ce numéro aujourd\'hui. Réessayez demain.',
+    over_sms_send_rate_limit:'Trop de codes demandés. Patientez une minute puis réessayez.',
     http_503:'Le paiement n\'est pas encore disponible. Réessayez plus tard.',
     http_502:'Le service de paiement ne répond pas. Réessayez dans quelques minutes.',
     http_400:'Paiement refusé : profil du Marché incomplet, ou plus de 10 demandes aujourd\'hui. Vérifiez votre profil ou réessayez demain.',
@@ -8342,15 +8775,16 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   function mkBlob(d){var p=String(d).split(','),m=/^data:([^;,]+)/.exec(p[0]),b=atob(p[1]||''),n=b.length,u=new Uint8Array(n); for(var i=0;i<n;i++) u[i]=b.charCodeAt(i); return new Blob([u],{type:m?m[1]:'image/jpeg'})}
   function mkTs(s){var n=s?new Date(s).getTime():0; return isFinite(n)?n:0}
   function mkPhBase(){return MKC.url+'/storage/v1/object/public/mk-photos/'}
+  function mkPhOk(p){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[0-9a-f]{24}\.jpg$/i.test(String(p))}
   function mkPhUrl(p){return mkPhBase()+p}
   function mkPhPath(u){var b=mkPhBase(); return String(u).indexOf(b)===0?String(u).slice(b.length):''}
 
   /* ---------- session de connexion (propre au Marché) ---------- */
   function mkSessLoad(){try{var s=JSON.parse(localStorage.getItem(MK_SK)||'null'); if(s&&s.access_token&&s.refresh_token&&s.uid) MKR.sess=s}catch(e){}}
   function mkSessSet(s){MKR.sess=s||null; try{if(s) localStorage.setItem(MK_SK,JSON.stringify(s)); else localStorage.removeItem(MK_SK)}catch(e){}}
-  function mkSessFrom(d,mail){return {access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||(Math.floor(Date.now()/1000)+(d.expires_in||3600)),uid:(d.user&&d.user.id)||'',email:(d.user&&d.user.email)||mail||''}}
+  function mkSessFrom(d,mail){return {access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||(Math.floor(Date.now()/1000)+(d.expires_in||3600)),uid:(d.user&&d.user.id)||'',email:(d.user&&d.user.email)||mail||'',phone:(d.user&&d.user.phone)||''}}
   function mkLogoutLocal(){
-    mkSessSet(null); MKD=mkBlank(); MKR.st='out'; MKR.chg=false; MKR.err=''; MKR.t=0;
+    mkSessSet(null); MKD=mkBlank(); MKR.st='out'; MKR.chg=false; MKR.err=''; MKR.t=0; MKR.step=null; MKR.fgt=false; MKR.add=null;
     for(var k in MKREV) delete MKREV[k]; for(var j in MKTEL) delete MKTEL[j];
     Object.keys(MKR.blobs).forEach(function(p){try{URL.revokeObjectURL(MKR.blobs[p])}catch(e){}}); MKR.blobs={};
     MKS.form=null; MKS.vf=null; MKS.jf=null; MKS.jk=''; MKS.stack=[]; MKS.v='list'; MKS.id='';
@@ -8370,12 +8804,24 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
   function mkCode(d,st){
     if(d&&typeof d==='object'){
+      var tx0=String(d.msg||d.message||d.error_description||d.error||'').toLowerCase();
+      if(/trop de codes|too many codes/.test(tx0)) return 'sms_day_limit';
+      if(/envoi du code impossible|could not send the code/.test(tx0)) return 'sms_send_failed';
+      /* crochet d'envoi des codes mal réglé ou injoignable : le serveur de connexion répond 500 « …hook… » (error_code unexpected_failure) */
+      if(/\bhook\b/.test(tx0)) return 'sms_send_failed';
       if(typeof d.message==='string'&&/^[a-z_]{2,24}$/.test(d.message)) return d.message;
+      if(typeof d.error_code==='string'&&/^hook_/.test(d.error_code)) return 'sms_send_failed';
       if(typeof d.error_code==='string'&&d.error_code) return d.error_code;
       var tx=String(d.msg||d.message||d.error_description||d.error||'').toLowerCase();
       if(/invalid login|invalid_grant/.test(tx)) return 'invalid_credentials';
       if(/already (been )?registered|already exists/.test(tx)) return 'user_already_exists';
+      if(/phone not confirmed/.test(tx)) return 'phone_not_confirmed';
       if(/not confirmed/.test(tx)) return 'email_not_confirmed';
+      if(/token has expired or is invalid/.test(tx)) return 'otp_expired';
+      if(/signups not allowed for otp/.test(tx)) return 'otp_disabled';
+      if(/phone signups are disabled|unsupported phone provider/.test(tx)) return 'phone_provider_disabled';
+      if(/only request this after/.test(tx)) return 'over_sms_send_rate_limit';
+      if(/error sending|hook/.test(tx)) return 'sms_send_failed';
       if(/password/.test(tx)&&/(least|short|weak)/.test(tx)) return 'weak_password';
       if(/rate limit|too many/.test(tx)) return 'over_request_rate_limit';
     }
@@ -8387,8 +8833,8 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     var s=MKR.sess; if(!s) return Promise.reject(new Error('auth'));
     MKR.rp=fetch(MKC.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:mkHdr(null,{'Content-Type':'application/json'}),body:JSON.stringify({refresh_token:s.refresh_token})}).then(function(r){
       return r.text().then(function(tx){
-        var d=null; try{d=JSON.parse(tx)}catch(e){}
-        if(r.ok&&d&&d.access_token){mkSessSet(mkSessFrom(d,s.email)); return}
+        var d=null; try{d=jparse(tx)}catch(e){}
+        if(r.ok&&d&&d.access_token){var ns=mkSessFrom(d,s.email); if(!ns.phone) ns.phone=s.phone||''; mkSessSet(ns); return}
         if(r.status>=400&&r.status<500){mkLogoutLocal(); throw new Error('auth')}
         throw new Error('net');
       });
@@ -8409,7 +8855,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
         if(o.blob&&r.ok) return r.blob().then(function(x){clearTimeout(to); return x});
         return r.text().then(function(tx){
           clearTimeout(to);
-          var d=null; try{d=tx?JSON.parse(tx):null}catch(e){d=null}
+          var d=null; try{d=tx?jparse(tx):null}catch(e){d=null}
           if(!r.ok){var er=new Error(mkCode(d,r.status)); er.status=r.status; throw er}
           return d;
         });
@@ -8436,7 +8882,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
   function mkAdRow(r,uid){
     return {id:r.id,by:r.owner===uid?'me':r.owner,kind:r.kind,prod:r.prod,qty:r.qty,price:r.price,dept:r.dept,commune:r.commune,quartier:r.quartier||'',
-      avail:mkTs(r.avail+'T12:00:00'),notes:r.notes||'',ph:(r.ph||[]).map(mkPhUrl),status:r.status,created:mkTs(r.created_at),exp:mkTs(r.expires_at),
+      avail:mkTs(r.avail+'T12:00:00'),notes:r.notes||'',ph:(r.ph||[]).filter(mkPhOk).map(mkPhUrl),status:r.status,created:mkTs(r.created_at),exp:mkTs(r.expires_at),
       hidden:!!r.hidden,rep:[],note:r.note||'',why:r.refuse_why||'',tnote:r.refuse_note||''};
   }
   function mkApply(me,ms,as,bl,q,sb){
@@ -8446,7 +8892,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       m.joined=true; m.name=M.name; m.kinds=[M.kind]; m.dept=M.dept; m.commune=M.commune; m.quartier=M.quartier||''; m.prods=M.prods||[]; m.det=M.det||{}; m.bio=M.bio||'';
       m.wa=m.tel=me.phone||''; m.verified=m.vOk=!!M.verified; m.vAt=mkTs(M.verified_at); m.vType=M.verified_doc||'';
       m.avail=(M.avail_until&&mkTs(M.avail_until)>Date.now())?{place:M.avail_place||'',until:mkTs(M.avail_until)}:null;
-      m.pubN=M.pub_total||0; m.suspended=M.status==='suspended';
+      m.pubN=(M.pub_ok!=null?M.pub_ok:M.pub_total)||0; m.suspended=M.status==='suspended';   /* fichier 009 : seules les annonces acceptées comptent */
       D.terms=M.terms_at?{v:M.terms_v,at:mkTs(M.terms_at)}:null;
     }
     var vr=me.verif; if(vr){m.ask=vr.status==='pending'; m.refused=vr.status==='refused'; if(m.ask) m.vdoc={pending:true}; m.vWhy=vr.why||''; m.vNote=vr.note||''}
@@ -8497,6 +8943,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       MKR.hy=false; MKR.st='ok'; MKR.t=Date.now();
       if(first||force) mkRepage(); else mkSoft();
       mkPurgeRetry();
+      if(first){mkAsetLoad(); setTimeout(mkTelNag,3000)}
     },function(e){
       MKR.hy=false;
       if(e&&e.message==='auth'){mkRepage(); return}
@@ -8548,17 +8995,36 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
 
   /* ---------- écrans de compte ---------- */
   function mkAcctBar(){
-    return '<p class="ob-hint mk-acct">Compte du Marché : <b>'+esc(MKR.sess?MKR.sess.email:'')+'</b> · <button class="link" type="button" data-mk="logout">Se déconnecter</button></p>';
+    return '<p class="ob-hint mk-acct">Compte du Marché : <b dir="ltr">'+esc(mkSessId())+'</b> · <button class="link" type="button" data-mk="logout">Se déconnecter</button></p>';
   }
   function mkAuthHTML(){
-    var up=MKR.mode==='up';
-    return '<div class="sheet-in">'+mkHero()+
-      '<section class="sbox"><h3 class="sec">'+(up?'Créer mon compte du Marché':'Me connecter au Marché')+'</h3>'+
+    mkAsetLoad();
+    var up=MKR.mode==='up', tw=mkTelOn()&&MKR.way!=='mail', S=MKR.step, h='<div class="sheet-in">'+mkHero()+'<section class="sbox">',
+        wayL=mkTelOn()?'<button class="link" type="button" data-mk="away">'+(tw?'Utiliser une adresse e-mail à la place':'Utiliser mon numéro de téléphone')+'</button>':'',
+        telRow='<label class="srow"><span style="flex:1 1 100%">Numéro de téléphone</span><input class="txt-in" id="mkaTel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01 97 00 00 00" value="'+esc(MKR.tel||(app.profile&&app.profile.phone)||'')+'"></label>'+
+          mkNote('Bénin : tapez le numéro à 10 chiffres (01…). Autre pays : commencez par + et l\'indicatif.');
+    if(S&&mkTelOn()){
+      setTimeout(mkSmsTick,30);
+      return h+'<h3 class="sec">'+(S.kind==='reset'?'Nouveau mot de passe':'Entrez le code reçu')+'</h3>'+
+        mkNote('Un code a été envoyé au '+telShow(S.tel)+' : regardez WhatsApp, ou vos SMS. Utilisez le dernier code reçu.')+
+        '<label class="srow"><span style="flex:1 1 100%">Code à 6 chiffres</span><input class="txt-in" id="mkaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr"></label>'+
+        (S.kind==='reset'?'<label class="srow"><span style="flex:1 1 100%">Nouveau mot de passe (8 caractères au moins)</span><input class="txt-in" id="mkaPw" type="password" autocomplete="new-password"></label>':'')+
+        '<button class="btn primary" type="button" data-mk="acode">'+(S.kind==='reset'?'Enregistrer':'Valider le code')+'</button>'+
+        '<button class="btn" type="button" id="mkaSms" data-mk="asms" disabled>Recevoir le code par SMS</button>'+
+        '<button class="link" type="button" data-mk="aback">Changer de numéro</button></section></div>';
+    }
+    if(MKR.fgt&&tw) return h+'<h3 class="sec">Mot de passe oublié</h3>'+
+      mkNote('Entrez votre numéro : nous vous envoyons un code par WhatsApp (ou SMS) pour choisir un nouveau mot de passe.')+telRow+
+      '<button class="btn primary" type="button" data-mk="areset">Recevoir un code</button>'+
+      '<button class="link" type="button" data-mk="afgt">Retour</button></section></div>';
+    return h+'<h3 class="sec">'+(up?'Créer mon compte du Marché':'Me connecter au Marché')+'</h3>'+
       mkNote('Le Marché a son propre compte, séparé de celui de la pesée. Vos pesées, vos fournisseurs et votre caisse ne lui sont jamais transmis.')+
-      '<label class="srow"><span style="flex:1 1 100%">Adresse e-mail</span><input class="txt-in" id="mkaMail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" value="'+esc(MKR.mail)+'"></label>'+
+      (tw?(up?mkNote('Un code vous est envoyé par WhatsApp (ou par SMS) pour vérifier le numéro.'):'')+telRow
+        :'<label class="srow"><span style="flex:1 1 100%">Adresse e-mail</span><input class="txt-in" id="mkaMail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" value="'+esc(MKR.mail)+'"></label>')+
       '<label class="srow"><span style="flex:1 1 100%">Mot de passe'+(up?' (8 caractères au moins)':'')+'</span><input class="txt-in" id="mkaPw" type="password" autocomplete="'+(up?'new-password':'current-password')+'"></label>'+
-      (MKR.info?'<p class="mk-warn">'+esc(MKR.info)+'</p>':'')+
+      (MKR.info&&!tw?'<p class="mk-warn">'+esc(MKR.info)+'</p>':'')+
       '<button class="btn primary" type="button" data-mk="auth">'+(up?'Créer mon compte':'Me connecter')+'</button>'+
+      (tw&&!up?'<button class="link" type="button" data-mk="afgt">Mot de passe oublié ?</button>':'')+wayL+
       '<button class="link" type="button" data-mk="authmode">'+(up?'J\'ai déjà un compte : me connecter':'Je n\'ai pas de compte : en créer un')+'</button></section></div>';
   }
   function mkLoadHTML(){return '<div class="sheet-in">'+mkHero()+mkEmpty('Chargement du Marché…')+'</div>'}
@@ -8573,10 +9039,12 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   function mkAuthRead(){
     var g=function(i){var e=document.getElementById(i); return e?e.value:null},v;
     if((v=g('mkaMail'))!==null) MKR.mail=v.trim();
+    if((v=g('mkaTel'))!==null) MKR.tel=v.trim();
     return g('mkaPw')||'';
   }
   function mkAuthGo(btn){
     var pw=mkAuthRead(),up=MKR.mode==='up';
+    if(mkTelOn()&&MKR.way!=='mail') return mkTelAuth(btn,pw,up);
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(MKR.mail)){toast('Indiquez une adresse e-mail valide.'); return}
     if(!pw){toast('Indiquez votre mot de passe.'); return}
     if(up&&pw.length<8){toast(MK_ERR.weak_password); return}
@@ -8586,6 +9054,63 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       if(r==='ok'){MKR.info=''; MKR.st='load'; mkRepage(); mkBoot(true)}
       else {MKR.mode='in'; MKR.info='Un e-mail de confirmation a été envoyé à '+MKR.mail+'. Ouvrez-le, puis connectez-vous ici. (Si cette adresse a déjà un compte, connectez-vous directement.)'; mkRepage()}
     },function(e){MKR.busy=false; if(btn) btn.disabled=false; toast(mkMsg(e))});
+  }
+
+  /* compte par numéro : création (code à confirmer), connexion, mot de passe oublié (code), code renvoyé par SMS */
+  function mkA(p,b){return mkReq('POST','/auth/v1/'+p,b,{anon:true})}
+  function mkTelMsg(e){var c=(e&&e.message)||''; if(c==='invalid_credentials') return 'Numéro ou mot de passe incorrect.'; if(c==='validation_failed') return MK_ERR.bad_tel; if(c==='user_already_exists') return MK_ERR.phone_exists; return mkMsg(e)}
+  function mkTelIn(d){mkSessSet(mkSessFrom(d,'')); MKR.step=null; MKR.fgt=false; MKR.info=''; MKR.tel=''; MKR.st='load'; mkRepage(); mkBoot(true)}
+  function mkTelStep(kind,tel,msg){MKR.step={kind:kind,tel:tel,at:Date.now()}; mkRepage(); toast(msg||'Code envoyé. Regardez WhatsApp, ou vos SMS.')}
+  function mkTelAuth(btn,pw,up){
+    var tel=telNorm(MKR.tel);
+    if(!tel){toast(MK_ERR.bad_tel); return}
+    if(!pw){toast('Indiquez votre mot de passe.'); return}
+    if(up&&pw.length<8){toast(MK_ERR.weak_password); return}
+    if(MKR.busy) return; MKR.busy=true; if(btn) btn.disabled=true;
+    var P='+'+tel, nc=function(e){return /^(phone|email)_not_confirmed$/.test(e&&e.message)}, login=function(){return mkA('token?grant_type=password',{phone:P,password:pw})};
+    var flow=up?mkA('signup',{phone:P,password:pw,data:{lang:'fr'}}).then(function(d){
+        if(d&&d.access_token) return {d:d};
+        /* pas de session : nouveau compte (code envoyé) ou numéro déjà inscrit (aucun code) ; le mot de passe tranche */
+        return login().then(function(x){return {d:x,old:1}},function(e){ if(nc(e)) return {kind:'signup'}; throw new Error('phone_exists') });
+      },function(e){ if(e.message==='user_already_exists'||e.message==='phone_exists') return login().then(function(x){return {d:x,old:1}},function(){throw new Error('phone_exists')}); throw e })
+      :login().then(function(d){return {d:d}},function(e){ if(nc(e)) return mkA('resend',{type:'sms',phone:P}).then(function(){return {kind:'confirm'}}); throw e });
+    flow.then(function(r){
+      MKR.busy=false; if(btn) btn.disabled=false;
+      if(r.d){toast(r.old?'Ce numéro avait déjà un compte : vous êtes connecté au Marché.':(up?'Compte du Marché créé.':'Vous êtes connecté au Marché.')); mkTelIn(r.d)} else mkTelStep(r.kind,tel);
+    },function(e){MKR.busy=false; if(btn) btn.disabled=false; if(e.message==='phone_exists'){MKR.mode='in'; mkRepage()} toast(mkTelMsg(e))});
+  }
+  function mkTelReset(btn){
+    mkAuthRead(); var tel=telNorm(MKR.tel); if(!tel){toast(MK_ERR.bad_tel); return}
+    if(MKR.busy) return; MKR.busy=true; if(btn) btn.disabled=true;
+    mkA('otp',{phone:'+'+tel,create_user:false}).then(function(){MKR.busy=false; mkTelStep('reset',tel)},function(e){MKR.busy=false; if(btn) btn.disabled=false; toast(mkTelMsg(e))});
+  }
+  function mkTelCode(btn){
+    var S=MKR.step; if(!S) return;
+    var g=function(i){var e=document.getElementById(i); return e?e.value:''}, code=g('mkaCode').replace(/\D/g,''), pw=g('mkaPw');
+    if(code.length<6){toast(MK_ERR.otp_expired); return}
+    if(S.kind==='reset'&&pw.length<8){toast(MK_ERR.weak_password); return}
+    if(MKR.busy) return; MKR.busy=true; if(btn) btn.disabled=true;
+    mkA('verify',{type:'sms',phone:'+'+S.tel,token:code}).then(function(d){
+      if(!d||!d.access_token) throw new Error('otp_expired');
+      if(S.kind!=='reset') return d;
+      return fetch(MKC.url+'/auth/v1/user',{method:'PUT',headers:mkHdr(d.access_token,{'Content-Type':'application/json'}),body:JSON.stringify({password:pw})}).then(function(r){
+        if(r.ok) return d;
+        return r.text().then(function(tx){var j=null; try{j=jparse(tx)}catch(x){} var c=mkCode(j,r.status); if(c==='same_password') return d; throw new Error(c)});
+      },function(){throw new Error('net')});
+    }).then(function(d){MKR.busy=false; toast(S.kind==='reset'?'Mot de passe modifié : vous êtes connecté au Marché.':'Numéro confirmé : vous êtes connecté au Marché.'); mkTelIn(d)},
+      function(e){MKR.busy=false; if(btn) btn.disabled=false; toast(mkTelMsg(e))});
+  }
+  function mkTelSms(btn){
+    var S=MKR.step; if(!S||Date.now()-S.at<60000||MKR.busy) return; MKR.busy=true; if(btn) btn.disabled=true;
+    var P='+'+S.tel;
+    (S.kind==='reset'?mkA('otp',{phone:P,create_user:false}):mkA('resend',{type:'sms',phone:P}))
+      .then(function(){MKR.busy=false; S.at=Date.now(); mkRepage(); toast('Nouveau code envoyé par SMS.')},function(e){MKR.busy=false; if(btn) btn.disabled=false; toast(mkTelMsg(e))});
+  }
+  function mkSmsTick(){
+    clearTimeout(MKR.smsT); var b=document.getElementById('mkaSms'); if(!b||!MKR.step) return;
+    var left=Math.max(0,60-Math.floor((Date.now()-MKR.step.at)/1000));
+    b.disabled=left>0; b.textContent=left?'Recevoir par SMS (dans '+left+' s)':'Recevoir le code par SMS';
+    if(left) MKR.smsT=setTimeout(mkSmsTick,1000);
   }
 
   /* ---------- actions du Marché en mode réel (appelées depuis les écrans) ---------- */
@@ -8641,7 +9166,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
   function mkReportSend(annId,userId,why){
     mkRun(null,function(){return mkRpc('mk_report',{p_ad:annId||null,p_target:userId,p_why:why})},function(r){
-      toast(r==='hidden'?'Merci. Trois signalements : l\'annonce est masquée en attendant la décision de l\'équipe Faysal Interconnex.':'Merci. L\'équipe Faysal Interconnex va examiner ce signalement.'); mkRepage();
+      toast(r==='hidden'?'Merci. Trois membres vérifiés l\'ont signalée : l\'annonce est masquée en attendant la décision de l\'équipe Faysal Interconnex.':'Merci. L\'équipe Faysal Interconnex va examiner ce signalement.'); mkRepage();
     });
   }
   function mkBlockSend(btn,id){
@@ -8735,8 +9260,83 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   /* ---------- liaison avec les écrans (14-marche-ecrans.js) ---------- */
   function mkRealHTML(){return mkRealGate()}
   function mkSubmitReal(F,qty,price){mkPublishSend(document.querySelector('#pg [data-mk="submit"]'),F,qty,price)}
+  /* --- Ajouter son numéro à un compte e-mail du Marché (décision du 16/12/2026 : 1A, 2A, 3A) : le code part au nouveau
+     numéro ; ensuite, le numéro préremplit le WhatsApp du profil à l'inscription (mkSessTel). Changer de numéro : support. --- */
+  MKR.add=null; MKR.addT=0;
+  function mkAddHTML(){
+    var s=MKR.sess||{}, A=MKR.add, oe=document.getElementById('mkadTel'), oc=document.getElementById('mkadCode');
+    /* l'écran peut être redessiné pendant la saisie : on garde ce qui est déjà tapé */
+    if(A&&A.step!=='code'&&oe) A.raw=oe.value; if(A&&A.step==='code'&&oc) A.code=oc.value;
+    if(s.phone) return '<div class="ac-add">'+mkNote('Numéro du compte : '+telShow(s.phone)+'. Pour changer de numéro, écrivez au support : '+telShow(DEV.intl).replace(/ /g,'\u00a0')+'.')+'</div>';
+    if(!mkTelOn()) return '';
+    if(A&&A.step==='code'){
+      setTimeout(mkAddTick,30);
+      return '<div class="ac-add"><h3 class="sec">Entrez le code reçu</h3>'+mkNote('Un code a été envoyé au '+telShow(A.tel)+' : regardez WhatsApp, ou vos SMS. Utilisez le dernier code reçu.')+
+        '<label class="srow"><span style="flex:1 1 100%">Code à 6 chiffres</span><input class="txt-in" id="mkadCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr" value="'+esc(A.code||'')+'"></label>'+
+        '<button class="btn primary" type="button" data-mk="adcode">Valider le code</button>'+
+        '<button class="btn" type="button" id="mkadSms" data-mk="adsms" disabled>Recevoir le code par SMS</button>'+
+        '<button class="link" type="button" data-mk="adback">Changer de numéro</button></div>';
+    }
+    if(A){
+      var pre=A.raw!=null?A.raw:((MKD.me&&(MKD.me.wa||MKD.me.tel))||(app.profile&&app.profile.phone)||'');
+      return '<div class="ac-add"><h3 class="sec">Ajouter mon numéro</h3>'+
+        '<label class="srow"><span style="flex:1 1 100%">Numéro de téléphone</span><input class="txt-in" id="mkadTel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01 97 00 00 00" value="'+esc(pre)+'"></label>'+
+        mkNote('Bénin : 10 chiffres (01…). Autre pays : + et l\'indicatif. Un code vous est envoyé par WhatsApp (ou par SMS) pour vérifier ce numéro.')+
+        '<div class="act-row"><button class="btn primary" type="button" data-mk="adgo">Recevoir un code</button><button class="btn" type="button" data-mk="adx">Annuler</button></div></div>';
+    }
+    return '<div class="ac-add">'+mkNote('Ajoutez votre numéro : vous pourrez vous connecter au Marché et retrouver votre compte avec lui. Votre adresse e-mail et votre mot de passe restent valables.')+
+      '<button class="btn" type="button" data-mk="adopen">Ajouter mon numéro</button></div>';
+  }
+  function mkAddMsg(e){var c=(e&&e.message)||''; if(c==='phone_exists') return 'Ce numéro est déjà utilisé par un autre compte du Marché.'; if(c==='validation_failed') return MK_ERR.bad_tel; return mkMsg(e)}
+  function mkAddGo(btn){
+    var e=document.getElementById('mkadTel'), raw=e?e.value.trim():'', tel=telNorm(raw);
+    if(MKR.add) MKR.add.raw=raw;
+    if(!tel){toast(MK_ERR.bad_tel); return}
+    if(MKR.busy) return; MKR.busy=true; if(btn) btn.disabled=true;
+    mkReq('PUT','/auth/v1/user',{phone:'+'+tel}).then(function(u){
+      MKR.busy=false;
+      /* déjà le numéro du compte : rien n'est envoyé */
+      if(u&&String(u.phone||'').replace(/\D/g,'')===tel){MKR.sess.phone=tel; mkSessSet(MKR.sess); MKR.add=null; mkRepage(); toast('Numéro ajouté : vous pouvez vous connecter au Marché avec lui.'); return}
+      MKR.add={step:'code',tel:tel,at:Date.now()}; mkRepage(); toast('Code envoyé. Regardez WhatsApp, ou vos SMS.');
+    },function(er){MKR.busy=false; if(btn) btn.disabled=false; toast(mkAddMsg(er))});
+  }
+  function mkAddCode(btn){
+    var A=MKR.add; if(!A||A.step!=='code') return;
+    var e=document.getElementById('mkadCode'), code=(e?e.value:'').replace(/\D/g,'');
+    if(code.length<6){toast(MK_ERR.otp_expired); return}
+    if(MKR.busy) return; MKR.busy=true; if(btn) btn.disabled=true;
+    mkA('verify',{type:'phone_change',phone:'+'+A.tel,token:code}).then(function(d){
+      if(!d||!d.access_token) throw new Error('otp_expired');
+      MKR.busy=false; mkSessSet(mkSessFrom(d,(MKR.sess&&MKR.sess.email)||'')); MKR.add=null; mkRepage();
+      toast('Numéro ajouté : vous pouvez vous connecter au Marché avec lui.');
+    }).catch(function(er){MKR.busy=false; if(btn) btn.disabled=false; toast(mkAddMsg(er))});
+  }
+  function mkAddSms(btn){
+    var A=MKR.add; if(!A||A.step!=='code'||Date.now()-A.at<60000||MKR.busy) return; MKR.busy=true; if(btn) btn.disabled=true;
+    mkReq('PUT','/auth/v1/user',{phone:'+'+A.tel}).then(function(){MKR.busy=false; A.at=Date.now(); mkRepage(); toast('Nouveau code envoyé par SMS.')},
+      function(er){MKR.busy=false; if(btn) btn.disabled=false; toast(mkAddMsg(er))});
+  }
+  function mkAddTick(){
+    clearTimeout(MKR.addT); var b=document.getElementById('mkadSms'), A=MKR.add; if(!b||!A||A.step!=='code') return;
+    var left=Math.max(0,60-Math.floor((Date.now()-A.at)/1000));
+    b.disabled=left>0; b.textContent=left?'Recevoir par SMS (dans '+left+' s)':'Recevoir le code par SMS';
+    if(left) MKR.addT=setTimeout(mkAddTick,1000);
+  }
+  function mkAddShow(){
+    MKR.add={step:'num'}; mkTab('prof');
+    setTimeout(function(){var i=document.getElementById('mkadTel'); if(i){i.scrollIntoView({block:'center'}); try{i.focus()}catch(e){}}},80);
+  }
+  /* rappel discret, une seule fois par compte du Marché */
+  function mkTelNag(){
+    /* seulement pour un membre inscrit : le bouton est dans « Mon profil » > « Compte du Marché » */
+    var s=MKR.sess; if(!MK_REAL||!s||!s.uid||!s.email||s.phone||!mkTelOn()||MKR.st!=='ok'||!(MKD.me&&MKD.me.joined)) return;
+    var seen={}; try{seen=JSON.parse(localStorage.getItem('fcn.mk.telnag')||'{}')||{}}catch(e){return}
+    if(seen[s.uid]) return; seen[s.uid]=Date.now();
+    try{localStorage.setItem('fcn.mk.telnag',JSON.stringify(seen))}catch(e){return}
+    toast('Ajoutez votre numéro pour vous connecter au Marché avec lui.',{label:'Ajouter',fn:mkAddShow});
+  }
   function mkAcctHTML(){
-    return '<section class="sbox"><h3 class="sec">Compte du Marché</h3><p class="ob-hint">Connecté avec <b>'+esc(MKR.sess?MKR.sess.email:'')+'</b>.</p>'+
+    return '<section class="sbox"><h3 class="sec">Compte du Marché</h3><p class="ob-hint">Connecté avec <b dir="ltr">'+esc(mkSessId())+'</b>.</p>'+((MKR.sess&&MKR.sess.email)?mkAddHTML():'')+
       '<div class="act-row"><button class="btn" type="button" data-mk="logout">Se déconnecter</button><button class="btn" type="button" data-mk="delacct">Supprimer mon compte du Marché</button></div>'+
       mkNote('La suppression efface votre profil, vos annonces, vos blocages et vos demandes de vérification. Elle ne touche pas vos pesées.')+'</section>';
   }
@@ -8747,6 +9347,18 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       case 'logout': mkLogout(); mkRepage(); toast('Vous êtes déconnecté du Marché.'); return true;
       case 'authmode': MKR.mode=MKR.mode==='up'?'in':'up'; MKR.info=''; mkAuthRead(); mkRepage(); return true;
       case 'auth': mkAuthGo(b); return true;
+      case 'away': mkAuthRead(); MKR.way=MKR.way==='mail'?'tel':'mail'; mkRepage(); return true;
+      case 'afgt': mkAuthRead(); MKR.fgt=!MKR.fgt; mkRepage(); return true;
+      case 'areset': mkTelReset(b); return true;
+      case 'acode': mkTelCode(b); return true;
+      case 'asms': mkTelSms(b); return true;
+      case 'aback': MKR.step=null; mkRepage(); return true;
+      case 'adopen': MKR.add={step:'num'}; mkRepage(); setTimeout(function(){var i=document.getElementById('mkadTel'); if(i){try{i.focus()}catch(e){}}},30); return true;
+      case 'adx': MKR.add=null; mkRepage(); return true;
+      case 'adgo': mkAddGo(b); return true;
+      case 'adcode': mkAddCode(b); return true;
+      case 'adsms': mkAddSms(b); return true;
+      case 'adback': MKR.add={step:'num',raw:MKR.add&&MKR.add.tel?telShow(MKR.add.tel):''}; mkRepage(); return true;
       case 'retry': mkBoot(true); return true;
       case 'subpay': mkSubPayReal(b); return true;
       case 'subcheck': mkSubCheckReal(b); return true;
@@ -8852,7 +9464,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     autre:'<path d="M8 16l16-8 16 8v17L24 41 8 33z"/><path d="M8 16l16 8 16-8M24 24v17"/>'
   };
   function mkArt(p,sz){return '<svg viewBox="0 0 48 48" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(MK_ART[p]||MK_ART.autre)+'</svg>'}
-  function mkTile(a,cls){var ph=a.ph&&a.ph[0]; return '<span class="mk-tile p-'+esc(a.prod)+(cls?' '+cls:'')+'">'+(ph?'<img alt="" src="'+ph+'">':mkArt(a.prod,cls==='sm'?26:36))+'</span>'}
+  function mkTile(a,cls){var ph=a.ph&&a.ph[0]; return '<span class="mk-tile p-'+esc(a.prod)+(cls?' '+cls:'')+'">'+(ph?'<img alt="" src="'+esc(ph)+'">':mkArt(a.prod,cls==='sm'?26:36))+'</span>'}
   function mkAv(u,cls){
     var n=String(u.name||'?').trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase()||'?',
         k=(u.kinds||[]).filter(function(x){return MK_SERV.indexOf(x)>=0})[0],h=0,str=String(u.id||u.name||''),c;
@@ -8961,14 +9573,14 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     var u=mkUser(a.by)||{id:'?',name:'—',kinds:[]},mine=a.by==='me',s=mkSt(a),ph0=a.ph&&a.ph[0],
         au=mine?{id:'me',name:u.name||'Moi',kinds:u.kinds}:u;
     var h='<div class="sheet-in">'+mkHead()+'<button class="link mk-back" type="button" data-mk="back">← Retour</button>'+
-      '<article class="mk-fiche p-'+esc(a.prod)+'"><div class="mk-fart">'+(ph0?'<img alt="Photo de l\'annonce" src="'+ph0+'">':mkArt(a.prod,92))+
+      '<article class="mk-fiche p-'+esc(a.prod)+'"><div class="mk-fart">'+(ph0?'<img alt="Photo de l\'annonce" src="'+esc(ph0)+'">':mkArt(a.prod,92))+
         '<span class="mk-fkind">'+mkKindPill(a)+(mine?mkStPill(a):'')+'</span></div>'+
       '<div class="mk-fbody"><h3 class="mk-title">'+esc(mkProdName(a.prod))+' · '+esc(mkQty(a.qty))+'</h3>'+
       mkListenBtn('ad',a.id,'Écouter l\'annonce')+'<div class="mk-pricebox"><span>Prix indicatif</span>'+mkTag(a.price,true)+'</div>'+
       '<dl class="mk-facts"><div><dt>Lieu</dt><dd>'+esc(mkZone(a))+'</dd></div><div><dt>Disponible à partir du</dt><dd>'+esc(fdate(a.avail))+'</dd></div>'+
       '<div><dt>Publiée</dt><dd>'+esc(mkAgo(a.created))+'</dd></div><div><dt>Expire le</dt><dd>'+esc(fdate(a.exp))+'</dd></div></dl>'+
       (a.notes?'<p class="mk-notes">'+esc(a.notes)+'</p>':'')+(a.note&&mine?mkNote(a.note):'')+
-      (a.ph&&a.ph.length>1?'<div class="mk-photos">'+a.ph.map(function(p){return '<img alt="Photo de l\'annonce" src="'+p+'">'}).join('')+'</div>':'')+
+      (a.ph&&a.ph.length>1?'<div class="mk-photos">'+a.ph.map(function(p){return '<img alt="Photo de l\'annonce" src="'+esc(p)+'">'}).join('')+'</div>':'')+
       '</div></article>';
     h+='<section class="sbox mk-author"><div class="mk-who">'+mkAv(au,'lg')+'<div class="mk-whotxt"><div class="cx-top"><b class="cx-name">'+esc(au.name)+'</b>'+mkBadge(u)+'</div>'+
       '<span class="mk-l3">'+esc((u.kinds||[]).map(mkKindName).join(', '))+(u.commune?' · '+esc(mkZone(u)):'')+'</span></div></div>'+
@@ -8994,7 +9606,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     if((v=g('mkfQuart'))!==null) F.quartier=v; if((v=g('mkfAvail'))!==null) F.avail=v; if((v=g('mkfNotes'))!==null) F.notes=v;
   }
   function mkPhHTML(F){
-    return F.ph.map(function(p,i){return '<span class="mk-ph"><img alt="Photo '+(i+1)+'" src="'+p+'"><button type="button" class="icon-btn" data-mk="phdel" data-i="'+i+'" aria-label="Retirer la photo">✕</button></span>'}).join('')+
+    return F.ph.map(function(p,i){return '<span class="mk-ph"><img alt="Photo '+(i+1)+'" src="'+esc(p)+'"><button type="button" class="icon-btn" data-mk="phdel" data-i="'+i+'" aria-label="Retirer la photo">✕</button></span>'}).join('')+
       (F.ph.length<3?'<button type="button" class="btn mk-phadd" data-mk="phcam">Prendre une photo ('+F.ph.length+'/3)</button><button type="button" class="btn mk-phadd" data-mk="phadd">Choisir dans la galerie</button>':'');
   }
   function mkPubHTML(){
@@ -9341,7 +9953,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     var K=MKS.jk; if(!MK_CAT[K]) return mkCatPickHTML();
     var C=MK_CAT[K],m=MKD.me,F=MKS.jf||{},old=F.old&&F.old.kind===K?F.old:null,
         nmv=F.name!=null?F.name:(m.name||(app.profile&&app.profile.name)||''),
-        wa=F.wa!=null?F.wa:(m.wa||(app.profile&&app.profile.phone)||''),dp=F.dept||m.dept||'',cm=F.commune||m.commune||'';
+        wa=F.wa!=null?F.wa:(m.wa||mkSessTel()||(app.profile&&app.profile.phone)||''),dp=F.dept||m.dept||'',cm=F.commune||m.commune||'';
     return '<div class="sheet-in">'+mkHead(true)+
       '<button class="link mk-back" type="button" data-mk="jback">← Changer de catégorie</button>'+
       '<section class="sbox">'+mkCatBar(K)+
@@ -9433,7 +10045,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
 
   /* ---------- 8. Administration (réservée à votre compte) ---------- */
-  function mkPieceImg(src,alt){return MK_REAL?'<img alt="'+alt+'" data-sp="'+esc(src)+'">':'<img alt="'+alt+'" src="'+src+'">'}
+  function mkPieceImg(src,alt){return MK_REAL?'<img alt="'+esc(alt)+'" data-sp="'+esc(src)+'">':'<img alt="'+esc(alt)+'" src="'+esc(src)+'">'}
   /* ---------- contact de l'équipe : annonce à valider, membre signalé, profil à vérifier ---------- */
   var MK_TMSG={
     ad:"Bonjour, ici l'équipe Faysal Interconnex. Nous vous contactons au sujet de votre annonce en attente de validation sur le Marché. Pouvez-vous nous répondre ici ? Merci.",
@@ -9483,7 +10095,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       '<label class="srow"><span style="flex:1 1 100%">Publications par jour et par membre</span><input class="txt-in" id="mkSLd" inputmode="numeric" autocomplete="off" placeholder="Sans limite" value="'+esc(M.day==null?'':M.day)+'"></label>'+
       '<label class="srow"><span style="flex:1 1 100%">Contacts vus par jour et par membre</span><input class="txt-in" id="mkSLc" inputmode="numeric" autocomplete="off" placeholder="Sans limite" value="'+esc(M.contacts==null?'':M.contacts)+'"></label>'+
       '<div class="act-row"><button class="btn primary" type="button" data-mk="setsave" data-k="lim">Enregistrer les limites</button></div>'+
-      mkNote('Ne change pas : 3 photos par annonce, 3 signalements différents masquent l\'annonce, les 3 premières annonces d\'un membre sont relues.')+'</section>';
+      mkNote('Ne change pas : 3 photos par annonce, 3 signalements de membres vérifiés masquent l\'annonce, 20 annonces et 60 contacts au plus par heure, les 3 premières annonces d\'un membre sont relues.')+'</section>';
   }
   function mkNumIn(id){var e=document.getElementById(id); if(!e) return NaN; var v=String(e.value).trim().replace(',','.'); return v===''?null:+v}
   function mkSetClick(b,a){
@@ -9517,7 +10129,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       h+=P.length?P.map(function(a){var u=mkUser(a.by)||{name:'—'};
         return '<section class="sbox cx-card mk-card"><div class="cx-top">'+mkKindPill(a)+'<b class="cx-name">'+esc(mkProdName(a.prod))+' · '+esc(mkQty(a.qty))+'</b></div>'+
           '<div class="lv-r"><span>'+esc(a.by==='me'?(u.name||'Moi'):u.name)+(u.verified?' ✓':'')+'</span><b>'+(a.price?esc(fmt(a.price))+' FCFA / kg':'Prix à discuter')+'</b></div>'+
-          (a.note?mkNote(a.note):'')+mkTeamContactHTML(a.by,'ad')+'<div class="act-row"><button class="btn primary" type="button" data-mk="apv" data-id="'+esc(a.id)+'">Approuver</button><button class="btn" type="button" data-mk="rej" data-id="'+esc(a.id)+'">Refuser</button></div></section>'}).join('')
+          (a.note?mkNote(a.note):'')+mkTeamContactHTML(a.by,'ad')+mkAiBox('ad',a.id)+'<div class="act-row"><button class="btn primary" type="button" data-mk="apv" data-id="'+esc(a.id)+'">Approuver</button><button class="btn" type="button" data-mk="rej" data-id="'+esc(a.id)+'">Refuser</button></div></section>'}).join('')
         :'<section class="sbox"><p class="ob-hint">Aucune annonce à valider.</p></section>';
     } else if(sub==='rep'){
       h+=R.length?R.map(function(r){var a=r.ann?mkAd(r.ann):null,u=mkUser(r.user)||{name:'—'},why=(MK_WHY.filter(function(w){return w[0]===r.why})[0]||[0,r.why])[1],by=mkUser(r.by);
@@ -9538,7 +10150,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
           (same?'<span class="pill ok">Même nom que le profil</span>':'<span class="pill warn">Nom différent du profil</span>')+
           '<div class="mk-vimgs"><figure>'+mkPieceImg(d.face,'Visage')+'<figcaption>Visage</figcaption></figure><figure>'+mkPieceImg(d.card,'Pièce')+'<figcaption>Pièce</figcaption></figure></div>'+
           mkNote('Comparez le visage et la pièce, vérifiez le nom et confirmez la zone. Les pièces sont supprimées dès votre décision.')+
-          mkTeamContactHTML(u.id,'verif')+'<div class="act-row"><button class="btn primary" type="button" data-mk="vok" data-id="'+esc(u.id)+'">Vérifier</button><button class="btn" type="button" data-mk="vno" data-id="'+esc(u.id)+'">Refuser</button></div></section>'}).join('')
+          mkTeamContactHTML(u.id,'verif')+mkAiBox('profile',u.id)+'<div class="act-row"><button class="btn primary" type="button" data-mk="vok" data-id="'+esc(u.id)+'">Vérifier</button><button class="btn" type="button" data-mk="vno" data-id="'+esc(u.id)+'">Refuser</button></div></section>'}).join('')
         :'<section class="sbox"><p class="ob-hint">Aucun profil à vérifier.</p></section>';
     }
     return h+'</div>';
@@ -9763,10 +10375,10 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   }
   function mkReasonForm(annId,userId){
     cxForm('Signaler',[{id:'why',type:'select',label:'Raison',value:'avance',opts:MK_WHY}],function(v){
-      if(MK_REAL){mkRun(null,function(){return mkRpc('mk_report',{p_ad:annId||null,p_target:userId,p_why:v.why})},function(r){toast(r==='hidden'?'Merci. Trois signalements : l\'annonce est masquée en attendant la décision de l\'équipe Faysal Interconnex.':'Merci. L\'équipe Faysal Interconnex va examiner ce signalement.'); mkRepage()}); return}
+      if(MK_REAL){mkRun(null,function(){return mkRpc('mk_report',{p_ad:annId||null,p_target:userId,p_why:v.why})},function(r){toast(r==='hidden'?'Merci. Trois membres vérifiés l\'ont signalée : l\'annonce est masquée en attendant la décision de l\'équipe Faysal Interconnex.':'Merci. L\'équipe Faysal Interconnex va examiner ce signalement.'); mkRepage()}); return}
       var r=mkReport(annId,userId,v.why);
       if(r==='dup'){toast('Vous avez déjà signalé cet élément.'); return false}
-      toast(r==='hidden'?'Merci. Trois signalements : l\'annonce est masquée en attendant la décision de l\'équipe Faysal Interconnex.':'Merci. L\'équipe Faysal Interconnex va examiner ce signalement.');
+      toast(r==='hidden'?'Merci. Trois membres vérifiés l\'ont signalée : l\'annonce est masquée en attendant la décision de l\'équipe Faysal Interconnex.':'Merci. L\'équipe Faysal Interconnex va examiner ce signalement.');
       repage('mk');
     },'Envoyer le signalement');
   }
@@ -9793,6 +10405,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   pg.addEventListener('click',function(e){
     if(pg.dataset.k!=='mk') return;
     var b=e.target.closest('[data-mk]'); if(!b) return; var a=b.dataset.mk,id=b.dataset.id;
+    if(a==='aiavis'){mkAiAvis(b.dataset.k,id); return}
     if(MK_REAL&&mkRemoteClick(a,b,id)) return;
     if(a==='tab') mkTab(b.dataset.v);
     else if(a==='back') mkBack();
@@ -10035,6 +10648,199 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
   });
 
   /* -- réglages : catégories dépliables -- */
+  /* ======================= ASSISTANTS IA (décision du 16/12/2026) =======================
+     Assistant des utilisateurs : la question (et le nom de l'écran ouvert) part à la fonction « assistant » du serveur, qui
+     répond avec le guide de l'appli ; il peut proposer des actions, faites seulement si la personne touche « Faire ».
+     Aucune action d'argent. Assistant de l'équipe du Marché : avis sur une annonce ou un profil en attente (jamais les pièces). */
+  Object.assign(IC,{chat:'<path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/>'});
+  var AI={msgs:[],busy:false,left:null,from:''};
+  /* l'assistant n'est montré que s'il est ouvert sur le serveur (clé Claude posée). Une demande sans compte répond 401 s'il
+     est ouvert, 503 « assistant_off » sinon ; le résultat est gardé 30 minutes. Page d'essai : toujours montré. */
+  var aiSt=(function(){try{return JSON.parse(localStorage.getItem('fcn.ai.on')||'null')||{}}catch(e){return {}}})(), aiStP=0;
+  function aiOn(){return TELDEMO||!!(aiSt&&aiSt.on)}
+  function aiProbe(){
+    if(TELDEMO||!syReady()||aiStP||Date.now()-((aiSt&&aiSt.t)||0)<1800000) return; aiStP=1;
+    fetch(sbBase()+'/functions/v1/assistant/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(r){
+      var on=r.status===401, was=!!(aiSt&&aiSt.on); aiSt={on:on,t:Date.now()};
+      try{localStorage.setItem('fcn.ai.on',JSON.stringify(aiSt))}catch(e){}
+      /* on ne redessine jamais pendant une saisie, ni le Marché (un formulaire en cours serait perdu) :
+         le bouton de l'équipe apparaîtra au prochain affichage */
+      var a=document.activeElement, typing=!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+      if(on!==was&&!typing){ if(!setEl.hidden) refreshSettings(); if(!pg.hidden&&pg.dataset.k==='help') repage('help') }
+    }).catch(function(){}).then(function(){aiStP=0});
+  }
+  function aiProbeTag(){setTimeout(aiProbe,0); return ''}
+  var AI_SCR={operations:'#bnOps',marche:'#bnMk',suivi:'#bnTrack'}, AI_PG={caisse:'cash',fournisseurs:'sups',clients:'clis',stock:'stock',campagnes:'camps',corbeille:'trash',aide:'help',confidentialite:'privacy'};
+  function aiWhere(){ if(!pg.hidden&&pg.dataset.k&&pg.dataset.k!=='ai') return pg.dataset.k==='mk'?'marche':pg.dataset.k; if(!setEl.hidden) return 'reglages'; return app.view==='op'?'op':'accueil' }
+  function aiGate(){ if(TELDEMO) return ''; if(!syReady()) return t('sy_missing'); if(!app.acct.at) return t('ai_login'); if(navigator.onLine===false) return t('bl_online_need'); return '' }
+  function aiNorm(x){return deacc(String(x||'')).replace(/[^a-z0-9]+/g,' ').trim()}
+  function aiOp(){return (app.view==='op'&&state)?state:null}
+  function aiDesc(a){
+    var x=a.input||{},n=a.name;
+    if(n==='ouvrir_ecran') return {t:t('ai_a_open')+' : '+t('ai_s_'+x.ecran)};
+    if(n==='creer_operation') return {t:t('ai_a_op')+(x.titre?' « '+x.titre+' »':''),d:['acheteur','lieu','camion','chauffeur'].filter(function(k){return x[k]}).map(function(k){return t('ai_f_'+k)+' : '+x[k]}).join(' · ')};
+    if(n==='ajouter_pesees'){
+      var o=aiOp(),p=(x.poids||[]),tot=sum(p),ex=o&&o.lots.some(function(l){return aiNorm(l.name)===aiNorm(x.fournisseur)});
+      return {t:t('ai_a_w').replace('%n',p.length).replace('%k',fmt(tot)).replace('%f',x.fournisseur)+(o&&!ex?' ('+t('ai_new_lot')+')':''),
+        d:t('ai_a_wd').replace('%p',p.map(fmt).join(' + ')).replace('%o',o?opLabel(o):'—'),
+        blocked:!o?t('ai_need_op'):(o.locked?t('bl_locked_toast'):'')};
+    }
+    if(n==='chercher_marche') return {t:t('ai_a_find').replace('%s',x.texte)};
+    if(n==='preparer_annonce') return {t:t('ai_a_ad').replace('%s',t(x.type==='demande'?'ai_demand':'ai_offer')+' · '+mkProdName(x.produit)+(x.quantite_kg?' · '+fmt(x.quantite_kg)+' kg':'')+(x.prix_fcfa_kg?' · '+fmt(x.prix_fcfa_kg)+' FCFA/kg':'')),d:t('ai_ad_rev')};
+    return {t:n};
+  }
+  function aiMsgHTML(m,i){
+    if(m.r==='u') return '<div class="mk-bub me"><p>'+esc(m.t)+'</p></div>';
+    var h='<div class="mk-bub"><p>'+esc(m.t||'')+'</p>'+(m.t&&mkSpeakOK()?'<button class="link" type="button" data-x="aisay" data-i="'+i+'">'+esc(t('ai_say'))+'</button>':'')+'</div>';
+    (m.acts||[]).forEach(function(a,j){
+      var d=aiDesc(a);
+      h+='<div class="ai-act"><b>'+esc(d.t)+'</b>'+(d.d?'<p class="ob-hint">'+esc(d.d)+'</p>':'')+
+        (a.st?'<p class="ob-note">'+esc(t(a.st==='ok'?'ai_done':'ai_no'))+'</p>'
+          :d.blocked?'<p class="ob-err">'+esc(d.blocked)+'</p>'
+          :'<div class="act-row"><button class="btn primary" type="button" data-x="aido" data-i="'+i+'" data-j="'+j+'">'+esc(t('ai_do'))+'</button><button class="btn" type="button" data-x="aino" data-i="'+i+'" data-j="'+j+'">'+esc(t('ai_dont'))+'</button></div>')+'</div>';
+    });
+    return h;
+  }
+  function aiHTML(){
+    var g=aiGate();
+    return '<div class="sheet-in">'+pageHead(t('ai_title'))+'<section class="sbox"><p class="ob-hint">'+esc(t('ai_intro'))+'</p>'+(g?'<p class="ob-err">'+esc(g)+'</p>':'')+'</section>'+
+      '<section class="sbox"><div class="mk-thread ai-thread" id="aiList">'+AI.msgs.map(aiMsgHTML).join('')+(AI.busy?'<p class="ai-wait">'+esc(t('ai_wait'))+'</p>':'')+'</div>'+
+      '<div class="ai-in"><textarea class="txt-in" id="aiQ" rows="2" maxlength="600" placeholder="'+esc(t('ai_ph'))+'"></textarea>'+
+      (mkMicOK()?'<button class="icon-btn mk-mic" type="button" data-x="aimic" aria-label="'+esc(t('vc_title'))+'">'+mkSvg(MK_IC.mic,20)+'</button>':'')+
+      '<button class="btn primary" type="button" data-x="aisend"'+(AI.busy?' disabled':'')+'>'+esc(t('ai_send'))+'</button></div>'+
+      (AI.left!=null?'<p class="ob-hint">'+esc(t('ai_left').replace('%s',AI.left))+'</p>':'')+
+      (AI.msgs.length?'<button class="link" type="button" data-x="aiclear">'+esc(t('ai_clear'))+'</button>':'')+'</section></div>';
+  }
+  PAGES.ai=aiHTML;
+  function aiRender(){
+    if(pg.hidden||pg.dataset.k!=='ai') return;
+    var q=$('#aiQ',pg),v=q?q.value:''; pg.innerHTML=aiHTML(); q=$('#aiQ',pg); if(q) q.value=v;
+    var L=$('#aiList',pg); if(L) L.scrollTop=L.scrollHeight; pg.scrollTop=pg.scrollHeight;
+  }
+  function aiOpen(q){AI.from=aiWhere(); openPage('ai'); var el=$('#aiQ',pg); if(el&&q) el.value=q; aiRender()}
+  function aiErrMsg(e){var c=String(e&&e.message||''); if(e&&e.st===401) return t('ai_login'); if(c==='limite') return t('ai_limit'); if(c==='plafond') return t('ai_busy'); if(c==='assistant_off') return t('ai_off'); if(/connect|ac_need|log in/i.test(c)) return t('ai_login'); return t('ai_err')}
+  function aiDemoReply(){return {r:'a',t:t('ai_demo'),acts:[{name:'ouvrir_ecran',input:{ecran:'marche'},st:''}]}}
+  function aiSend(){
+    var el=$('#aiQ',pg),q=String(el&&el.value||'').trim().slice(0,600); if(!q||AI.busy) return;
+    var g=aiGate(); if(g){toast(g); return}
+    var hist=AI.msgs.slice(-6).map(function(m){return {r:m.r,t:String(m.t||'')}});
+    AI.msgs.push({r:'u',t:q}); AI.busy=true; el.value=''; aiRender();
+    if(TELDEMO){setTimeout(function(){AI.busy=false; AI.msgs.push(aiDemoReply()); aiRender()},500); return}
+    ensureTok().then(function(tok){
+      return fetch(sbBase()+'/functions/v1/assistant/ask',{method:'POST',headers:sbHead(tok),body:JSON.stringify({q:q,lang:lang==='en'?'en':'fr',screen:AI.from||aiWhere(),hist:hist})})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){ if(!r.ok){var er=new Error(j&&j.error||('HTTP '+r.status)); er.st=r.status; throw er} return j })});
+    }).then(function(j){
+      AI.busy=false; if(typeof j.left==='number') AI.left=j.left;
+      AI.msgs.push({r:'a',t:String(j.text||''),acts:(Array.isArray(j.actions)?j.actions:[]).slice(0,3).map(function(a){return {name:String(a.name||''),input:a.input||{},st:''}})});
+      aiRender();
+    },function(e){
+      AI.busy=false; AI.msgs.pop(); aiRender(); var q2=$('#aiQ',pg); if(q2&&!q2.value) q2.value=q; toast(aiErrMsg(e));
+    });
+  }
+  function aiFind(o,name){var k=aiNorm(name); return o.lots.filter(function(l){return aiNorm(l.name)===k})[0]}
+  function aiMk(then){ $('#bnMk')&&$('#bnMk').click(); setTimeout(function(){ if(!pg.hidden&&pg.dataset.k==='mk'){then(); repage('mk')} },350) }
+  /* exécute une action proposée, après le « Faire » de la personne ; rien d'autre que ces cinq-là, jamais d'argent */
+  function aiDo(a){
+    var x=a.input||{},n=a.name;
+    if(n==='ouvrir_ecran'){
+      var e=x.ecran; closePage();
+      if(AI_SCR[e]){var bt=$(AI_SCR[e]); if(bt) bt.click()}
+      else if(AI_PG[e]&&PAGES[AI_PG[e]]) openPage(AI_PG[e]);
+      else if(e==='reglages') openSettings();
+      else if(e==='compte'){openSettings(); setPage='sync'; refreshSettings(); setTimeout(function(){var ab=$('#acctBox'); if(ab) ab.scrollIntoView({block:'start'})},60)}
+      else if(e==='credits') openBill();
+      else if(e==='marche_publier') aiMk(function(){MKS.form=mkNewForm(); mkGo('pub')});
+      return true;
+    }
+    if(n==='creer_operation'){
+      /* même chemin que le bouton « Nouvelle opération » (produit demandé, crédits, rôle) ; les champs sont remplis dès qu'elle existe */
+      var ids=app.ops.map(function(o){return o.id}),tries=0,F={titre:'title',acheteur:'buyer',lieu:'place',camion:'truck',chauffeur:'driver'};
+      var fill=function(){
+        var o=app.ops.filter(function(z){return ids.indexOf(z.id)<0})[0];
+        if(!o){ if(++tries<240) setTimeout(fill,250); return }
+        Object.keys(F).forEach(function(k){ if(x[k]) o[F[k]]=String(x[k]).slice(0,80) });
+        a.st='ok'; save(); if(state===o&&app.view==='op') render(); toast(t('ai_op_ok'));
+      };
+      closePage(); newOp(); fill(); return 'later';
+    }
+    if(n==='ajouter_pesees'){
+      var o=aiOp(); if(!o){toast(t('ai_need_op')); return false} if(o.locked){toast(t('bl_locked_toast')); return false}
+      var p=(x.poids||[]).filter(function(v){return typeof v==='number'&&isFinite(v)&&v>0&&v<=100000}).slice(0,50); if(!p.length) return false;
+      var l=aiFind(o,x.fournisseur);
+      if(!l){ var last=o.lots[o.lots.length-1]; if(last&&!last.name&&!lotNums(last).length) l=last; else {l=newLot(); o.lots.push(l)} l.name=String(x.fournisseur).slice(0,60) }
+      p.forEach(function(v){addWeight(l,v)});
+      o.updated=Date.now(); save(); closePage(); render(); toast(t('ai_w_ok')); return true;
+    }
+    if(n==='chercher_marche'){closePage(); aiMk(function(){MKS.f.q=String(x.texte).slice(0,60); if(MKS.v!=='list') mkGo('list')}); return true}
+    if(n==='preparer_annonce'){
+      closePage();
+      aiMk(function(){var F=mkNewForm(); F.kind=x.type==='demande'?'demand':'offer'; F.prod=x.produit; if(x.quantite_kg) F.qty=String(x.quantite_kg); if(x.prix_fcfa_kg) F.price=String(x.prix_fcfa_kg); MKS.form=F; mkGo('pub')});
+      return true;
+    }
+    return false;
+  }
+  pg.addEventListener('click',function(e){
+    var b=e.target.closest('[data-x]'); if(!b) return; var k=b.dataset.x;
+    if(k==='ai') aiOpen();
+    else if(k==='aisend') aiSend();
+    else if(k==='aimic') mkDictate('aiQ',b);
+    else if(k==='aisay'){var m=AI.msgs[+b.dataset.i]; if(m) mkSpeak(m.t)}
+    else if(k==='aiclear'){AI.msgs=[]; aiRender()}
+    else if(k==='aido'||k==='aino'){
+      var mm=AI.msgs[+b.dataset.i],a=mm&&mm.acts&&mm.acts[+b.dataset.j]; if(!a||a.st) return;
+      if(k==='aino'){a.st='no'; aiRender(); return}
+      var r=aiDo(a); if(r===true) a.st='ok'; else if(!r) aiRender();
+    }
+    else if(k==='aiask'){var q=($('#hq',pg)||{}).value||''; aiOpen(q)}
+  });
+  pg.addEventListener('keydown',function(e){ if(e.target.id==='aiQ'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault(); aiSend()} });
+  /* points d'entrée : Réglages (en tête des liens du bas) et page d'aide */
+  SBOT.unshift(['ai','ai_title','chat']);
+  PAGES.help=function(){
+    aiProbeTag(); if(!aiOn()) return helpHTML();
+    return helpHTML().replace('<section class="sbox">','<section class="sbox"><h3 class="sec">'+esc(t('ai_title'))+'</h3><p class="ob-hint">'+esc(t('ai_entry'))+'</p><button class="btn primary" type="button" data-x="ai">'+esc(t('ai_open'))+'</button></section><section class="sbox">');
+  };
+  var runSearch0=runSearch;
+  runSearch=function(){ runSearch0(); var res=$('#hres',pg),q=(($('#hq',pg)||{}).value||'').trim(); if(res&&q&&aiOn()) res.insertAdjacentHTML('beforeend','<button class="btn" type="button" data-x="aiask">'+esc(t('ai_open'))+'</button>') };
+
+  /* ---- assistant de l'équipe du Marché ---- */
+  var MKAI={};
+  function mkAiBox(kind,id){
+    aiProbeTag(); if(!aiOn()) return '';
+    var x=MKAI[kind+':'+id]||{},L=x.r?({ok:['ok','Rien d\'anormal'],a_verifier:['warn','À vérifier'],suspect:['warn','Suspect']}[x.r.niveau]||['info',x.r.niveau]):null;
+    return '<div class="mk-ai">'+(x.r?'<div class="sbox mk-ai-r"><span class="pill '+L[0]+'">Assistant : '+esc(L[1])+'</span>'+(x.r.raisons||[]).map(function(s){return '<p class="ob-hint">• '+esc(s)+'</p>'}).join('')+
+        (x.r.conseil?'<p class="ob-note">'+esc(x.r.conseil)+'</p>':'')+'<p class="mk-l3">Avis automatique : c\'est l\'équipe qui décide.</p></div>'
+      :'<button class="btn" type="button" data-mk="aiavis" data-k="'+kind+'" data-id="'+esc(id)+'"'+(x.busy?' disabled':'')+'>'+(x.busy?'Analyse en cours…':'Avis de l\'assistant')+'</button>')+
+      (x.err?'<p class="ob-err">'+esc(x.err)+'</p>':'')+'</div>';
+  }
+  function mkAiItem(kind,id){
+    var day=function(ms){return ms?new Date(ms).toISOString().slice(0,10):''};
+    if(kind==='ad'){
+      var a=mkAd(id); if(!a) return null; var u=(a.by==='me'?MKD.me:mkUser(a.by))||{},pi=mkPriceInfo(a.prod,a.price||0);
+      return {item:{type:a.kind==='demand'?'demande':'offre',produit:mkProdName(a.prod),quantite_kg:a.qty,prix_fcfa_kg:a.price||null,zone:mkZone(a),disponible:day(a.avail),notes:a.notes||'',publiee:day(a.created),
+          prix_habituel:pi.lo?{min:pi.lo,max:pi.hi}:null,
+          membre:{nom:u.name||'',categorie:(u.kinds||[]).map(mkKindName).join(', '),verifie:!!u.verified,membre_depuis:day(u.created),zone:u.commune?mkZone(u):''}},
+        photos:(a.ph||[]).filter(function(p){return MKC&&String(p).indexOf(MKC.url+'/storage/v1/object/public/mk-photos/')===0}).slice(0,3)};
+    }
+    var m=id==='me'?MKD.me:mkUser(id); if(!m) return null;
+    return {item:{nom:m.name||'',categorie:(m.kinds||[]).map(mkKindName).join(', '),zone:m.commune?mkZone(m):'',produits:(m.prods||[]).map(mkProdName).join(', '),presentation:m.bio||'',membre_depuis:day(m.created)},photos:[]};
+  }
+  function mkAiAvis(kind,id){
+    var key=kind+':'+id; if((MKAI[key]||{}).busy) return;
+    var P=mkAiItem(kind,id); if(!P){toast(MK_ERR.notfound); return}
+    MKAI[key]={busy:true}; repage('mk');
+    var done=function(o){MKAI[key]=o; if(!pg.hidden&&pg.dataset.k==='mk') repage('mk')};
+    if(MK_DEMO){setTimeout(function(){done({r:{niveau:'a_verifier',raisons:['Essai : avis d\'exemple, aucun service n\'est appelé.'],conseil:'Dans l\'appli, l\'assistant lit le texte et les photos de l\'annonce (jamais les pièces d\'identité).'}})},500); return}
+    if(!syReady()||!MKR.sess){done({err:'Assistant indisponible : connexion au serveur manquante.'}); return}
+    (MKR.sess.expires_at-60<Date.now()/1000?mkRefresh():Promise.resolve()).then(function(){
+      return fetch(sbBase()+'/functions/v1/assistant/avis',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+MKR.sess.access_token},body:JSON.stringify({kind:kind,item:P.item,photos:P.photos})});
+    }).then(function(r){return r.json().catch(function(){return {}}).then(function(j){ if(!r.ok) throw new Error(j&&j.error||('http_'+r.status)); return j })})
+    .then(function(j){done({r:{niveau:j.niveau,raisons:j.raisons||[],conseil:j.conseil||''}})},function(e){
+      var c=String(e&&e.message||'');
+      done({err:c==='assistant_off'?'L\'assistant n\'est pas encore ouvert (clé du service d\'IA à poser).':/equipe/.test(c)?'Réservé à l\'équipe du Marché.':c==='limite'||c==='plafond'?'Limite du jour atteinte pour l\'assistant.':'Assistant indisponible pour le moment. Réessayez.'});
+    });
+  }
+
   var NV_CATS=[['acct','cat_acct',['profile','security','sync','bill','roles']],['disp','cat_disp',['lang','start','fonts','colors','datefmt','cur','awake','nav']],['inp','cat_inp',['voice']],['data','cat_data',['data','stats']],['dev','cat_dev',['journal','dash']]];
   var settingsHTML0=settingsHTML;
   settingsHTML=function(){
@@ -10051,7 +10857,7 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
       return grp(c[0],t(c[1]),rows);
     }).join('');
     h+=grp('oth',t('cat_oth'),SMENU.filter(function(m){return !used[m[0]]}));
-    return h+'<div class="mgroup">'+SBOT.map(function(m){return mrow(m[0],t(m[1]),m[2],'data-x')}).join('')+'</div>'+
+    return h+'<div class="mgroup">'+SBOT.filter(function(m){return m[0]!=='ai'||aiOn()}).map(function(m){return mrow(m[0],t(m[1]),m[2],'data-x')}).join('')+aiProbeTag()+'</div>'+
       '<p class="hello" style="text-align:center">Faysal Interconnex · '+esc(t('h_ver'))+' '+VERSION+'</p>';
   };
   setBody.addEventListener('click',function(e){

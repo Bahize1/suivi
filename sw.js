@@ -1,5 +1,5 @@
 /* Faysal Interconnex : fonctionne sans connexion une fois ouverte une première fois. */
-const VERSION = 'faysal-interconnex-5.0.0.5';
+const VERSION = 'faysal-interconnex-5.0.0.6';
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./favicon.svg", "./sentinel.config.js", "./sentinel.js"];
 
 self.addEventListener('install', e => {
@@ -19,13 +19,18 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   // Page : réseau d'abord pour recevoir les mises à jour, copie locale hors connexion.
+  // Seule la page de l'application (./ ou index.html), reçue sans erreur, remplace la copie locale :
+  // ouvrir offres.html, la politique de confidentialité ou une page introuvable ne l'écrase plus.
   if (req.mode === 'navigate') {
+    const isApp = url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname);
     e.respondWith(
       fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(VERSION).then(c => c.put('./index.html', copy));
+        if (isApp && res && res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(VERSION).then(c => c.put('./index.html', copy));
+        }
         return res;
-      }).catch(() => caches.match('./index.html'))
+      }).catch(() => caches.match(isApp ? './index.html' : req).then(hit => hit || caches.match('./index.html')))
     );
     return;
   }
