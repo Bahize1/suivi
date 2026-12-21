@@ -1420,6 +1420,26 @@ button.mk-ctwho{cursor:pointer}
 .mk-tag .mk-conv{display:block;font-weight:400;font-size:.82em;opacity:.75}
 .pc-sugl{display:block;margin:4px 0 6px;opacity:.75}
 .pc-sug{margin-bottom:10px}
+
+/* 5.0.2 : équipe de l'opération, transitaires, peseurs, dépenses après le chargement (icônes Lucide, licence ISC) */
+[data-ic="usercheck"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 21a8 8 0 0 1 13.29-6'/%3E%3Ccircle cx='10' cy='8' r='5'/%3E%3Cpath d='m16 19 2 2 4-4'/%3E%3C/svg%3E")}
+[data-ic="truck"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2'/%3E%3Cpath d='M15 18H9'/%3E%3Cpath d='M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14'/%3E%3Ccircle cx='17' cy='18' r='2'/%3E%3Ccircle cx='7' cy='18' r='2'/%3E%3C/svg%3E")}
+[data-ic="weight"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='3'/%3E%3Cpath d='M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.93-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z'/%3E%3C/svg%3E")}
+.fin-list{border-top:1px solid var(--line);padding-top:6px}
+.fin-list .fin-tot{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-weight:800}
+
+/* 5.0.2 : visite guidée (bulles sur les vrais boutons ; sous l'écran de verrouillage, au-dessus du reste) */
+.tour{position:fixed;inset:0;z-index:98}
+.tour-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax rgba(8,16,40,.68);outline:2px solid var(--accent);outline-offset:2px;pointer-events:none;transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+.tour-hole.mid{left:50%;top:50%;width:0;height:0;outline:0}
+.tour-bub{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));margin:0 auto;max-width:440px;box-sizing:border-box;background:var(--paper);color:var(--ink);border-radius:16px;padding:14px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.tour-bub.mid{top:50%;transform:translateY(-50%)}
+.tour-n{margin:0 0 2px;font:700 12px var(--f-body);color:var(--muted)}
+.tour-bub h3{margin:0 0 6px;font:800 18px var(--f-display);line-height:1.25}
+.tour-d{margin:0 0 12px;line-height:1.45}
+.tour-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tour-act .sp{flex:1}
+@media (prefers-reduced-motion:reduce){.tour-hole{transition:none}}
 </style>
 <meta name="google-site-verification" content="-xF9Lk29EVjgxUsVA2YeN4IDR39rYt3ZjMbobuorQUE" />
 <title>Faysal Interconnex – carnet de pesée et feuille de chargement</title>
@@ -1603,7 +1623,7 @@ button.mk-ctwho{cursor:pointer}
 
 <script>
 (function(){try{
-var VER='v5.0.1.0',Q={},sent=0,boxed=false,last=null;
+var VER='v5.0.2.0',Q={},sent=0,boxed=false,last=null;
 function h53(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
 function off(){try{return localStorage.getItem('fcn_nolog')==='1'}catch(e){return false}}
 function plat(){try{return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?'android':'web'}catch(e){return 'web'}}
@@ -2855,7 +2875,7 @@ window.__fcnReport=report;
 
     /* ---------- Extras : exports, corbeille, aide, à propos, démarrage ---------- */
   var DEV={name:'Bah Amadou Faïçal',phone:'0160771445',intl:'2290160771445'};
-  var VERSION='v5.0.1.0';
+  var VERSION='v5.0.2.0';
   var DEVPHOTO='data:image/jpeg;base64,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';
   Object.assign(TX,{
     pdf:["PDF","PDF"],
@@ -3392,7 +3412,7 @@ window.__fcnReport=report;
   function swHTML(k,label,on,dis){return '<div class="srow"><span>'+esc(label)+'</span><button type="button" class="sw" role="switch" data-sw="'+k+'" aria-checked="'+(!!on)+'"'+(dis?' disabled':'')+'></button></div>'}
 
   /* --- Politique de confidentialité --- */
-  var PRIV={"fr": {"title": "Politique de confidentialité", "upd": "Dernière mise à jour : 21 décembre 2026", "s": [["Qui est responsable", "Faysal Interconnex est éditée par Faysal CalcNote (RCCM RB/ABY/26 A 39576), représentée par Bah Amadou Faïçal, à Glazoué (Bénin). Pour toute question sur vos données : WhatsApp ou téléphone au +229 01 60 77 14 45."], ["En bref", "Sans compte, vos données de travail restent sur votre téléphone. Avec un compte, une copie est gardée sur le serveur de l'éditeur pour que vous la retrouviez sur un autre téléphone. Ce que vous partagez (invitation d'un peseur, lien de suivi, relevé, annonce du Marché, message du Marché) est vu par les personnes à qui vous le donnez ou par les membres du Marché. Pas de publicité, pas d'outil de mesure d'audience, pas de vente de données."], ["Sur votre téléphone", "Vos opérations de pesée (poids, lots, fournisseurs, prix, acheteur, camion, chauffeur, peseur), la caisse, le carnet des fournisseurs et des clients, les campagnes, vos réglages, votre nom, votre numéro, votre photo de profil et l'empreinte de votre code de verrouillage. Elles y restent jusqu'à ce que vous les supprimiez ou que vous désinstalliez l'application. Si la sauvegarde automatique d'Android est activée, Google peut en garder une copie dans votre compte Google."], ["Compte et copie en ligne (facultatifs)", "Pour créer un compte, vous donnez votre numéro de téléphone (ou une adresse e-mail) et un mot de passe ; un code de vérification vous est envoyé par WhatsApp ou par SMS. Le mot de passe est gardé sous forme d'empreinte chiffrée, que l'éditeur ne peut pas lire. Une fois connecté, l'application envoie une copie de vos opérations, de la caisse, du carnet, des campagnes, de votre profil (nom, numéro, photo) et de vos réglages, pour les sauvegarder et les retrouver ailleurs. Si vous saisissez des informations sur d'autres personnes (chauffeur, peseur, fournisseurs, clients), prévenez-les."], ["Ce que vous partagez", "Peseur invité : il voit le titre de l'opération, le lieu, le camion, l'acheteur et le nom des lots ; ses pesées vous reviennent avec son nom. Lien de suivi : toute personne qui a le lien voit l'opération partagée (poids, fournisseurs, prix et montants, noms et numéros du chauffeur et du peseur, positions). Relevé publié (point, fournisseur, client) : toute personne qui a le code voit le relevé. Vous pouvez retirer une invitation, un lien ou un relevé à tout moment."], ["Position", "Les boutons « Position avant le départ » et « Position après le départ » lisent la position une seule fois et l'enregistrent dans l'opération. En mode chauffeur, tant que le suivi est actif, que l'application est ouverte et que l'écran est allumé, la position du téléphone (latitude, longitude, précision, vitesse) est envoyée régulièrement au serveur ; elle est vue par les personnes qui ont le lien de suivi. L'application ne lit jamais votre position en arrière-plan."], ["Marché", "Le Marché utilise le même compte que les opérations : pour y entrer, vous créez en plus un profil du Marché. Vos opérations, la caisse et le carnet ne sont jamais montrés au Marché. L'éditeur y traite votre profil (nom affiché, photo si vous en mettez une, catégorie, département, commune, quartier si vous le donnez, produits, réponses propres à votre catégorie, numéro WhatsApp, badge « vérifié »), vos annonces (offre ou demande, produit, quantité, prix indicatif, lieu, disponibilité, notes, jusqu'à 3 photos), ainsi que les signalements, les blocages, les conditions acceptées et un journal des contacts affichés, pour lutter contre les abus. Les membres voient les profils et les annonces, pas les numéros ; un membre vérifié voit un numéro en touchant « Voir le contact », et chaque affichage est enregistré. Pour être vérifié, vous envoyez une photo de votre visage et une photo de votre pièce d'identité : elles sont gardées dans un espace privé, vues seulement par l'équipe, puis effacées après sa décision ou si vous annulez la demande."], ["Messages du Marché", "Les membres du Marché peuvent s'écrire dans l'application : messages écrits, messages vocaux d'une minute au plus et photos (3 par message). L'éditeur garde sur son serveur ces messages, vocaux et photos, leur date, la conversation et l'annonce dont il est question, la date de lecture (pour afficher « Vu ») et le moment de votre dernière visite au Marché (pour afficher « En ligne », « Vu récemment » ou « Vu cette semaine » : l'heure exacte n'est jamais montrée). Seules les deux personnes de la conversation la lisent. Les numéros de téléphone écrits dans un message sont masqués. L'équipe du Marché ne lit une conversation que si l'une des deux personnes la signale, et chaque lecture est inscrite dans un journal ; l'équipe peut aussi vous écrire sous le nom « Équipe Faysal Interconnex ». Rien n'est gardé dans le téléphone : les messages sont relus sur le serveur quand le Marché est ouvert. Vous pouvez supprimer vos propres messages. Bloquer une personne arrête les messages dans les deux sens et lui cache votre présence. La photo de profil est vue par les membres ; l'équipe peut la retirer si elle ne respecte pas les règles du Marché."], ["Paiements", "Les achats (crédits de pesée, abonnement « recommandations » du Marché) se paient sur la page de SebPay, prestataire de paiement au Bénin. L'éditeur ne voit jamais votre numéro Mobile Money ni votre carte : il reçoit l'état du paiement, son montant et sa référence. Si votre compte a une adresse e-mail, elle peut être transmise à SebPay pour le reçu."], ["Surveillance technique", "Pour corriger les pannes, l'application peut envoyer à l'éditeur des signaux de bon fonctionnement (démarrage, erreur réduite à une empreinte, connexion perdue ou retrouvée, avec la version, la plateforme et un identifiant d'installation tiré au hasard) et, en cas de panne, un rapport (message d'erreur, trace technique, version, type de téléphone et de navigateur, écran ouvert). Ils ne sont pas faits pour contenir vos pesées, noms, numéros ou positions, mais le texte d'une erreur peut, rarement, en contenir un fragment. Ils sont gardés 90 jours au plus. Vous pouvez les refuser dans Paramètres > Mon compte > Sécurité (« Envoyer les rapports de panne »)."], ["Autres services utilisés", "Supabase héberge les comptes et les données en ligne (serveurs en Irlande, Union européenne). SebPay traite les paiements. Meta (WhatsApp) et Plivo (SMS) envoient les codes de vérification : ils reçoivent votre numéro et le code. Anthropic (Claude) fait fonctionner l'assistant, si vous l'utilisez : il reçoit votre question, le nom de l'écran ouvert et les derniers échanges de la conversation, rien d'autre ; pour l'équipe du Marché, il peut lire une annonce ou un profil en attente (texte et photos de l'annonce, jamais les pièces d'identité). Google distribue l'application (Google Play), fait la sauvegarde Android si vous l'avez activée, assure la dictée et la lecture à voix haute de votre téléphone et fournit les polices de la version web. GitHub Pages héberge le site. open.er-api.com et jsDelivr donnent les taux de change. OpenStreetMap affiche la carte du suivi. WhatsApp transmet les messages que vous choisissez d'envoyer. Ces services voient au moins votre adresse IP. Vos données sont donc traitées hors du Bénin."], ["Autorisations Android", "Position : boutons de position du véhicule et suivi du chauffeur. Micro : dictée, traitée par le service vocal du téléphone, et messages vocaux du Marché, enregistrés seulement quand vous touchez le micro d'une conversation. Notifications : rappels créés sur le téléphone. Empreinte digitale ou visage : gérés par Android ; l'application reçoit seulement « reconnu » ou « refusé ». Photos : vous choisissez vous-même la photo de profil, d'annonce ou de message ; l'application ne parcourt pas votre galerie. Vous pouvez refuser chaque autorisation : seule la fonction concernée s'arrête."], ["Durée de conservation", "Sur le téléphone : jusqu'à suppression ou désinstallation. Compte et copie en ligne : jusqu'à la suppression du compte. Annonces du Marché : 30 jours, sauf renouvellement. Messages écrits du Marché : 12 mois après le dernier échange de la conversation. Vocaux et photos des messages : 90 jours. Si vous quittez le Marché ou supprimez votre compte, votre profil du Marché, votre photo, vos annonces, vos vocaux et vos photos sont effacés ; le texte de vos messages reste lisible par la personne à qui vous avez écrit, sous « Ancien membre », jusqu'à 12 mois après le dernier échange (supprimez d'abord vos messages si vous ne le souhaitez pas). Photos de vérification : jusqu'à la décision de l'équipe. Signaux et rapports techniques : 90 jours au plus. Journal des codes de vérification envoyés (empreinte du numéro, canal, date) : 30 jours. Assistant : ni les questions ni les réponses ne sont gardées par l'éditeur, seulement le nombre de questions par jour (30 jours). Les copies de sécurité de l'hébergeur peuvent garder un compte supprimé pendant une courte durée. Les signalements, le journal des contacts et le journal des lectures de conversations par l'équipe peuvent être gardés plus longtemps, contre la fraude et les abus."], ["Vos droits", "Vous pouvez accéder à vos données, les corriger, les supprimer, vous opposer à leur traitement et retirer votre consentement. Dans l'application : modifiez ou supprimez vos données, exportez une sauvegarde, supprimez votre compte (Paramètres > Mon compte > Compte et partage en direct ; pour le Marché seulement, « Quitter le Marché » en bas de votre profil du Marché). Sans l'application : envoyez « Supprimer mon compte Faysal Interconnex » avec le numéro ou l'adresse e-mail du compte, par WhatsApp au +229 01 60 77 14 45 ; l'éditeur vérifie que la demande vient de vous, puis efface le compte et ses données en ligne. Vous pouvez aussi saisir l'Autorité de protection des données personnelles du Bénin (APDP, apdp.bj)."], ["Sécurité", "Les échanges avec le serveur sont chiffrés (HTTPS). Le mot de passe du compte et le code de verrouillage sont gardés sous forme d'empreinte. Les règles d'accès de la base limitent chaque compte à ses propres données. L'application ne contient aucune clé secrète. Aucun système n'est infaillible : gardez votre mot de passe secret et activez le verrouillage de l'application."], ["Mineurs", "Faysal Interconnex est une application professionnelle réservée aux personnes majeures (18 ans et plus)."], ["Changements", "Cette politique peut changer ; la date en haut de la page indique la dernière mise à jour."]]}, "en": {"title": "Privacy policy", "upd": "Last updated: 21 December 2026", "s": [["Who is responsible", "Faysal Interconnex is published by Faysal CalcNote (RCCM RB/ABY/26 A 39576), represented by Bah Amadou Faïçal, in Glazoué (Benin). For any question about your data: WhatsApp or phone +229 01 60 77 14 45."], ["In short", "Without an account, your work data stays on your phone. With an account, a copy is kept on the publisher's server so that you can find it on another phone. What you share (a weigher invitation, a tracking link, a statement, a Market ad, a Market message) is seen by the people you give it to or by Market members. No advertising, no audience analytics, no sale of data."], ["On your phone", "Your weighing operations (weights, lots, suppliers, prices, buyer, truck, driver, weigher), cash book, supplier and client book, campaigns, settings, your name, number, profile photo and the fingerprint of your lock code. They stay there until you delete them or uninstall the app. If Android automatic backup is on, Google may keep a copy in your Google account."], ["Account and online copy (optional)", "To create an account you give your phone number (or an email address) and a password; a verification code is sent to you by WhatsApp or SMS. The password is stored as an encrypted fingerprint that the publisher cannot read. Once you are logged in, the app sends a copy of your operations, cash book, supplier book, campaigns, profile (name, number, photo) and settings, to back them up and find them elsewhere. If you enter information about other people (driver, weigher, suppliers, clients), let them know."], ["What you share", "Invited weigher: sees the operation title, place, truck, buyer and lot names; their weighings come back to you with their name. Tracking link: anyone with the link sees the shared operation (weights, suppliers, prices and amounts, driver and weigher names and numbers, positions). Published statement (point, supplier, client): anyone with the code sees the statement. You can withdraw an invitation, a link or a statement at any time."], ["Location", "The “Position before departure” and “Position after departure” buttons read the position once and store it in the operation. In driver mode, while tracking is on, the app is open and the screen is on, the phone's position (latitude, longitude, accuracy, speed) is sent to the server regularly; people who have the tracking link can see it. The app never reads your location in the background."], ["Market", "The Market uses the same account as your operations: to enter it, you also create a Market profile. Your operations, cash book and supplier book are never shown on the Market. The publisher processes your profile (display name, photo if you add one, category, department, commune, neighbourhood if you give it, products, answers specific to your category, WhatsApp number, “verified” badge), your ads (offer or request, product, quantity, indicative price, place, availability, notes, up to 3 photos), and reports, blocks, accepted terms and a log of contacts shown, to fight abuse. Members see profiles and ads, not phone numbers; a verified member sees a number by tapping “Voir le contact” (See contact), and each display is logged. To be verified, you send a photo of your face and a photo of your ID document: they are kept in a private area, seen only by the team, then erased after its decision or if you cancel the request."], ["Market messages", "Market members can write to each other in the app: text messages, voice messages of one minute at most and photos (3 per message). The publisher keeps these messages, voice messages and photos on its server, with their date, the conversation and the ad concerned, the time they were read (to show “Vu”, seen) and the time of your last visit to the Market (to show “online”, “seen recently” or “seen this week”: the exact time is never shown). Only the two people in the conversation read it. Phone numbers written in a message are masked. The Market team reads a conversation only if one of the two people reports it, and each reading is written in a log; the team may also write to you as “Équipe Faysal Interconnex”. Nothing is kept on the phone: messages are read again from the server when the Market is open. You can delete your own messages. Blocking someone stops messages both ways and hides your presence from them. Your profile photo is seen by members; the team may remove it if it breaks the Market rules."], ["Payments", "Purchases (weighing credits, the Market “recommendations” subscription) are paid on the page of SebPay, a payment provider in Benin. The publisher never sees your Mobile Money number or card: it receives the payment status, amount and reference. If your account has an email address, it may be passed to SebPay for the receipt."], ["Technical monitoring", "To fix failures, the app may send the publisher health signals (start, error reduced to a fingerprint, connection lost or restored, with the version, platform and a random installation identifier) and, when something fails, a report (error message, technical trace, version, phone and browser type, open screen). They are not designed to contain your weighings, names, numbers or positions, but an error text may rarely contain a fragment of them. They are kept for 90 days at most. You can refuse them in Settings > My account > Security (“Send crash reports”)."], ["Other services used", "Supabase hosts accounts and online data (servers in Ireland, European Union). SebPay processes payments. Meta (WhatsApp) and Plivo (SMS) send the verification codes: they receive your number and the code. Anthropic (Claude) runs the assistant, if you use it: it receives your question, the name of the open screen and the latest messages of the conversation, nothing else; for the Market team, it may read a pending ad or profile (ad text and photos, never ID documents). Google distributes the app (Google Play), runs Android backup if you turned it on, provides your phone's dictation and read-aloud and serves the web version's fonts. GitHub Pages hosts the website. open.er-api.com and jsDelivr provide exchange rates. OpenStreetMap displays the tracking map. WhatsApp carries the messages you choose to send. These services see at least your IP address. Your data is therefore processed outside Benin."], ["Android permissions", "Location: the vehicle position buttons and driver tracking. Microphone: dictation, processed by the phone's voice service, and Market voice messages, recorded only when you tap the microphone in a conversation. Notifications: reminders created on the phone. Fingerprint or face: handled by Android; the app only receives “recognised” or “refused”. Photos: you pick the profile, ad or message photo yourself; the app does not browse your gallery. You can refuse each permission: only the related feature stops."], ["Retention", "On the phone: until deletion or uninstall. Account and online copy: until the account is deleted. Market ads: 30 days unless renewed. Market text messages: 12 months after the conversation's last exchange. Voice messages and photos in messages: 90 days. If you leave the Market or delete your account, your Market profile, photo, ads, voice messages and photos are erased; the text of your messages stays readable by the person you wrote to, under “Former member”, until 12 months after the last exchange (delete your messages first if you do not want this). Verification photos: until the team's decision. Technical signals and reports: 90 days at most. Log of verification codes sent (fingerprint of the number, channel, date): 30 days. Assistant: the publisher keeps neither questions nor answers, only the number of questions per day (30 days). The host's safety backups may keep a deleted account for a short time. Reports, the contact log and the log of conversations read by the team may be kept longer, against fraud and abuse."], ["Your rights", "You can access, correct and delete your data, object to its processing and withdraw your consent. In the app: edit or delete your data, export a backup, delete your account (Settings > My account > Account and live sharing; for the Market only, “Leave the Market” at the bottom of your Market profile). Without the app: send “Delete my Faysal Interconnex account” with the account's phone number or email address by WhatsApp to +229 01 60 77 14 45; the publisher checks that the request comes from you, then erases the account and its online data. You can also contact Benin's personal data protection authority (APDP, apdp.bj)."], ["Security", "Exchanges with the server are encrypted (HTTPS). The account password and the lock code are stored as fingerprints. Database access rules limit each account to its own data. The app contains no secret key. No system is infallible: keep your password secret and turn on the app lock."], ["Minors", "Faysal Interconnex is a professional app for adults only (18 and over)."], ["Changes", "This policy may change; the date at the top shows the last update."]]}};
+  var PRIV={"fr": {"title": "Politique de confidentialité", "upd": "Dernière mise à jour : 21 décembre 2026", "s": [["Qui est responsable", "Faysal Interconnex est éditée par Faysal CalcNote (RCCM RB/ABY/26 A 39576), représentée par Bah Amadou Faïçal, à Glazoué (Bénin). Pour toute question sur vos données : WhatsApp ou téléphone au +229 01 60 77 14 45."], ["En bref", "Sans compte, vos données de travail restent sur votre téléphone. Avec un compte, une copie est gardée sur le serveur de l'éditeur pour que vous la retrouviez sur un autre téléphone. Ce que vous partagez (invitation d'un peseur, lien de suivi, relevé, annonce du Marché, message du Marché) est vu par les personnes à qui vous le donnez ou par les membres du Marché. Pas de publicité, pas d'outil de mesure d'audience, pas de vente de données."], ["Sur votre téléphone", "Vos opérations de pesée (poids, lots, fournisseurs, prix, acheteur, camion, chauffeur, peseur, équipe de l'opération), la caisse, le carnet des fournisseurs et des clients, le carnet des transitaires et des peseurs (nom, numéro, tarif), les campagnes, vos réglages, votre nom, votre numéro, votre photo de profil et l'empreinte de votre code de verrouillage. Elles y restent jusqu'à ce que vous les supprimiez ou que vous désinstalliez l'application. Si la sauvegarde automatique d'Android est activée, Google peut en garder une copie dans votre compte Google."], ["Compte et copie en ligne (facultatifs)", "Pour créer un compte, vous donnez votre numéro de téléphone (ou une adresse e-mail) et un mot de passe ; un code de vérification vous est envoyé par WhatsApp ou par SMS. Le mot de passe est gardé sous forme d'empreinte chiffrée, que l'éditeur ne peut pas lire. Une fois connecté, l'application envoie une copie de vos opérations, de la caisse, des carnets, des campagnes, de votre profil (nom, numéro, photo) et de vos réglages, pour les sauvegarder et les retrouver ailleurs. Si vous saisissez des informations sur d'autres personnes (chauffeur, peseur, transitaire, fournisseurs, clients), prévenez-les."], ["Ce que vous partagez", "Peseur invité : il voit le titre de l'opération, le lieu, le camion, l'acheteur et le nom des lots ; ses pesées vous reviennent avec son nom. Lien de suivi : toute personne qui a le lien voit l'opération partagée (poids, fournisseurs, prix et montants, noms et numéros du chauffeur et du peseur, positions). Relevé publié (point, fournisseur, client) : toute personne qui a le code voit le relevé. Vous pouvez retirer une invitation, un lien ou un relevé à tout moment."], ["Position", "Les boutons « Position avant le départ » et « Position après le départ » lisent la position une seule fois et l'enregistrent dans l'opération. En mode chauffeur, tant que le suivi est actif, que l'application est ouverte et que l'écran est allumé, la position du téléphone (latitude, longitude, précision, vitesse) est envoyée régulièrement au serveur ; elle est vue par les personnes qui ont le lien de suivi. L'application ne lit jamais votre position en arrière-plan."], ["Marché", "Le Marché utilise le même compte que les opérations : pour y entrer, vous créez en plus un profil du Marché. Vos opérations, la caisse et le carnet ne sont jamais montrés au Marché. L'éditeur y traite votre profil (nom affiché, photo si vous en mettez une, catégorie, département, commune, quartier si vous le donnez, produits, réponses propres à votre catégorie, numéro WhatsApp, badge « vérifié »), vos annonces (offre ou demande, produit, quantité, prix indicatif, lieu, disponibilité, notes, jusqu'à 3 photos), ainsi que les signalements, les blocages, les conditions acceptées et un journal des contacts affichés, pour lutter contre les abus. Les membres voient les profils et les annonces, pas les numéros ; un membre vérifié voit un numéro en touchant « Voir le contact », et chaque affichage est enregistré. Pour être vérifié, vous envoyez une photo de votre visage et une photo de votre pièce d'identité : elles sont gardées dans un espace privé, vues seulement par l'équipe, puis effacées après sa décision ou si vous annulez la demande."], ["Messages du Marché", "Les membres du Marché peuvent s'écrire dans l'application : messages écrits, messages vocaux d'une minute au plus et photos (3 par message). L'éditeur garde sur son serveur ces messages, vocaux et photos, leur date, la conversation et l'annonce dont il est question, la date de lecture (pour afficher « Vu ») et le moment de votre dernière visite au Marché (pour afficher « En ligne », « Vu récemment » ou « Vu cette semaine » : l'heure exacte n'est jamais montrée). Seules les deux personnes de la conversation la lisent. Les numéros de téléphone écrits dans un message sont masqués. L'équipe du Marché ne lit une conversation que si l'une des deux personnes la signale, et chaque lecture est inscrite dans un journal ; l'équipe peut aussi vous écrire sous le nom « Équipe Faysal Interconnex ». Rien n'est gardé dans le téléphone : les messages sont relus sur le serveur quand le Marché est ouvert. Vous pouvez supprimer vos propres messages. Bloquer une personne arrête les messages dans les deux sens et lui cache votre présence. La photo de profil est vue par les membres ; l'équipe peut la retirer si elle ne respecte pas les règles du Marché."], ["Paiements", "Les achats (crédits de pesée, abonnement « recommandations » du Marché) se paient sur la page de SebPay, prestataire de paiement au Bénin. L'éditeur ne voit jamais votre numéro Mobile Money ni votre carte : il reçoit l'état du paiement, son montant et sa référence. Si votre compte a une adresse e-mail, elle peut être transmise à SebPay pour le reçu."], ["Surveillance technique", "Pour corriger les pannes, l'application peut envoyer à l'éditeur des signaux de bon fonctionnement (démarrage, erreur réduite à une empreinte, connexion perdue ou retrouvée, avec la version, la plateforme et un identifiant d'installation tiré au hasard) et, en cas de panne, un rapport (message d'erreur, trace technique, version, type de téléphone et de navigateur, écran ouvert). Ils ne sont pas faits pour contenir vos pesées, noms, numéros ou positions, mais le texte d'une erreur peut, rarement, en contenir un fragment. Ils sont gardés 90 jours au plus. Vous pouvez les refuser dans Paramètres > Mon compte > Sécurité (« Envoyer les rapports de panne »)."], ["Autres services utilisés", "Supabase héberge les comptes et les données en ligne (serveurs en Irlande, Union européenne). SebPay traite les paiements. Meta (WhatsApp) et Plivo (SMS) envoient les codes de vérification : ils reçoivent votre numéro et le code. Anthropic (Claude) fait fonctionner l'assistant, si vous l'utilisez : il reçoit votre question, le nom de l'écran ouvert et les derniers échanges de la conversation, rien d'autre ; pour l'équipe du Marché, il peut lire une annonce ou un profil en attente (texte et photos de l'annonce, jamais les pièces d'identité). Google distribue l'application (Google Play), fait la sauvegarde Android si vous l'avez activée, assure la dictée et la lecture à voix haute de votre téléphone et fournit les polices de la version web. GitHub Pages héberge le site. open.er-api.com et jsDelivr donnent les taux de change. OpenStreetMap affiche la carte du suivi. WhatsApp transmet les messages que vous choisissez d'envoyer. Ces services voient au moins votre adresse IP. Vos données sont donc traitées hors du Bénin."], ["Autorisations Android", "Position : boutons de position du véhicule et suivi du chauffeur. Micro : dictée, traitée par le service vocal du téléphone, et messages vocaux du Marché, enregistrés seulement quand vous touchez le micro d'une conversation. Notifications : rappels créés sur le téléphone. Empreinte digitale ou visage : gérés par Android ; l'application reçoit seulement « reconnu » ou « refusé ». Photos : vous choisissez vous-même la photo de profil, d'annonce ou de message ; l'application ne parcourt pas votre galerie. Vous pouvez refuser chaque autorisation : seule la fonction concernée s'arrête."], ["Durée de conservation", "Sur le téléphone : jusqu'à suppression ou désinstallation. Compte et copie en ligne : jusqu'à la suppression du compte. Annonces du Marché : 30 jours, sauf renouvellement. Messages écrits du Marché : 12 mois après le dernier échange de la conversation. Vocaux et photos des messages : 90 jours. Si vous quittez le Marché ou supprimez votre compte, votre profil du Marché, votre photo, vos annonces, vos vocaux et vos photos sont effacés ; le texte de vos messages reste lisible par la personne à qui vous avez écrit, sous « Ancien membre », jusqu'à 12 mois après le dernier échange (supprimez d'abord vos messages si vous ne le souhaitez pas). Photos de vérification : jusqu'à la décision de l'équipe. Signaux et rapports techniques : 90 jours au plus. Journal des codes de vérification envoyés (empreinte du numéro, canal, date) : 30 jours. Assistant : ni les questions ni les réponses ne sont gardées par l'éditeur, seulement le nombre de questions par jour (30 jours). Les copies de sécurité de l'hébergeur peuvent garder un compte supprimé pendant une courte durée. Les signalements, le journal des contacts et le journal des lectures de conversations par l'équipe peuvent être gardés plus longtemps, contre la fraude et les abus."], ["Vos droits", "Vous pouvez accéder à vos données, les corriger, les supprimer, vous opposer à leur traitement et retirer votre consentement. Dans l'application : modifiez ou supprimez vos données, exportez une sauvegarde, supprimez votre compte (Paramètres > Mon compte > Compte et partage en direct ; pour le Marché seulement, « Quitter le Marché » en bas de votre profil du Marché). Sans l'application : envoyez « Supprimer mon compte Faysal Interconnex » avec le numéro ou l'adresse e-mail du compte, par WhatsApp au +229 01 60 77 14 45 ; l'éditeur vérifie que la demande vient de vous, puis efface le compte et ses données en ligne. Vous pouvez aussi saisir l'Autorité de protection des données personnelles du Bénin (APDP, apdp.bj)."], ["Sécurité", "Les échanges avec le serveur sont chiffrés (HTTPS). Le mot de passe du compte et le code de verrouillage sont gardés sous forme d'empreinte. Les règles d'accès de la base limitent chaque compte à ses propres données. L'application ne contient aucune clé secrète. Aucun système n'est infaillible : gardez votre mot de passe secret et activez le verrouillage de l'application."], ["Mineurs", "Faysal Interconnex est une application professionnelle réservée aux personnes majeures (18 ans et plus)."], ["Changements", "Cette politique peut changer ; la date en haut de la page indique la dernière mise à jour."]]}, "en": {"title": "Privacy policy", "upd": "Last updated: 21 December 2026", "s": [["Who is responsible", "Faysal Interconnex is published by Faysal CalcNote (RCCM RB/ABY/26 A 39576), represented by Bah Amadou Faïçal, in Glazoué (Benin). For any question about your data: WhatsApp or phone +229 01 60 77 14 45."], ["In short", "Without an account, your work data stays on your phone. With an account, a copy is kept on the publisher's server so that you can find it on another phone. What you share (a weigher invitation, a tracking link, a statement, a Market ad, a Market message) is seen by the people you give it to or by Market members. No advertising, no audience analytics, no sale of data."], ["On your phone", "Your weighing operations (weights, lots, suppliers, prices, buyer, truck, driver, weigher, operation team), cash book, supplier and client book, freight agent and weigher book (name, number, rate), campaigns, settings, your name, number, profile photo and the fingerprint of your lock code. They stay there until you delete them or uninstall the app. If Android automatic backup is on, Google may keep a copy in your Google account."], ["Account and online copy (optional)", "To create an account you give your phone number (or an email address) and a password; a verification code is sent to you by WhatsApp or SMS. The password is stored as an encrypted fingerprint that the publisher cannot read. Once you are logged in, the app sends a copy of your operations, cash book, books, campaigns, profile (name, number, photo) and settings, to back them up and find them elsewhere. If you enter information about other people (driver, weigher, freight agent, suppliers, clients), let them know."], ["What you share", "Invited weigher: sees the operation title, place, truck, buyer and lot names; their weighings come back to you with their name. Tracking link: anyone with the link sees the shared operation (weights, suppliers, prices and amounts, driver and weigher names and numbers, positions). Published statement (point, supplier, client): anyone with the code sees the statement. You can withdraw an invitation, a link or a statement at any time."], ["Location", "The “Position before departure” and “Position after departure” buttons read the position once and store it in the operation. In driver mode, while tracking is on, the app is open and the screen is on, the phone's position (latitude, longitude, accuracy, speed) is sent to the server regularly; people who have the tracking link can see it. The app never reads your location in the background."], ["Market", "The Market uses the same account as your operations: to enter it, you also create a Market profile. Your operations, cash book and supplier book are never shown on the Market. The publisher processes your profile (display name, photo if you add one, category, department, commune, neighbourhood if you give it, products, answers specific to your category, WhatsApp number, “verified” badge), your ads (offer or request, product, quantity, indicative price, place, availability, notes, up to 3 photos), and reports, blocks, accepted terms and a log of contacts shown, to fight abuse. Members see profiles and ads, not phone numbers; a verified member sees a number by tapping “Voir le contact” (See contact), and each display is logged. To be verified, you send a photo of your face and a photo of your ID document: they are kept in a private area, seen only by the team, then erased after its decision or if you cancel the request."], ["Market messages", "Market members can write to each other in the app: text messages, voice messages of one minute at most and photos (3 per message). The publisher keeps these messages, voice messages and photos on its server, with their date, the conversation and the ad concerned, the time they were read (to show “Vu”, seen) and the time of your last visit to the Market (to show “online”, “seen recently” or “seen this week”: the exact time is never shown). Only the two people in the conversation read it. Phone numbers written in a message are masked. The Market team reads a conversation only if one of the two people reports it, and each reading is written in a log; the team may also write to you as “Équipe Faysal Interconnex”. Nothing is kept on the phone: messages are read again from the server when the Market is open. You can delete your own messages. Blocking someone stops messages both ways and hides your presence from them. Your profile photo is seen by members; the team may remove it if it breaks the Market rules."], ["Payments", "Purchases (weighing credits, the Market “recommendations” subscription) are paid on the page of SebPay, a payment provider in Benin. The publisher never sees your Mobile Money number or card: it receives the payment status, amount and reference. If your account has an email address, it may be passed to SebPay for the receipt."], ["Technical monitoring", "To fix failures, the app may send the publisher health signals (start, error reduced to a fingerprint, connection lost or restored, with the version, platform and a random installation identifier) and, when something fails, a report (error message, technical trace, version, phone and browser type, open screen). They are not designed to contain your weighings, names, numbers or positions, but an error text may rarely contain a fragment of them. They are kept for 90 days at most. You can refuse them in Settings > My account > Security (“Send crash reports”)."], ["Other services used", "Supabase hosts accounts and online data (servers in Ireland, European Union). SebPay processes payments. Meta (WhatsApp) and Plivo (SMS) send the verification codes: they receive your number and the code. Anthropic (Claude) runs the assistant, if you use it: it receives your question, the name of the open screen and the latest messages of the conversation, nothing else; for the Market team, it may read a pending ad or profile (ad text and photos, never ID documents). Google distributes the app (Google Play), runs Android backup if you turned it on, provides your phone's dictation and read-aloud and serves the web version's fonts. GitHub Pages hosts the website. open.er-api.com and jsDelivr provide exchange rates. OpenStreetMap displays the tracking map. WhatsApp carries the messages you choose to send. These services see at least your IP address. Your data is therefore processed outside Benin."], ["Android permissions", "Location: the vehicle position buttons and driver tracking. Microphone: dictation, processed by the phone's voice service, and Market voice messages, recorded only when you tap the microphone in a conversation. Notifications: reminders created on the phone. Fingerprint or face: handled by Android; the app only receives “recognised” or “refused”. Photos: you pick the profile, ad or message photo yourself; the app does not browse your gallery. You can refuse each permission: only the related feature stops."], ["Retention", "On the phone: until deletion or uninstall. Account and online copy: until the account is deleted. Market ads: 30 days unless renewed. Market text messages: 12 months after the conversation's last exchange. Voice messages and photos in messages: 90 days. If you leave the Market or delete your account, your Market profile, photo, ads, voice messages and photos are erased; the text of your messages stays readable by the person you wrote to, under “Former member”, until 12 months after the last exchange (delete your messages first if you do not want this). Verification photos: until the team's decision. Technical signals and reports: 90 days at most. Log of verification codes sent (fingerprint of the number, channel, date): 30 days. Assistant: the publisher keeps neither questions nor answers, only the number of questions per day (30 days). The host's safety backups may keep a deleted account for a short time. Reports, the contact log and the log of conversations read by the team may be kept longer, against fraud and abuse."], ["Your rights", "You can access, correct and delete your data, object to its processing and withdraw your consent. In the app: edit or delete your data, export a backup, delete your account (Settings > My account > Account and live sharing; for the Market only, “Leave the Market” at the bottom of your Market profile). Without the app: send “Delete my Faysal Interconnex account” with the account's phone number or email address by WhatsApp to +229 01 60 77 14 45; the publisher checks that the request comes from you, then erases the account and its online data. You can also contact Benin's personal data protection authority (APDP, apdp.bj)."], ["Security", "Exchanges with the server are encrypted (HTTPS). The account password and the lock code are stored as fingerprints. Database access rules limit each account to its own data. The app contains no secret key. No system is infallible: keep your password secret and turn on the app lock."], ["Minors", "Faysal Interconnex is a professional app for adults only (18 and over)."], ["Changes", "This policy may change; the date at the top shows the last update."]]}};
   function privHTML(){
     var P=PRIV[lang]||PRIV.fr;
     return '<div class="sheet-in">'+pageHead(P.title)+'<p class="hello">'+esc(P.upd)+'</p>'+P.s.map(function(s){return '<section class="sbox"><h3 class="sec">'+esc(s[0])+'</h3><p class="bio" style="font-size:15px">'+esc(s[1])+'</p></section>'}).join('')+'</div>';
@@ -6186,7 +6206,7 @@ window.__fcnReport=report;
     rs_mine:["Mes opérations de peseur","My weigher operations"],
     rs_none:["Aucune pour le moment.","None yet."],
     rs_hint:["Opérateur et Acheteur font tout. Un peseur invité voit seulement ses propres pesées, sans l'argent.","Operator and Buyer do everything. An invited weigher only sees their own weighings, without the money."],
-    tm_btn:["Peseurs","Weighers"],
+    tm_btn:["Peseurs invités","Invited weighers"],   /* 5.0.2 : « Peseurs » désigne maintenant le carnet des peseurs */
     tm_title:["Peseurs invités","Invited weighers"],
     tm_new:["Inviter un peseur","Invite a weigher"],
     tm_code:["Code d'invitation","Invitation code"],
@@ -8514,7 +8534,7 @@ window.__fcnReport=report;
     /* enregistrer : terminer + sauvegarde */
     if(!document.getElementById('doFinal')){
       var fb=document.createElement('button'); fb.id='doFinal'; fb.type='button'; fb.className='btn wide primary'; fb.setAttribute('data-ic','check'); fb.textContent=t('bl_final');
-      fb.addEventListener('click',function(){clotureAsk(state,function(){buyAsk(state,function(){toast(t('mn_final_off'))})})});
+      fb.addEventListener('click',function(){clotureAsk(state,function(){buyAsk(state,function(){toast(t('mn_final_off')); finDemo(state)})})});
       var row=$('.eo-row',G[0]); if(row) row.insertBefore(fb,row.firstChild);
     }
     P.save.appendChild(G[0]);
@@ -12294,6 +12314,737 @@ var MK_CROWD='<svg class="mk-crowd" viewBox="0 0 390 84" preserveAspectRatio="xM
     window.addEventListener('pagehide',function(){ rec(true) });
     sync();
   })();
+
+  /* ---------- 5.0.2 : dépenses après le chargement, équipe de l'opération, carnets des transitaires et des peseurs ----------
+     Brief validé le 21/12/2026 (claude/depenses-et-equipe-brief.md), réponse « Ok, 6B mais ça dépend » = 1A 2A 3A 4A 5A 6B.
+     - Une seule liste de dépenses par opération : la caisse (catégories Transport et Manœuvres en plus). Le document la reprend.
+     - Équipe de l'opération : peseurs et transitaires du carnet, avec un tarif GARDÉ dans l'opération
+       (par tonne, par camion, montant convenu ou aucun) ; changer le tarif habituel ne touche pas une opération passée.
+     - Argent du grossiste : ce qui est dû à l'équipe compte même avant d'être payé ; payé en trop : ce qui est payé.
+     - Dépenses communes d'un grossiste (campagne) : carnet « cexp », à part de « cin » (une ancienne version les ignore
+       au lieu de les compter comme de l'argent reçu).
+     - Anciennes « Dépenses supplémentaires » (o.extras) : seulement sur le document de leur opération, comme avant. */
+  Object.assign(TX,{
+    cx_c_trp:["Transport","Transport"],
+    cx_c_lab:["Manœuvres","Labour"],
+    pt_trp:["Transport","Transport"],
+    pt_lab:["Manœuvres","Labour"],
+    eq_btn:["Équipe","Team"],
+    eq_title:["Équipe de l'opération","Operation team"],
+    eq_sups:["Fournisseurs","Suppliers"],
+    eq_sheet:["Peseur de la fiche","Weigher on the sheet"],
+    eq_driver:["Chauffeur","Driver"],
+    eq_inv:["Peseurs invités","Invited weighers"],
+    eq_add_pes:["+ Peseur","+ Weigher"],
+    eq_add_trans:["+ Transitaire","+ Freight agent"],
+    eq_due:["Dû","Owed"],
+    eq_paid:["Payé","Paid"],
+    eq_rest:["Reste à payer","Left to pay"],
+    eq_over:["Payé en trop","Overpaid"],
+    eq_ok:["Tout est payé","All paid"],
+    eq_norate:["Pas de tarif : seul ce qui est payé compte.","No rate: only what is paid counts."],
+    eq_pay:["+ Paiement","+ Payment"],
+    eq_rate:["Tarif","Rate"],
+    eq_rm:["Retirer","Remove"],
+    eq_rm_no:["Cette personne a des paiements dans cette opération : supprimez-les d'abord dans la caisse.","This person has payments in this operation: delete them first in the cash book."],
+    eq_who:["Personne","Person"],
+    eq_new:["— Nouvelle personne —","— New person —"],
+    eq_nw:["Nom","Name"],
+    eq_tel:["Numéro de téléphone (facultatif)","Phone number (optional)"],
+    eq_mode:["Tarif pour cette opération","Rate for this operation"],
+    eq_m_d:["Tarif habituel","Usual rate"],
+    eq_m_t:["Par tonne","Per tonne"],
+    eq_m_c:["Par camion","Per truck"],
+    eq_m_f:["Montant convenu","Agreed amount"],
+    eq_m_n:["Pas de tarif","No rate"],
+    eq_u_t:["tonne","tonne"],
+    eq_u_c:["camion","truck"],
+    eq_v:["Tarif ou montant (FCFA)","Rate or amount (FCFA)"],
+    eq_bad_nm:["Écrivez le nom de la personne.","Write the person's name."],
+    eq_bad_v:["Entrez le tarif ou le montant.","Enter the rate or the amount."],
+    eq_dup:["Cette personne est déjà dans l'équipe.","This person is already in the team."],
+    eq_none:["Personne pour le moment.","Nobody yet."],
+    eq_note:["Chaque opération garde son tarif : changer le tarif habituel plus tard ne la touche pas. Ce qui est dû est retiré de l'argent du grossiste, même avant d'être payé.","Each operation keeps its rate: changing the usual rate later does not touch it. What is owed is taken from the wholesaler's money, even before it is paid."],
+    cr_trs:["Transitaires","Freight agents"],
+    cr_pss:["Peseurs","Weighers"],
+    cr_add_trans:["+ Transitaire","+ Freight agent"],
+    cr_add_pes:["+ Peseur","+ Weigher"],
+    cr_new_trans:["Nouveau transitaire","New freight agent"],
+    cr_new_pes:["Nouveau peseur","New weigher"],
+    cr_none_trans:["Aucun transitaire pour le moment. Ajoutez-en un ici ou depuis l'équipe d'une opération.","No freight agent yet. Add one here or from an operation's team."],
+    cr_none_pes:["Aucun peseur pour le moment. Ajoutez-en un ici ou depuis l'équipe d'une opération.","No weigher yet. Add one here or from an operation's team."],
+    cr_none_ops:["Pas encore d'opération pour cette campagne.","No operation yet for this season."],
+    cr_ops:["Opérations","Operations"],
+    cr_rate:["Tarif habituel","Usual rate"],
+    cr_tel:["Numéro de téléphone","Phone number"],
+    cr_date:["Date","Date"],
+    cr_kg:["Poids chargé","Loaded weight"],
+    cr_edit:["Modifier","Edit"],
+    cr_del:["Supprimer","Delete"],
+    cr_del_no:["Cette personne a des opérations ou des paiements : impossible de la supprimer.","This person has operations or payments: it cannot be deleted."],
+    cr_dup:["Ce nom est déjà dans le carnet.","This name is already in the book."],
+    cr_back:["Retour à la liste","Back to the list"],
+    cr_tot_paid:["Total payé","Total paid"],
+    cr_hint:["Le tarif habituel est proposé dans chaque nouvelle opération. Les paiements viennent de la caisse de l'opération.","The usual rate is offered in each new operation. Payments come from the operation's cash book."],
+    cr_search:["Rechercher un nom ou un numéro","Search a name or a number"],
+    ce_title:["Dépenses communes","Shared expenses"],
+    ce_hint:["Pour plusieurs camions de la campagne (magasinage, gardiennage…). Elles sont retirées de l'argent du grossiste.","For several trucks of the season (storage, guarding…). They are taken from the wholesaler's money."],
+    ce_add:["+ Dépense commune","+ Shared expense"],
+    ce_form:["Dépense commune pour","Shared expense for"],
+    ce_tot:["Total des dépenses communes","Total shared expenses"],
+    fin_t:["Dépenses après le chargement ?","Expenses after loading?"],
+    fin_d:["Transport, manœuvres, taxes… Notez-les maintenant : elles sont retirées de l'argent du grossiste. Vous pourrez encore en ajouter plus tard dans la caisse.","Transport, labour, taxes… Note them now: they are taken from the wholesaler's money. You can still add more later in the cash book."],
+    fin_tot:["Total","Total"],
+    fin_done:["Terminé","Done"],
+    fin_none:["Aucune dépense","No expenses"],
+    fin_demo:["Page d'essai : dans l'appli connectée, cette question vient juste après la clôture du chargement.","Test page: in the signed-in app, this question comes right after closing the loading."],
+    x_title:["Dépenses de l'opération","Operation expenses"],
+    x_hint:["Elles viennent de la caisse et sont retirées de l'argent du grossiste. Le document les reprend, par catégorie.","They come from the cash book and are taken from the wholesaler's money. The document shows them by category."],
+    x_none2:["Aucune dépense dans la caisse.","No expenses in the cash book."],
+    x_add2:["Ajouter dans la caisse :","Add to the cash book:"],
+    x_old:["Anciennes dépenses du document (pas retirées du grossiste)","Old document expenses (not taken from the wholesaler)"]
+  });
+  CATS.splice(3,0,'trp','lab');
+  CATL={sup:'pt_goods',trans:'pt_trans',pes:'pt_pes',trp:'pt_trp',lab:'pt_lab',tax:'pt_tax',oth:'pt_oth'};
+  BK_KEYS.push('crew','cexp'); BK();
+  NV_PGS.push('crtrs','crpss');
+  FAQ.push(
+   {q:{fr:"Où noter les dépenses après le chargement ?",en:"Where do I note expenses after loading?"},a:{fr:"Dans la caisse de l'opération (menu Gestion > Caisse > « + Dépense ») : transport, manœuvres, taxes, transitaire, peseur… Elles sont retirées de l'argent du grossiste et reprises sur le document imprimé. Juste après « Clôturer le chargement », l'appli vous le demande aussi.",en:"In the operation's cash book (Manage menu > Cash > “+ Expense”): transport, labour, taxes, freight agent, weigher… They are taken from the wholesaler's money and shown on the printed document. Right after “Close the loading”, the app also asks you."},k:"depense depenses frais transport manoeuvres taxes cloture fin chargement grossiste caisse expense"},
+   {q:{fr:"Comment suivre ce que je dois à un peseur ou à un transitaire ?",en:"How do I track what I owe a weigher or a freight agent?"},a:{fr:"Menu Gestion > Équipe : ajoutez la personne avec son tarif (par tonne, par camion ou montant convenu). L'appli calcule le dû, le payé et le reste à payer, et retire le dû de l'argent du grossiste. Les pages « Transitaires » et « Peseurs » de l'accueil montrent chaque personne et ses opérations.",en:"Manage menu > Team: add the person with their rate (per tonne, per truck or agreed amount). The app works out what is owed, paid and left to pay, and takes what is owed from the wholesaler's money. The “Freight agents” and “Weighers” pages on the home screen show each person and their operations."},k:"peseur peseurs transitaire transitaires tarif tonne camion equipe reste payer weigher freight agent team"}
+  );
+
+  /* --- carnet des personnes (transitaires « trans », peseurs « pes ») --- */
+  function crewList(role){return BK().crew.filter(function(p){return !p.del&&p.role===role}).sort(function(a,b){var x=nm(a.name),y=nm(b.name); return x<y?-1:(x>y?1:0)})}
+  function crewById(id){var r=null; if(id) BK().crew.forEach(function(p){if(p.id===id) r=p}); return r}   /* même supprimée : une ancienne référence reste lisible */
+  function crewFind(role,name,tel){
+    var n=nm(name),d=digits(tel),r=null;
+    crewList(role).forEach(function(p){ if(r) return; if((n&&nm(p.name)===n)||(d.length>=8&&digits(p.tel)===d)) r=p });
+    return r;
+  }
+  function crewAdd(role,name,tel,rm,rv){
+    var now=Date.now(),p={id:'w'+uid()+uid(),role:role,name:String(name||'').trim(),tel:String(tel||'').trim(),rm:rm||'',rv:rm?(Number(rv)||0):0,created:now,u:now};
+    BK().crew.push(p); bkTouch(); return p;
+  }
+  function rateTxt(m,v){
+    if(m==='t') return fmt(v)+' F / '+t('eq_u_t');
+    if(m==='c') return fmt(v)+' F / '+t('eq_u_c');
+    if(m==='f') return t('eq_m_f')+' : '+fmt(v)+' F';
+    return t('eq_m_n');
+  }
+
+  /* --- équipe d'une opération : o.crew = [{id, who, role, m:'t'|'c'|'f'|'', v, u}] (tarif gardé dans l'opération) --- */
+  function crewOf(o){   /* lecture seule ; une personne n'y compte qu'une fois (la dernière ligne gagne) */
+    if(!o||!Array.isArray(o.crew)) return [];
+    var seen={},R=[];
+    for(var i=o.crew.length-1;i>=0;i--){var m=o.crew[i]; if(!m||!m.who||(m.role!=='pes'&&m.role!=='trans')) continue; var k=m.role+'|'+m.who; if(seen[k]) continue; seen[k]=1; R.unshift(m)}
+    return R;
+  }
+  function opCrew(o){if(!Array.isArray(o.crew)) o.crew=[]; return o.crew}
+  function memOf(o,who,role){var r=null; crewOf(o).forEach(function(m){if(m.who===who&&m.role===role) r=m}); return r}
+  function memAdd(o,p,mode,val){
+    var m={id:'m'+uid()+uid(),who:p.id,role:p.role,m:'',v:0,u:Date.now()};
+    if(mode==='d'){m.m=p.rm==='t'||p.rm==='c'?p.rm:''; m.v=m.m?(Number(p.rv)||0):0}
+    else if(mode==='t'||mode==='c'||mode==='f'){m.m=mode; m.v=Number(val)||0}
+    opCrew(o).push(m); return m;
+  }
+  function memDue(o,m){
+    var v=Number(m.v)||0;
+    if(m.m==='t') return Math.round(v*totalKg(o)/1000);
+    if(m.m==='c'||m.m==='f') return Math.round(v);
+    return null;
+  }
+  function memPays(o,m){var L=o&&o.cash&&Array.isArray(o.cash.outs)?o.cash.outs:[]; return L.filter(function(x){return x&&x.who===m.who&&x.c===m.role})}
+  function memCalc(o,m){var due=memDue(o,m),paid=0; memPays(o,m).forEach(function(x){paid+=x.a||0}); return {due:due,paid:paid,rest:due==null?0:due-paid}}
+
+  /* --- argent du grossiste : ce qui reste dû à l'équipe compte déjà (comme la marchandise des fournisseurs) --- */
+  opAcct=function(o){
+    var cat={},goods=0,nop=0,s=cashSum(o);
+    Object.keys(CATL).forEach(function(k){cat[k]=0});
+    o.lots.forEach(function(l){var k=sum(lotNums(l)); if(k<=0) return; var q=lotCalc(l,k); if(q&&q.f!=null) goods+=q.f; else nop++});
+    cat.sup=goods;
+    cashOf(o).outs.forEach(function(x){if(x.c!=='sup') cat[x.c]=(cat[x.c]||0)+(x.a||0)});
+    crewOf(o).forEach(function(m){var q=memCalc(o,m); if(q.due!=null&&q.rest>0) cat[m.role]=(cat[m.role]||0)+q.rest});
+    var out=0; Object.keys(cat).forEach(function(k){out+=cat[k]||0});
+    return {cat:cat,goods:goods,nop:nop,rec:s.rec,out:out,rest:s.rec-out};
+  };
+  ptLines=function(d){
+    var L=[];
+    L.push(['h',d.title||'']);
+    L.push(['s',t('pt_loaded')]); L.push(['kv',t('pt_total_kg'),fmt(d.kg)+' kg']); L.push(['kv',t('pt_weighs'),String(d.pes)]);
+    L.push(['s',t('pt_exp')]);
+    Object.keys(CATL).forEach(function(c){if(d.cat&&d.cat[c]) L.push(['kv',t(CATL[c]),fmt(d.cat[c])])});
+    if(d.nop) L.push(['kv',t('pt_noprice'),String(d.nop)]);
+    L.push(['s','']); L.push(['kv',t('pt_recu'),fmt(d.recu)]); L.push(['kv',t('pt_out'),fmt(d.sorti)]);
+    L.push(['kvb',d.reste>=0?t('pt_back'):t('pt_over'),fmt(Math.abs(d.reste))+' FCFA']);
+    return L;
+  };
+
+  /* --- dépenses communes d'un grossiste pour une campagne --- */
+  function ceList(cid,cli){return BK().cexp.filter(function(x){return !x.del&&x.cli===cli&&x.camp===cid}).sort(function(a,b){return (a.d||0)-(b.d||0)})}
+  var cliCalc12=cliCalc; cliCalc=function(c,cid){
+    var r=cliCalc12(c,cid),L=ceList(cid,c.id),s=0;
+    r.cat=Object.assign({},r.cat);
+    L.forEach(function(x){var k=CATL[x.c]&&x.c!=='sup'?x.c:'oth'; r.cat[k]=(r.cat[k]||0)+(x.a||0); s+=x.a||0});
+    r.outs+=s; r.due-=s; r.cexp=L; r.ceTot=s;
+    return r;
+  };
+  function ceHTML(c,cid){
+    var L=ceList(cid,c.id),s=0; L.forEach(function(x){s+=x.a||0});
+    return '<section class="sbox"><h3 class="sec">'+esc(t('ce_title'))+'</h3><p class="ob-hint">'+esc(t('ce_hint'))+'</p>'+
+      L.map(function(x){return '<div class="cx-row"><div class="cx-main"><b>'+esc(catLabel(x.c)+(x.n?' · '+x.n:''))+'</b><small>'+esc(fdate(x.d))+'</small></div><b class="cx-amt">'+fmt(x.a)+'</b><button class="icon-btn cx-del" type="button" data-ce="del" data-id="'+esc(x.id)+'" aria-label="'+esc(t('confDel'))+'">✕</button></div>'}).join('')+
+      (L.length>1?'<div class="lv-r"><span>'+esc(t('ce_tot'))+'</span><b>'+fmt(s)+'</b></div>':'')+
+      '<button class="btn wide" type="button" data-ce="add" data-c="'+esc(c.id)+'">'+esc(t('ce_add'))+'</button></section>';
+  }
+  var CE_MARK='<section class="sbox"><button class="btn primary wide" type="button" data-cl="wa">';
+  var cliPg12=PAGES.cli; PAGES.cli=function(){
+    var h=cliPg12(),c=cliById(clSel),cid=viewCamp(),i=h.indexOf(CE_MARK);
+    return c&&cid&&i>=0?h.slice(0,i)+ceHTML(c,cid)+h.slice(i):h;
+  };
+  function ceForm(c){
+    var cid=viewCamp(),cats=CATS.filter(function(k){return k!=='sup'&&k!=='pes'&&k!=='trans'});   /* peseur et transitaire : toujours rattachés à une personne, dans une opération */
+    cxForm(t('ce_form')+' '+c.name,[{id:'c',label:t('cx_cat'),type:'select',opts:cats.map(function(k){return [k,catLabel(k)]}),value:'oth'},
+      {id:'n',label:t('cx_note')},{id:'a',label:t('cx_amount'),type:'amount'},{id:'d',label:t('cx_date'),type:'date',value:isoToday()}],function(v){
+      var a=amtNum(v.a); if(!a){toast(t('cx_bad_amt')); return false}
+      var now=Date.now();
+      BK().cexp.push({id:'x'+uid()+uid(),cli:c.id,camp:cid,c:v.c,a:a,d:isoToTs(v.d),n:String(v.n||'').trim(),created:now,u:now});
+      bkTouch(); repage('cli');
+    });
+  }
+  pg.addEventListener('click',function(e){
+    var b=e.target.closest('[data-ce]'); if(!b) return;
+    var a=b.dataset.ce;
+    if(a==='add'){var c=cliById(b.dataset.c||clSel); if(c) ceForm(c)}
+    else if(a==='del') arm(b,t('confDel'),function(){BK().cexp.forEach(function(x){if(x.id===b.dataset.id){x.del=1; x.u=Date.now()}}); bkTouch(); repage('cli')});
+  });
+  /* un grossiste avec des dépenses communes ne se supprime pas (comme avec des opérations ou de l'argent) */
+  pg.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-cl="del"]'); if(!b) return;
+    var id=b.dataset.c||clSel;
+    if(BK().cexp.some(function(x){return !x.del&&x.cli===id})){e.stopImmediatePropagation(); toast(t('cl_del_no'))}
+  },true);
+
+  /* --- formulaire de dépense de la caisse : peseur et transitaire rattachés à une personne du carnet --- */
+  function optsHTML(L,sel){return L.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===sel?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
+  function whoOpts(o,role){
+    var seen={},R=[];
+    crewOf(o).forEach(function(m){if(m.role!==role||seen[m.who]) return; var p=crewById(m.who); if(!p) return; seen[p.id]=1; R.push([p.id,p.name])});
+    crewList(role).forEach(function(p){if(seen[p.id]) return; seen[p.id]=1; R.push([p.id,p.name])});
+    R.push(['__new',t('eq_new')]);
+    return R;
+  }
+  function cashOutForm(o,opts){
+    opts=opts||{};
+    var lots=o.lots.map(function(l){return [l.id,l.name||t('noName')]});
+    var c0=opts.c||(opts.lot?'sup':'trans'),r0=c0==='pes'?'pes':'trans';
+    var fields=[{id:'c',label:t('cx_cat'),type:'select',opts:CATS.map(function(c){return [c,catLabel(c)]}),value:c0},
+      {id:'lot',label:t('cx_to'),type:'select',opts:lots.length?lots:[['','—']],value:opts.lot||''},
+      {id:'who',label:t('eq_who'),type:'select',opts:whoOpts(o,r0),value:opts.who||''},
+      {id:'nw',label:t('eq_nw')},
+      {id:'n',label:t('cx_note')},{id:'a',label:t('cx_amount'),type:'amount',value:opts.a>0?String(opts.a):''},{id:'p',label:t('pay_price'),type:'decimal',value:''},{id:'d',label:t('cx_date'),type:'date',value:isoToday()}];
+    fields[0].onbind=function(d){
+      var cs=d.querySelector('#cf_c'),ls=d.querySelector('#cf_lot'),pe=d.querySelector('#cf_p'),ws=d.querySelector('#cf_who'),role=r0;
+      function lastFor(){var l=o.lots.filter(function(z){return z.id===ls.value})[0],sp=l&&lotSup(l),lp=sp?supLastPrice(sp):null; return lp!==null?String(lp):''}
+      function sw(){
+        var c=cs.value,sup=c==='sup',per=c==='pes'||c==='trans';
+        if(per&&role!==c){ws.innerHTML=optsHTML(whoOpts(o,c),ws.value); role=c}
+        d.querySelector('#cr_lot').hidden=!sup; d.querySelector('#cr_p').hidden=!sup; d.querySelector('#cr_n').hidden=sup;
+        d.querySelector('#cr_who').hidden=!per; d.querySelector('#cr_nw').hidden=!(per&&ws.value==='__new');
+        if(sup&&!pe.value) pe.value=lastFor();
+      }
+      cs.addEventListener('change',sw); ws.addEventListener('change',sw); ls.addEventListener('change',function(){pe.value=lastFor()}); sw();
+    };
+    return cxForm(opts.title||(opts.lot?t('db_pay'):t('cx_add_out')),fields,function(v){
+      var a=amtNum(v.a); if(!a){toast(t('cx_bad_amt'));return false}
+      var x={id:uid(),a:a,c:v.c,d:isoToTs(v.d),n:String(v.n||'').trim()};
+      if(v.c==='sup'){
+        if(!v.lot){toast(t('cx_no_sup'));return false}
+        x.lot=v.lot; var l=o.lots.filter(function(z){return z.id===v.lot})[0]; x.n=(l&&l.name)||'';
+        var pp=numOrNull(v.p);
+        if(pp!==null&&pp>0) x.p=pp;
+        else if(l&&buyPrice(o,l)===null){toast(t('pay_need_price')); return false}
+      }else if(v.c==='pes'||v.c==='trans'){
+        var p=v.who&&v.who!=='__new'?crewById(v.who):null;
+        if(p&&(p.del||p.role!==v.c)) p=null;
+        if(!p){var nn=String(v.nw||'').trim(); if(!nn){toast(t('eq_bad_nm')); return false} p=crewFind(v.c,nn)||crewAdd(v.c,nn,'','',0)}
+        x.who=p.id; if(!x.n){x.n=p.name; x.wn=1}   /* le nom écrit aide une ancienne version ; la nouvelle montre le nom du carnet */
+        if(!memOf(o,p.id,v.c)) memAdd(o,p,'d');
+      }
+      if(opts.fin) x.fin=1;
+      cashOf(o).outs.push(x); touch(o);
+      if(opts.done) opts.done(x); else if(!pg.hidden&&PAGES[pg.dataset.k]) repage(pg.dataset.k);
+    });
+  }
+  addOut=function(preLot){if(state) cashOutForm(state,{lot:preLot||''})};
+  var cxRow12=cxRow; cxRow=function(x,kind){
+    if(kind!=='in'&&x&&x.who){var p=crewById(x.who); if(p){var y=Object.assign({},x); y.n=p.name+(!x.wn&&x.n&&nm(x.n)!==nm(p.name)?' · '+x.n:''); return cxRow12(y,kind)}}
+    return cxRow12(x,kind);
+  };
+
+  /* --- page « Équipe de l'opération » --- */
+  var crTeamAsked=false;
+  function memCard(o,m){
+    var p=crewById(m.who)||{name:'?',tel:''},q=memCalc(o,m);
+    var pill=q.due==null?'':(q.rest>0?'<span class="pill warn">'+esc(t('eq_rest'))+' '+fmt(q.rest)+'</span>':'<span class="pill ok">'+esc(q.rest<0?t('eq_over')+' '+fmt(-q.rest):t('eq_ok'))+'</span>');
+    return '<div class="cx-card"><div class="cx-top"><b class="cx-name">'+esc(p.name)+'</b>'+pill+'</div>'+
+      (p.tel?'<div class="lv-r"><span>'+esc(t('cr_tel'))+'</span><b dir="ltr">'+esc(p.tel)+'</b></div>':'')+
+      '<div class="lv-r"><span>'+esc(t('eq_rate'))+'</span><b>'+esc(rateTxt(m.m,m.v))+'</b></div>'+
+      (q.due!=null?'<div class="lv-r"><span>'+esc(t('eq_due'))+'</span><b>'+fmt(q.due)+'</b></div>':'')+
+      '<div class="lv-r"><span>'+esc(t('eq_paid'))+'</span><b>'+fmt(q.paid)+'</b></div>'+
+      (q.due!=null?'<div class="lv-r"><span>'+esc(q.rest<0?t('eq_over'):t('eq_rest'))+'</span><b>'+fmt(Math.abs(q.rest))+'</b></div>':'<p class="ob-hint">'+esc(t('eq_norate'))+'</p>')+
+      '<div class="act-row"><button class="btn primary" type="button" data-eq="pay" data-m="'+esc(m.id)+'">'+esc(t('eq_pay'))+'</button><button class="btn" type="button" data-eq="rate" data-m="'+esc(m.id)+'">'+esc(t('eq_rate'))+'</button><button class="btn" type="button" data-eq="rm" data-m="'+esc(m.id)+'">'+esc(t('eq_rm'))+'</button></div></div>';
+  }
+  function crewopHTML(){
+    var o=state; if(!o) return crewsHTML(crRole);
+    var C=crewOf(o),list=TEAM.list||[],sups=[];
+    if(!crTeamAsked&&TEAM.list===null&&(o.invs||[]).length){crTeamAsked=true; teamList().then(function(){if(!pg.hidden&&pg.dataset.k==='crewop') repage('crewop')})}
+    o.lots.forEach(function(l){var s=String(l.name||'').trim(); if(s&&sups.indexOf(s)<0) sups.push(s)});
+    var invs=(o.invs||[]).map(function(c){var it=list.filter(function(x){return x.code===c})[0]; return it&&it.status==='revoque'?'':((it&&it.pname)||c)}).filter(Boolean);
+    var h='<div class="sheet-in">'+subHead(t('eq_title'),opLabel(o))+'<section class="sbox">'+
+      (sups.length?'<div class="lv-r"><span>'+esc(t('eq_sups'))+'</span><b>'+esc(sups.join(', '))+'</b></div>':'')+
+      (String(o.weigher||'').trim()?'<div class="lv-r"><span>'+esc(t('eq_sheet'))+'</span><b>'+esc(o.weigher)+'</b></div>':'')+
+      (String(o.driver||'').trim()?'<div class="lv-r"><span>'+esc(t('eq_driver'))+'</span><b>'+esc(o.driver)+'</b></div>':'')+
+      (invs.length?'<div class="lv-r"><span>'+esc(t('eq_inv'))+'</span><b>'+esc(invs.join(', '))+'</b></div>':'')+'</section>';
+    ['pes','trans'].forEach(function(r){
+      var M=C.filter(function(m){return m.role===r});
+      h+='<section class="sbox"><h3 class="sec">'+esc(t(r==='pes'?'cr_pss':'cr_trs'))+'</h3>'+
+        (M.length?M.map(function(m){return memCard(o,m)}).join(''):'<p class="ob-hint">'+esc(t('eq_none'))+'</p>')+
+        '<div class="act-row"><button class="btn" type="button" data-eq="add" data-r="'+r+'">'+esc(t(r==='pes'?'eq_add_pes':'eq_add_trans'))+'</button></div></section>';
+    });
+    return h+'<section class="sbox"><p class="ob-hint">'+esc(t('eq_note'))+'</p><div class="act-row"><button class="btn" type="button" data-cx="go" data-p="cash">'+esc(t('cx_title'))+'</button><button class="btn" type="button" data-eq="book" data-r="pes">'+esc(t('cr_pss'))+'</button><button class="btn" type="button" data-eq="book" data-r="trans">'+esc(t('cr_trs'))+'</button></div></section></div>';
+  }
+  function modeOpts(p,withD){
+    var L=[];
+    if(withD) L.push(['d',t('eq_m_d')+' ('+(p&&(p.rm==='t'||p.rm==='c')?rateTxt(p.rm,p.rv):t('eq_m_n').toLowerCase())+')']);
+    return L.concat([['t',t('eq_m_t')],['c',t('eq_m_c')],['f',t('eq_m_f')],['n',t('eq_m_n')]]);
+  }
+  function memForm(o,role){
+    var used={}; crewOf(o).forEach(function(m){if(m.role===role) used[m.who]=1});
+    var L=crewList(role).filter(function(p){return !used[p.id]}).map(function(p){return [p.id,p.name]}); L.push(['__new',t('eq_new')]);
+    var F=[{id:'who',label:t('eq_who'),type:'select',opts:L,value:L[0][0]},{id:'nw',label:t('eq_nw')},{id:'tel',label:t('eq_tel')},
+      {id:'m',label:t('eq_mode'),type:'select',opts:modeOpts(null,true),value:'d'},{id:'v',label:t('eq_v'),type:'amount'}];
+    F[0].onbind=function(d){
+      var ws=d.querySelector('#cf_who'),ms=d.querySelector('#cf_m'),wasNew=null;
+      function sw(){
+        var nw=ws.value==='__new',p=nw?null:crewById(ws.value),cur=ms.value;
+        /* nouvelle personne : pas encore de tarif habituel, le choix « Tarif habituel » disparaît */
+        if(nw&&cur==='d') cur='n'; else if(!nw&&wasNew&&cur==='n') cur='d';
+        ms.innerHTML=optsHTML(modeOpts(p,!nw),cur); wasNew=nw;
+        d.querySelector('#cr_nw').hidden=!nw; d.querySelector('#cr_tel').hidden=!nw;
+        d.querySelector('#cr_v').hidden=!(ms.value==='t'||ms.value==='c'||ms.value==='f');
+      }
+      ws.addEventListener('change',sw); ms.addEventListener('change',sw); sw();
+    };
+    cxForm(t(role==='pes'?'eq_add_pes':'eq_add_trans'),F,function(v){
+      var mode=v.m,val=amtNum(v.v),p=null,nn=String(v.nw||'').trim();
+      if((mode==='t'||mode==='c'||mode==='f')&&!val){toast(t('eq_bad_v')); return false}
+      if(v.who&&v.who!=='__new') p=crewById(v.who);
+      else{ if(!nn){toast(t('eq_bad_nm')); return false} p=crewFind(role,nn,v.tel) }
+      if(p&&memOf(o,p.id,role)){toast(t('eq_dup')); return false}
+      if(!p) p=crewAdd(role,nn,v.tel,mode==='t'||mode==='c'?mode:'',mode==='t'||mode==='c'?val:0);
+      memAdd(o,p,mode,val); touch(o); repage('crewop');
+    });
+  }
+  function rateForm(o,m){
+    var p=crewById(m.who)||{name:''};
+    var F=[{id:'m',label:t('eq_mode'),type:'select',opts:modeOpts(p,p.rm==='t'||p.rm==='c'),value:m.m||'n'},{id:'v',label:t('eq_v'),type:'amount',value:m.m?String(m.v||''):''}];
+    F[0].onbind=function(d){var ms=d.querySelector('#cf_m'); function sw(){d.querySelector('#cr_v').hidden=!(ms.value==='t'||ms.value==='c'||ms.value==='f')} ms.addEventListener('change',sw); sw()};
+    cxForm(t('eq_rate')+' · '+p.name,F,function(v){
+      var mode=v.m,val=amtNum(v.v);
+      if(mode==='d'){mode=p.rm==='t'||p.rm==='c'?p.rm:''; val=Number(p.rv)||0}
+      else if(mode==='n') mode='';
+      else if(!val){toast(t('eq_bad_v')); return false}
+      m.m=mode; m.v=mode?val:0; m.u=Date.now(); touch(o); repage(pg.dataset.k);
+    });
+  }
+  pg.addEventListener('click',function(e){
+    var b=e.target.closest('[data-eq]'); if(!b||!state) return;
+    var a=b.dataset.eq,o=state,m=null; crewOf(o).forEach(function(x){if(x.id===b.dataset.m) m=x});
+    if(a==='add') memForm(o,b.dataset.r==='trans'?'trans':'pes');
+    else if(a==='book'){bkView=campOf(o); openPage(b.dataset.r==='trans'?'crtrs':'crpss')}
+    else if(a==='pay'&&m){var q=memCalc(o,m); cashOutForm(o,{c:m.role,who:m.who,a:q.due!=null&&q.rest>0?q.rest:0,title:t('eq_pay')+' · '+((crewById(m.who)||{}).name||'')})}
+    else if(a==='rate'&&m) rateForm(o,m);
+    else if(a==='rm'&&m){
+      if(memPays(o,m).length){toast(t('eq_rm_no')); return}
+      arm(b,t('confDel'),function(){var C=opCrew(o),i=C.indexOf(m); if(i>=0){C.splice(i,1); touch(o); repage('crewop')}});
+    }
+  });
+
+  /* --- carnets « Transitaires » et « Peseurs », une page par personne --- */
+  var crRole='pes',crSel='';
+  function crewStats(p,cid){
+    var R=[],due=0,paid=0,rest=0;
+    app.ops.forEach(function(o){
+      if(o.example||(cid&&campOf(o)!==cid)) return;
+      var m=memOf(o,p.id,p.role);
+      if(!m){ if(!memPays(o,{who:p.id,role:p.role}).length) return; m={who:p.id,role:p.role,m:'',v:0} }
+      var q=memCalc(o,m); R.push({o:o,m:m,q:q});
+      if(q.due!=null) due+=q.due; paid+=q.paid; if(q.rest>0) rest+=q.rest;
+    });
+    R.sort(function(a,b){return (a.o.created||0)-(b.o.created||0)});
+    return {rows:R,due:due,paid:paid,rest:rest};
+  }
+  function crPill(s){return s.rest>0?'<span class="pill warn">'+esc(t('eq_rest'))+' '+fmt(s.rest)+'</span>':'<span class="pill ok">'+esc(t('eq_ok'))+'</span>'}
+  function crewsHTML(role){
+    crRole=role; var cid=viewCamp(),L=crewList(role),tr=0,tp=0;
+    var cards=L.map(function(p){
+      var s=crewStats(p,cid); tr+=s.rest; tp+=s.paid;
+      return '<section class="sbox cx-card"'+sqAttr(p.name,p.tel)+'><div class="cx-top"><b class="cx-name">'+esc(p.name)+'</b>'+(s.rows.length?crPill(s):'')+'</div>'+
+        (p.tel?'<div class="lv-r"><span>'+esc(t('cr_tel'))+'</span><b dir="ltr">'+esc(p.tel)+'</b></div>':'')+
+        '<div class="lv-r"><span>'+esc(t('cr_rate'))+'</span><b>'+esc(rateTxt(p.rm,p.rv))+'</b></div>'+
+        '<div class="lv-r"><span>'+esc(t('cr_ops'))+'</span><b>'+s.rows.length+'</b></div>'+
+        '<div class="act-row"><button class="btn primary" type="button" data-cr="card" data-id="'+esc(p.id)+'">'+esc(t('bk_card'))+'</button></div></section>';
+    }).join('');
+    return '<div class="sheet-in">'+subHead(t(role==='pes'?'cr_pss':'cr_trs'),cid?campName(cid):'')+
+      '<section class="sbox">'+campSelect('crCamp')+
+        '<div class="cx-two2"><div><span>'+esc(t('eq_rest'))+'</span><b class="neg">'+fmt(tr)+'</b></div><div><span>'+esc(t('cr_tot_paid'))+'</span><b class="pos">'+fmt(tp)+'</b></div></div>'+
+        '<div class="act-row"><button class="btn primary" type="button" data-cr="add" data-r="'+role+'">'+esc(t(role==='pes'?'cr_add_pes':'cr_add_trans'))+'</button></div><p class="ob-hint">'+esc(t('cr_hint'))+'</p></section>'+
+      (cards?sqBox(t('cr_search'),L.length)+cards:'<section class="sbox"><p class="ob-hint">'+esc(t(role==='pes'?'cr_none_pes':'cr_none_trans'))+'</p></section>')+'</div>';
+  }
+  function crewpHTML(){
+    var p=crewById(crSel); if(!p||p.del) return crewsHTML(crRole);
+    crRole=p.role; var cid=viewCamp(),s=crewStats(p,cid);
+    var rows=s.rows.map(function(r){
+      var o=r.o,q=r.q;
+      return '<section class="sbox cx-card"><div class="cx-top"><b class="cx-name">'+esc(opLabel(o))+'</b>'+(q.due!=null?crPill(q):'')+'</div>'+
+        '<div class="lv-r"><span>'+esc(t('cr_date'))+'</span><b>'+esc(fdate(o.created))+'</b></div>'+
+        '<div class="lv-r"><span>'+esc(t('cr_kg'))+'</span><b>'+fmt(totalKg(o))+' kg</b></div>'+
+        '<div class="lv-r"><span>'+esc(t('eq_rate'))+'</span><b>'+esc(rateTxt(r.m.m,r.m.v))+'</b></div>'+
+        (q.due!=null?'<div class="lv-r"><span>'+esc(t('eq_due'))+'</span><b>'+fmt(q.due)+'</b></div>':'')+
+        '<div class="lv-r"><span>'+esc(t('eq_paid'))+'</span><b>'+fmt(q.paid)+'</b></div>'+
+        (q.due!=null?'<div class="lv-r"><span>'+esc(q.rest<0?t('eq_over'):t('eq_rest'))+'</span><b>'+fmt(Math.abs(q.rest))+'</b></div>':'<p class="ob-hint">'+esc(t('eq_norate'))+'</p>')+
+        '<div class="act-row"><button class="btn primary" type="button" data-cr="pay" data-o="'+esc(o.id)+'">'+esc(t('eq_pay'))+'</button></div></section>';
+    }).join('');
+    return '<div class="sheet-in">'+subHead(p.name,t(p.role==='pes'?'cx_c_pes':'cx_c_trans')+(cid?' · '+campName(cid):''))+
+      '<section class="sbox">'+campSelect('crCamp')+
+        (p.tel?'<div class="lv-r"><span>'+esc(t('cr_tel'))+'</span><b dir="ltr">'+esc(p.tel)+'</b></div>':'')+
+        '<div class="lv-r"><span>'+esc(t('cr_rate'))+'</span><b>'+esc(rateTxt(p.rm,p.rv))+'</b></div>'+
+        '<div class="cx-two2"><div><span>'+esc(t('eq_rest'))+'</span><b class="neg">'+fmt(s.rest)+'</b></div><div><span>'+esc(t('cr_tot_paid'))+'</span><b class="pos">'+fmt(s.paid)+'</b></div></div></section>'+
+      (rows||'<section class="sbox"><p class="ob-hint">'+esc(t('cr_none_ops'))+'</p></section>')+
+      '<section class="sbox"><div class="act-row"><button class="btn" type="button" data-cr="edit">'+esc(t('cr_edit'))+'</button><button class="btn" type="button" data-cr="del">'+esc(t('cr_del'))+'</button><button class="btn" type="button" data-cr="back">'+esc(t('cr_back'))+'</button></div></section></div>';
+  }
+  function crewUsed(p){return app.ops.some(function(o){return !!memOf(o,p.id,p.role)||memPays(o,{who:p.id,role:p.role}).length>0})}
+  function crewForm(role,p){
+    var F=[{id:'nm',label:t('eq_nw'),value:p?p.name:''},{id:'tel',label:t('eq_tel'),value:p?p.tel:''},
+      {id:'m',label:t('cr_rate'),type:'select',opts:[['t',t('eq_m_t')],['c',t('eq_m_c')],['n',t('eq_m_n')]],value:p&&(p.rm==='t'||p.rm==='c')?p.rm:'n'},
+      {id:'v',label:t('eq_v'),type:'amount',value:p&&p.rm?String(p.rv||''):''}];
+    F[0].onbind=function(d){var ms=d.querySelector('#cf_m'); function sw(){d.querySelector('#cr_v').hidden=ms.value==='n'} ms.addEventListener('change',sw); sw()};
+    cxForm(p?t('cr_edit'):t(role==='pes'?'cr_new_pes':'cr_new_trans'),F,function(v){
+      var n=String(v.nm||'').trim(); if(!n){toast(t('eq_bad_nm')); return false}
+      var rm=v.m==='t'||v.m==='c'?v.m:'',rv=rm?amtNum(v.v):0; if(rm&&!rv){toast(t('eq_bad_v')); return false}
+      var dup=crewFind(role,n); if(dup&&(!p||dup.id!==p.id)){toast(t('cr_dup')); return false}
+      if(p){p.name=n; p.tel=String(v.tel||'').trim(); p.rm=rm; p.rv=rv; p.u=Date.now(); bkTouch()}
+      else crewAdd(role,n,v.tel,rm,rv);
+      repage(pg.dataset.k);
+    });
+  }
+  pg.addEventListener('click',function(e){
+    var b=e.target.closest('[data-cr]'); if(!b) return;
+    var a=b.dataset.cr,p=crewById(b.dataset.id||crSel);
+    if(a==='add') crewForm(b.dataset.r==='trans'?'trans':'pes',null);
+    else if(a==='card'&&p){crSel=p.id; crRole=p.role; repage('crewp')}
+    else if(a==='back') repage(crRole==='trans'?'crtrs':'crpss');
+    else if(a==='edit'&&p) crewForm(p.role,p);
+    else if(a==='del'&&p){
+      if(crewUsed(p)){toast(t('cr_del_no')); return}
+      arm(b,t('confDel'),function(){p.del=1; p.u=Date.now(); bkTouch(); repage(p.role==='trans'?'crtrs':'crpss')});
+    }
+    else if(a==='pay'&&p){
+      var o=opById(b.dataset.o); if(!o) return;
+      var m=memOf(o,p.id,p.role),q=m?memCalc(o,m):{due:null,rest:0};
+      cashOutForm(o,{c:p.role,who:p.id,a:q.due!=null&&q.rest>0?q.rest:0,title:t('eq_pay')+' · '+p.name});
+    }
+  });
+  pg.addEventListener('change',function(e){
+    if(e.target&&e.target.id==='crCamp'){ if(e.target.value==='__arch'){openPage('camps');return} bkView=e.target.value; repage(pg.dataset.k)}
+  });
+  PAGES.crewop=crewopHTML; PAGES.crewp=crewpHTML;
+  PAGES.crtrs=function(){return crewsHTML('trans')}; PAGES.crpss=function(){return crewsHTML('pes')};
+  var op12=openPage; openPage=function(k){if(k==='crtrs'||k==='crpss') bkQ=''; return op12.apply(this,arguments)};
+
+  /* --- boutons : menu « Gestion » de l'opération et accueil --- */
+  (function(){
+    function mk(id,key,ic,fn){var b=document.createElement('button'); b.className='btn'; b.type='button'; b.id=id; b.setAttribute('data-i18n',key); if(ic) b.setAttribute('data-ic',ic); b.addEventListener('click',fn); return b}
+    var rm=$('#eoMoney .eo-row'); if(rm) rm.appendChild(mk('doCrew','eq_btn','usercheck',function(){if(state) openPage('crewop')}));
+    var rb=$('#eoBooks .eo-row');
+    if(rb){
+      rb.appendChild(mk('doTrs','cr_trs','truck',function(){bkView=state?campOf(state):''; openPage('crtrs')}));
+      rb.appendChild(mk('doPss','cr_pss','weight',function(){bkView=state?campOf(state):''; openPage('crpss')}));
+    }
+    var hb=$('#homeBook');
+    if(hb){
+      hb.appendChild(mk('goTrs','cr_trs','',function(){bkView=''; openPage('crtrs')}));
+      hb.appendChild(mk('goPss','cr_pss','',function(){bkView=''; openPage('crpss')}));
+    }
+    applyStatic();
+  })();
+
+  /* --- fenêtre d'avant l'impression ou l'export : les dépenses de la caisse, par catégorie --- */
+  function docExp(o){
+    var a=opAcct(o),tc=tcur(o),r=rateFor(o,tc)||1,R=[];
+    Object.keys(CATL).forEach(function(c){if(c==='sup') return; var v=a.cat[c]||0; if(v>0) R.push({c:c,n:t(CATL[c]),a:r2(v/r)})});
+    return R;
+  }
+  var XQ=['trp','lab','tax','trans','pes','oth'];
+  xpHTML=function(){
+    var cur=cc(tcur(state)),E=docExp(state),old=Array.isArray(state.extras)&&xpRows.length;
+    var rows=xpRows.map(function(r,i){return '<div class="xp-row"><input class="txt-in" data-xn="'+i+'" placeholder="'+esc(t('x_label'))+'" value="'+esc(r.n)+'"><input class="txt-in" data-xa="'+i+'" inputmode="decimal" placeholder="'+esc(t('x_amount'))+'" value="'+esc(r.a)+'"><button class="icon-btn" type="button" data-xd="'+i+'" aria-label="'+esc(t('tr_purge'))+'">✕</button></div>'}).join('');
+    return '<div class="sheet-in">'+pageHead(t('x_title')).replace('data-x="closepg"','data-xc="1"')+
+      '<p class="ob-hint">'+esc(t('x_hint'))+'</p>'+
+      '<section class="sbox">'+(E.length?E.map(function(x){return '<div class="lv-r"><span>'+esc(x.n)+'</span><b>'+fmt(x.a)+' '+esc(cur)+'</b></div>'}).join(''):'<p class="ob-hint">'+esc(t('x_none2'))+'</p>')+
+        '<p class="ob-hint" style="margin:6px 0 0">'+esc(t('x_add2'))+'</p><div class="xp-chips">'+XQ.map(function(c){return '<button class="btn" type="button" data-xq="'+c+'">+ '+esc(catLabel(c))+'</button>'}).join('')+'</div></section>'+
+      (old?'<section class="sbox"><h3 class="sec">'+esc(t('x_old'))+'</h3>'+rows+'</section>':'')+
+      '<section class="sbox"><div class="xp-sum"><span>'+esc(t('x_grand'))+'</span><b id="xpTot"></b></div></section>'+
+      '<button class="btn primary big-btn" type="button" data-xgo="1">'+esc(t('x_go'))+'</button>'+
+      '<button class="btn" type="button" data-xskip="1">'+esc(t('x_skip'))+'</button></div>';
+  };
+  xpTotal=function(){
+    var s=0; docExp(state).forEach(function(x){s+=x.a});
+    if(Array.isArray(state.extras)) xpRows.forEach(function(r){s+=xpAmt(r.a)});
+    var el=$('#xpTot',xpEl); if(el) el.textContent=fmt(xpGoods()+s)+' '+cc(tcur(state));
+  };
+  xpFinish=function(use){
+    var old=Array.isArray(state.extras);
+    var rows=old?xpRows.map(function(r){return {n:(r.n||'').trim()||t('x_other'),a:xpAmt(r.a)}}).filter(function(r){return r.a>0}):[];
+    if(use&&old) state.extras=rows;
+    var go=xpNext; XP=use?docExp(state).map(function(x){return {n:x.n,a:x.a}}).concat(rows):[]; xpClose(); save(); if(go) go();
+  };
+  xpEl.addEventListener('click',function(e){
+    var b=e.target.closest('[data-xq]'); if(!b||!state) return;
+    cashOutForm(state,{c:b.dataset.xq,done:function(){xpDraw()}});
+  });
+
+  /* --- après la clôture du chargement : « Dépenses après le chargement ? » --- */
+  function finAsk(o,demo){
+    if(!o||document.querySelector('.fin-dlg')) return;
+    var d=dlg('',function(d){d.classList.add('fin-dlg')},true),box=d.querySelector('.pw-box');
+    function draw(){
+      var L=cashOf(o).outs.filter(function(x){return x&&x.fin}),s=0; L.forEach(function(x){s+=x.a||0});
+      box.innerHTML='<h3>'+esc(t('fin_t'))+'</h3><p class="ob-hint" style="margin-top:0">'+esc(t('fin_d'))+'</p>'+
+        (demo?'<p class="ob-hint"><b>'+esc(t('fin_demo'))+'</b></p>':'')+
+        '<div class="xp-chips">'+XQ.map(function(c){return '<button class="btn" type="button" data-fin="'+c+'">+ '+esc(catLabel(c))+'</button>'}).join('')+'</div>'+
+        (L.length?'<div class="fin-list">'+L.map(function(x){var p=x.who?crewById(x.who):null; return '<div class="lv-r"><span>'+esc(catLabel(x.c)+(p?' · '+p.name:(x.n?' · '+x.n:'')))+'</span><b>'+fmt(x.a)+'</b></div>'}).join('')+
+          '<div class="lv-r fin-tot"><span>'+esc(t('fin_tot'))+'</span><b>'+fmt(s)+' FCFA</b></div></div>':'')+
+        '<div class="act-row">'+(L.length?'<button class="btn primary" type="button" data-fin="done">'+esc(t('fin_done'))+'</button>':'<button class="btn" type="button" data-fin="none">'+esc(t('fin_none'))+'</button>')+'</div>';
+    }
+    d.addEventListener('click',function(e){
+      var b=e.target.closest('[data-fin]'); if(!b) return;
+      var k=b.dataset.fin;
+      if(k==='done'||k==='none'){d.remove(); return}
+      cashOutForm(o,{c:k,fin:1,done:function(){draw(); if(!pg.hidden&&PAGES[pg.dataset.k]) repage(pg.dataset.k)}});
+    });
+    draw();
+  }
+  /* compte (facturation) : la question vient quand l'opération devient clôturée, après un appui sur « Clôturer » */
+  var finArm=null;
+  document.addEventListener('click',function(e){
+    if(!e.target.closest) return;
+    if(e.target.closest('.cl-dlg #clNo')){finArm=null; return}   /* « Annuler » ou « Compléter » : pas de clôture */
+    var b=e.target.closest('#doFinal'); if(!b||!BILL||!state||state.locked) return;
+    finArm={id:state.id,t:Date.now()};
+  },true);
+  var save12=save; save=function(){
+    var r=save12.apply(this,arguments);
+    if(finArm&&state&&state.id===finArm.id&&state.locked){
+      var o=state,ok=Date.now()-finArm.t<300000; finArm=null;   /* 5 minutes : le temps de la confirmation et des prix d'achat */
+      if(ok) setTimeout(function(){finAsk(o,false)},80);
+    }
+    return r;
+  };
+  /* page d'essai (sans compte) : la même question, montrée en démonstration après le message de clôture */
+  function finDemo(o){ if(!BILL&&MK_DEMO&&o) setTimeout(function(){finAsk(o,true)},300) }
+
+  /* ---------- 5.0.2 : visite guidée des nouveaux utilisateurs ----------
+     Demande du 21/12/2026 (21 h 37) : « un demo d'utilisation pour les nouveaux utilisateurs après une première ouverture ».
+     Choix de Faïçal : visite guidée ; le Marché, une opération, la caisse, l'équipe et les grossistes.
+     - Montrée une seule fois, juste après l'écran de la langue de la première ouverture (les utilisateurs déjà installés ne la voient pas
+       d'eux-mêmes) ; relançable depuis l'Aide et le Tutoriel ; « Passer » à tout moment.
+     - Des bulles montrent les vrais boutons ; pendant la visite, l'appli ne réagit pas aux appuis (rien ne peut être modifié par erreur).
+     - Chargement d'exemple marqué « exemple » : jamais envoyé au compte, jamais compté (comme l'ancien exemple), effacé à la fin. */
+  Object.assign(TX,{
+    tr_help_t:["Visite guidée","Guided tour"],
+    tr_help_d:["Une minute pour découvrir le Marché, une opération de chargement, la caisse et vos carnets.","One minute to discover the Market, a loading operation, the cash book and your books."],
+    tr_launch:["Lancer la visite","Start the tour"],
+    tr_skip:["Passer","Skip"],
+    tr_prev:["Précédent","Back"],
+    tr_next:["Suivant","Next"],
+    tr_go:["Commencer","Start"],
+    tr_end:["Terminer","Finish"],
+    tr_ex:["Exemple · camion AB 1234","Example · truck AB 1234"],
+    tr_ex_buyer:["Awa (exemple)","Awa (example)"],
+    tr_t0:["Bienvenue !","Welcome!"],
+    tr_d0:["Une visite d'une minute : le Marché, une opération de chargement, puis la caisse et vos carnets. Les chiffres montrés sont un exemple, effacé à la fin.","A one-minute tour: the Market, a loading operation, then the cash book and your books. The figures shown are an example, deleted at the end."],
+    tr_t1:["Le Marché","The Market"],
+    tr_d1:["Fournisseurs, grossistes et prestataires (porteurs, transitaires, peseurs) y publient leurs offres et leurs demandes.","Suppliers, wholesalers and service providers (porters, freight agents, weighers) post their offers and requests there."],
+    tr_t2:["Les annonces","Listings"],
+    tr_d2:["Cherchez un produit, filtrez par lieu ou par quantité, puis touchez une annonce pour voir le prix et contacter la personne.","Search a product, filter by place or quantity, then tap a listing to see the price and contact the person."],
+    tr_t2b:["Votre profil du Marché","Your Market profile"],
+    tr_d2b:["Pour publier et contacter, créez votre profil du Marché avec votre compte Faysal Interconnex, puis choisissez ce que vous êtes : fournisseur, grossiste, porteur, transitaire ou peseur.","To post and contact people, create your Market profile with your Faysal Interconnex account, then choose what you are: supplier, wholesaler, porter, freight agent or weigher."],
+    tr_t3b:["Publier","Post"],
+    tr_d3b:["Une fois inscrit, « Publier » met en ligne votre offre ou votre demande, avec des photos. L'appli vous prévient si le prix paraît anormal.","Once registered, “Post” puts your offer or request online, with photos. The app warns you if the price looks unusual."],
+    tr_t3:["Publier","Post"],
+    tr_d3:["Votre offre ou votre demande en quelques champs, avec des photos. L'appli vous prévient si le prix paraît anormal.","Your offer or request in a few fields, with photos. The app warns you if the price looks unusual."],
+    tr_t4:["La messagerie","Messages"],
+    tr_d4:["Discutez avec un membre sans donner votre numéro, par écrit ou par message vocal.","Chat with a member without giving your number, in writing or by voice message."],
+    tr_t5:["Une opération = un camion","One operation = one truck"],
+    tr_d5:["Chaque lot est un fournisseur : ses pesées s'ajoutent ligne par ligne et son total se calcule seul.","Each lot is a supplier: its weighings add up line by line and its total is worked out automatically."],
+    tr_t6:["Saisir les pesées","Enter weighings"],
+    tr_d6:["Touchez ici : le pavé s'ouvre. Tapez un poids, puis « + » pour le sac suivant.","Tap here: the keypad opens. Type a weight, then “+” for the next bag."],
+    tr_t7:["Le récapitulatif","Summary"],
+    tr_d7:["Poids total, montant, nombre de sacs et de lots, en direct.","Total weight, amount, number of bags and lots, live."],
+    tr_t8:["Clôturer le chargement","Close the loading"],
+    tr_d8:["À la fin, l'appli vérifie la plaque, le chauffeur et l'acheteur, puis vous demande les dépenses après le chargement.","At the end, the app checks the plate, the driver and the buyer, then asks for the expenses after loading."],
+    tr_t9:["Imprimer ou envoyer","Print or send"],
+    tr_d9:["Imprimer, PDF ou Excel : le document part sur WhatsApp, par e-mail ou à l'imprimante.","Print, PDF or Excel: the document goes to WhatsApp, email or the printer."],
+    tr_t10:["La caisse","Cash book"],
+    tr_d10:["L'argent reçu du grossiste et chaque dépense (fournisseurs, transport, manœuvres, taxes…). Tout est retiré de l'argent du grossiste.","Money received from the wholesaler and every expense (suppliers, transport, labour, taxes…). Everything is taken from the wholesaler's money."],
+    tr_t11:["L'équipe","Team"],
+    tr_d11:["Les peseurs et les transitaires de l'opération, avec leur tarif, ce qui est payé et le reste à payer.","The weighers and freight agents of the operation, with their rate, what is paid and what is left to pay."],
+    tr_t12:["Vos carnets","Your books"],
+    tr_d12:["Fournisseurs, stock, grossistes, transitaires et peseurs : les comptes de toute la campagne.","Suppliers, stock, wholesalers, freight agents and weighers: the accounts of the whole season."],
+    tr_t13:["À vous !","Your turn!"],
+    tr_d13:["Créez votre première opération avec « Nouvelle opération ». Pour revoir cette visite : Aide > Visite guidée.","Create your first operation with “New operation”. To see this tour again: Help > Guided tour."]
+  });
+  var TR=null;
+  function trVis(el){if(!el) return false; var r=el.getBoundingClientRect(); return r.width>0&&r.height>0}
+  function trPgClose(){ if(!pg.hidden){try{mkSpeakStop()}catch(e){} closePage()} }
+  function trEx(){
+    if(TR.ex&&app.ops.indexOf(TR.ex)>=0) return TR.ex;
+    var o=seed();   /* o.example = true : ni compte, ni statistiques, ni carnets */
+    o.title=t('tr_ex'); o.buyer=t('tr_ex_buyer'); o.place='Glazoué'; o.truck='AB 1234 RB'; o.driver='Kossi'; o.prod='Riz';
+    o.lots.forEach(function(l){l.price='450'});
+    app.ops.push(o); TR.ex=o; return o;
+  }
+  function trHome(){ trPgClose(); if(app.view!=='home') goHome(); else showView('home') }
+  function trOp(){ trPgClose(); var o=trEx(); if(app.view!=='op'||state!==o) openOp(o.id); else showView('op') }
+  function trMenu(k){ trOp(); var b=$('#opview [data-mn="'+k+'"]'); if(b) b.click() }
+  function trMk(){ if(pg.hidden||pg.dataset.k!=='mk') mkOpen() }
+  /* chaque étape : ce qu'il faut ouvrir, puis les cibles possibles dans l'ordre (la première visible gagne) avec le texte qui va
+     avec ; sans cible visible, la bulle se met au milieu (texte « nokey » s'il existe). Au Marché, un nouvel utilisateur voit
+     d'abord la création du profil (ou la connexion) : les bulles s'y adaptent. */
+  var TR_STEPS=[
+    {prep:trHome},
+    {prep:trHome,alts:[['#bnMk']]},
+    {prep:trMk,alts:[['#pg .mk-find'],['#pg .mk-catgrp','2b'],['#pg .sheet-in .sbox','2b']],nokey:'2b'},
+    {prep:trMk,alts:[['#pg .mk-fab']],nokey:'3b'},
+    {prep:trMk,alts:[['#mkMsgBtn']]},
+    {prep:trOp,alts:[['#lots .lot']]},
+    {prep:trOp,alts:[['#lots .lot .entry']]},
+    {prep:trOp,alts:[['#opview .band .tot2'],['#recap']]},
+    {prep:function(){trMenu('save')},alts:[['#doFinal']]},
+    {prep:function(){trMenu('more')},alts:[['#doPrint']]},
+    {prep:function(){trMenu('manage')},alts:[['#doCash']]},
+    {prep:function(){trMenu('manage')},alts:[['#doCrew']]},
+    {prep:trHome,alts:[['#homeBook']]},
+    {prep:trHome}
+  ];
+  function trPick(){
+    var S=TR_STEPS[TR.i],A=S.alts||[];
+    for(var j=0;j<A.length;j++){var el=$(A[j][0]); if(trVis(el)) return {el:el,k:A[j][1]||String(TR.i)}}
+    return {el:null,k:S.nokey||String(TR.i)};
+  }
+  function trTarget(){return trPick().el}
+  /* la barre du haut de l'opération reste collée : la cible passe dessous */
+  function trUnderBar(el){
+    var tb=app.view==='op'&&pg.hidden?$('#opview .topbar'):null,b=tb?tb.getBoundingClientRect().bottom:0,r=el.getBoundingClientRect();
+    if(b>0&&r.top<b+8) window.scrollBy(0,r.top-b-8);
+  }
+  /* la cible et la bulle doivent tenir ensemble : sinon la cible monte en haut de l'écran */
+  function trFit(el){
+    var bh=TR.root.querySelector('.tour-bub').offsetHeight||200,H=window.innerHeight;
+    if(el.scrollIntoView) el.scrollIntoView({block:'center',inline:'nearest'});
+    var r=el.getBoundingClientRect();
+    if(H-r.bottom<bh+24&&r.top<bh+24){ if(el.scrollIntoView) el.scrollIntoView({block:'start',inline:'nearest'}); trUnderBar(el) }
+  }
+  function trPos(){
+    if(!TR) return;
+    var pk=trPick(); if(pk.k!==TR.k){trDraw(); return}
+    var el=pk.el,hole=TR.root.querySelector('.tour-hole'),bub=TR.root.querySelector('.tour-bub'),W=window.innerWidth,H=window.innerHeight;
+    if(!el){hole.className='tour-hole mid'; hole.style.cssText=''; bub.classList.add('mid'); bub.style.top=''; return}
+    var bh=bub.offsetHeight,r=el.getBoundingClientRect(),p=6,x=Math.max(4,r.left-p),y=Math.max(4,r.top-p),x2=Math.min(W-4,r.right+p),y2=Math.min(H-4,r.bottom+p);
+    if(y2-y>H-bh-36) y2=y+Math.max(40,H-bh-36);   /* cible plus haute que l'écran : on en montre le début */
+    hole.className='tour-hole'; hole.style.cssText='left:'+x+'px;top:'+y+'px;width:'+Math.max(0,x2-x)+'px;height:'+Math.max(0,y2-y)+'px';
+    bub.classList.remove('mid');
+    var below=H-y2,above=y;
+    bub.style.top=(below>=bh+16||below>=above?Math.min(H-bh-8,y2+12):Math.max(8,y-bh-12))+'px';
+  }
+  function trDraw(){
+    var i=TR.i,n=TR_STEPS.length,last=i===n-1,b=TR.root.querySelector('.tour-bub'),k=trPick().k; TR.k=k;
+    b.innerHTML='<p class="tour-n">'+(i+1)+' / '+n+'</p><h3 id="trT">'+esc(t('tr_t'+k))+'</h3><p class="tour-d" id="trD">'+esc(t('tr_d'+k))+'</p>'+
+      '<div class="tour-act">'+(last?'':'<button class="btn" type="button" data-tr="skip">'+esc(t('tr_skip'))+'</button>')+'<span class="sp"></span>'+
+      (i>0?'<button class="btn" type="button" data-tr="prev">'+esc(t('tr_prev'))+'</button>':'')+
+      '<button class="btn primary" type="button" data-tr="next">'+esc(i===0?t('tr_go'):last?t('tr_end'):t('tr_next'))+'</button></div>';
+    trPos();
+    var nx=b.querySelector('[data-tr="next"]'); if(nx) try{nx.focus({preventScroll:true})}catch(e){}
+  }
+  function trShow(i){
+    TR.i=i; TR.k=null; var S=TR_STEPS[i];
+    try{S.prep()}catch(e){}
+    setTimeout(function(){
+      if(!TR||TR.i!==i) return;
+      var b=TR.root.querySelector('.tour-bub'),k=trPick().k; TR.k=k;
+      b.style.visibility='hidden';   /* bulle mesurée avec son vrai texte avant d'être montrée */
+      b.innerHTML='<h3>'+esc(t('tr_t'+k))+'</h3><p class="tour-d">'+esc(t('tr_d'+k))+'</p><div class="tour-act"><button class="btn" type="button">·</button></div>';
+      var el=trTarget(); if(el) trFit(el);
+      setTimeout(function(){if(TR&&TR.i===i){b.style.visibility=''; trDraw()}},el?160:0);
+    },200);
+  }
+  function trKey(e){
+    if(!TR) return;
+    if(e.key==='Escape'){e.preventDefault(); tourEnd()}
+    else if(e.key==='ArrowRight'){e.preventDefault(); if(TR.i<TR_STEPS.length-1) trShow(TR.i+1); else tourEnd()}
+    else if(e.key==='ArrowLeft'){e.preventDefault(); if(TR.i>0) trShow(TR.i-1)}
+  }
+  function tourStart(auto){
+    if(TR) return;
+    try{closeKp()}catch(e){}
+    var prevPg=!pg.hidden?pg.dataset.k:'';
+    if(!setEl.hidden) closeSettings();
+    trPgClose();
+    TR={i:0,ex:null,auto:!!auto,prevId:state?state.id:'',prevView:app.view,prevPg:prevPg==='mk'||prevPg==='help'||prevPg==='tuto'?prevPg:''};
+    var root=document.createElement('div'); root.className='tour';
+    root.innerHTML='<div class="tour-hole mid"></div><div class="tour-bub mid" role="dialog" aria-modal="true" aria-labelledby="trT" aria-describedby="trD" aria-live="polite"></div>';
+    root.addEventListener('click',function(e){
+      var b=e.target.closest('[data-tr]'); if(!b||!TR) return;
+      var a=b.dataset.tr;
+      if(a==='skip') tourEnd();
+      else if(a==='prev'){if(TR.i>0) trShow(TR.i-1)}
+      else if(a==='next'){if(TR.i<TR_STEPS.length-1) trShow(TR.i+1); else tourEnd()}
+    });
+    document.body.appendChild(root); TR.root=root;
+    document.addEventListener('keydown',trKey,true); window.addEventListener('resize',trPos);
+    TR.iv=setInterval(trPos,500);   /* le Marché ou l'opération peuvent se redessiner pendant la visite */
+    trShow(0);
+  }
+  function tourEnd(){
+    if(!TR) return;
+    var T=TR; TR=null; clearInterval(T.iv);
+    document.removeEventListener('keydown',trKey,true); window.removeEventListener('resize',trPos);
+    try{T.root.remove()}catch(e){}
+    trPgClose();
+    if(T.ex) app.ops=app.ops.filter(function(o){return o!==T.ex});
+    if(!app.ops.length) app.ops=[blank()];
+    var back=app.ops.filter(function(o){return o.id===T.prevId})[0]||app.ops[0];
+    state=back; app.active=back.id;
+    if(T.prevView==='op') openOp(back.id); else {render(); renderTabs(); renderHome(); showView('home')}
+    if(T.prevPg==='mk') mkOpen(); else if(T.prevPg) openPage(T.prevPg);
+    save();
+  }
+  /* première ouverture : juste après « Commencer » sur l'écran de la langue */
+  onbEl.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('#obGo'); if(!b||onbMode!=='lang'||!onbEl.hidden||!app.profile.langDone||app.profile.tutoSeen) return;
+    app.profile.tutoSeen=true; save(); setTimeout(function(){tourStart(true)},350);
+  });
+  afterOnb=function(){ if(!app.profile.tutoSeen){app.profile.tutoSeen=true; save(); tourStart(true)} };
+  function trBox(){return '<section class="sbox"><h3 class="sec">'+esc(t('tr_help_t'))+'</h3><p class="ob-hint">'+esc(t('tr_help_d'))+'</p><button class="btn primary" type="button" data-tr="start">'+esc(t('tr_launch'))+'</button></section>'}
+  var help12=PAGES.help; PAGES.help=function(){
+    var h=help12(),m='<section class="sbox"><button class="btn" type="button" data-x="tuto">';
+    return h.indexOf(m)>=0?h.replace(m,trBox()+m):h;
+  };
+  var tuto12=PAGES.tuto; PAGES.tuto=function(){
+    var h=tuto12(),m='<section class="sbox tuto">',i=h.indexOf(m);
+    return i>=0?h.slice(0,i)+trBox()+h.slice(i):h;
+  };
+  pg.addEventListener('click',function(e){var b=e.target.closest('[data-tr="start"]'); if(b) tourStart(false)});
 
   function mkOpenTab(v){MKS.stack=[]; MKS.v=v; MKS.id=''; if(MK_REAL) mkBoot(v==='adm'||v==='mine'); openPage('mk')}
   function restoreLast(L){
