@@ -19,6 +19,9 @@ window.FCN_WEB={
      L'adresse et la cle de cette ligne (les memes que plus haut, publiques) servent seulement aux anciennes versions de l'appli.
      Retirer cette ligne = retour a l'essai fictif. */
   mk:{one:true,url:"https://ltrxlnbgtkpxklmfeace.supabase.co",anon:"sb_publishable_fIkl1wPHtt60CGfGg0jjuA_A9-URcGU"},
+  /* Application Android : derniere version PUBLIEE (flux « Publier l'APK » du depot faysal-calcnote). A changer seulement quand la nouvelle APK
+     est en ligne : le bouton « Telecharger » l'affiche, et l'appli deja installee annonce « Nouvelle version ». */
+  apkv:"5.0.5.1",
   /* Le site s'ouvre sur le Marche ; les operations restent accessibles par le bouton du bas. */
   start:"mk"
 };

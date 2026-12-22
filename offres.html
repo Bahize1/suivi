@@ -31,9 +31,9 @@ hr{border:0;border-top:1px solid #ccd6d0;margin:36px 0}
 <li>Marché : fournisseurs, grossistes, porteurs, transitaires et peseurs publient et trouvent des annonces près de chez eux.</li>
 </ul>
 <h2>Télécharger l'application Android</h2>
-<div class="card"><b>Faysal Interconnex (APK)</b><br>Installation directe, sans Play Store.<br><a class="btn" id="apk" href="Faysal-Interconnex.apk" download>Télécharger l'APK</a>
-<ol><li>Touchez « Télécharger l'APK ».</li><li>Ouvrez le fichier reçu. Si Android demande, autorisez « Installer des applications inconnues » pour votre navigateur.</li><li>Touchez Installer, puis ouvrez Faysal Interconnex.</li></ol></div>
-<script>(function(){var a=document.getElementById('apk');fetch('Faysal-Interconnex.apk',{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok&&!/text\/html/i.test(r.headers.get('content-type')||'')) return;throw 0}).catch(function(){fetch('https://api.github.com/repos/Bahize1/suivi/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(j){var f=((j&&j.assets)||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0];if(f)a.href=f.browser_download_url}).catch(function(){})})})();</script>
+<div class="card"><b>Faysal Interconnex pour Android</b><br><span class="apkv" data-t="Version {v}, la plus récente.">Dernière version.</span> Installation directe, sans Play Store.<br><a class="btn" id="apk" href="https://github.com/Bahize1/faysal-calcnote/releases/latest/download/Faysal-Interconnex.apk">Télécharger l'application</a>
+<ol><li>Touchez « Télécharger l'application ».</li><li>Ouvrez le fichier reçu. Si Android demande, autorisez votre navigateur à installer des applications.</li><li>Touchez Installer, puis ouvrez Faysal Interconnex.</li></ol>
+<p><b>Android refuse l'installation ?</b><br>Une version plus ancienne que la 5.0.5.1 est déjà sur le téléphone. Une seule fois : ouvrez-la, connectez-vous à votre compte pour garder vos données, désinstallez-la, puis recommencez. Ensuite, chaque nouvelle version s'installe par-dessus.</p></div>
 <h2>Offres et tarifs (FCFA)</h2>
 <div class="card"><span class="price">500 FCFA</span><b>Pack 5 crédits</b><br>5 opérations de pesée.</div>
 <div class="card"><span class="price">1 500 FCFA</span><b>Pack 20 crédits</b><br>20 opérations de pesée.</div>
@@ -55,8 +55,10 @@ hr{border:0;border-top:1px solid #ccd6d0;margin:36px 0}
 <li>Market: free to publish and search; “recommendations” for suppliers and wholesalers: 2,500 XOF for 21 days</li>
 </ul>
 <p>Payment on the secure page of SebPay, a payment provider in Benin (Mobile Money). Prices are set by the server, and a purchase only counts once SebPay confirms the payment.</p>
-<p><a class="btn" href="Faysal-Interconnex.apk" download>Download the Android APK</a></p>
+<p><a class="btn" href="https://github.com/Bahize1/faysal-calcnote/releases/latest/download/Faysal-Interconnex.apk">Download the Android app</a><br><span class="apkv" data-t="Version {v}, the latest.">Latest version.</span> If Android refuses to install it, an older version is already on the phone: open it, log in to your account to keep your data, uninstall it, then try again (once only).</p>
 <p><a class="btn" href="./">Open the app</a><a class="btn" href="privacy-policy.html#en">Privacy</a></p>
 </main>
+<script src="config.js"></script>
+<script>(function(){var v=String((window.FCN_WEB||{}).apkv||'');if(!/^\d+(\.\d+){3}$/.test(v))return;[].forEach.call(document.querySelectorAll('.apkv'),function(e){e.textContent=e.getAttribute('data-t').replace('{v}',v)})})();</script>
 <footer>© 2026 Faysal CalcNote – Bah Amadou Faïçal, Glazoué, Bénin · WhatsApp +229 01 60 77 14 45<br>RCCM RB/ABY/26 A 39576</footer>
 </body></html>

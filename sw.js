@@ -1,5 +1,5 @@
 /* Faysal Interconnex : fonctionne sans connexion une fois ouverte une première fois. */
-const VERSION = 'faysal-interconnex-5.0.5.0';
+const VERSION = 'faysal-interconnex-5.0.5.1';
 // Polices d'écriture : rangées à part, gardées d'une version à l'autre (avant le 17/12/2026, chaque mise à jour les effaçait
 // et le téléphone les retéléchargeait).
 const FONTS = 'faysal-interconnex-polices';
