@@ -1,5 +1,5 @@
 /* Faysal Interconnex : fonctionne sans connexion une fois ouverte une première fois. */
-const VERSION = 'faysal-interconnex-5.0.3.0';
+const VERSION = 'faysal-interconnex-5.0.5.0';
 // Polices d'écriture : rangées à part, gardées d'une version à l'autre (avant le 17/12/2026, chaque mise à jour les effaçait
 // et le téléphone les retéléchargeait).
 const FONTS = 'faysal-interconnex-polices';
@@ -8,7 +8,7 @@ const FONTS = 'faysal-interconnex-polices';
 // remplace la copie pour l'ouverture suivante. Sans copie, on attend le réseau comme avant.
 const NET_WAIT = 3000;
 let deadline = 0;   // fin de l'attente commune de l'ouverture en cours (page puis config.js)
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./favicon.svg", "./sentinel.config.js", "./sentinel.js"];
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./badge-96.png", "./favicon.svg", "./sentinel.config.js", "./sentinel.js"];
 
 self.addEventListener('install', e => {
   // config.js est copié aussi (sans bloquer l'installation s'il manque) : avant, il n'était jamais gardé et manquait hors connexion
@@ -88,4 +88,36 @@ self.addEventListener('fetch', e => {
       return res;
     })));
   }
+});
+
+// ---------- notifications quand l'appli est fermée (22/12/2026, décisions 3A et 4A ; fonction mk-push, fichier 020) ----------
+// Appli à l'écran : la page est prévenue, relit le serveur et sonne elle-même (jamais deux sonneries). Sinon : une notification du
+// téléphone, avec le son choisi dans le téléphone ; une seule par conversation ou par annonce, la dernière remplace la précédente.
+// Safari (iPhone) retire le droit aux sites qui reçoivent sans afficher : là, la notification s'affiche toujours.
+const TOUJOURS = !/Chrom(e|ium)\/|Firefox\//.test((self.navigator && self.navigator.userAgent) || '');
+const pageAppli = u => { try { const x = new URL(u); return x.origin === location.origin && /\/(index\.html)?$/.test(x.pathname); } catch (e) { return false; } };
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = (e.data && e.data.json()) || {}; } catch (x) {}
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(L => {
+    const vus = L.filter(c => c.visibilityState === 'visible' && pageAppli(c.url));
+    vus.forEach(c => c.postMessage({ t: 'mk-push', d }));
+    if (vus.length && !TOUJOURS && !d.f) return;   // f : notification d'essai, toujours montrée
+    return self.registration.showNotification(d.t || 'Faysal Interconnex', {
+      body: d.b || '', tag: d.g || 'mk', renotify: true, lang: d.l === 'en' ? 'en' : 'fr', timestamp: +d.at || Date.now(),
+      icon: './icon-192.png', badge: './badge-96.png', vibrate: [90, 70, 90], data: { u: String(d.u || '') }
+    });
+  }));
+});
+// toucher la notification : l'appli déjà ouverte revient devant et va à la conversation ou à l'annonce ; sinon elle s'ouvre dessus
+self.addEventListener('notificationclick', e => {
+  const u = String((e.notification.data && e.notification.data.u) || '');
+  e.notification.close();
+  const url = './' + (/^(chat|ad)\.[0-9a-f-]{36}$|^notes$/.test(u) ? '#mk=' + u : '');
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(L => {
+    const c = L.filter(x => pageAppli(x.url))[0];
+    if (!c) return self.clients.openWindow(url);
+    c.postMessage({ t: 'mk-open', u });
+    return c.focus().catch(() => {});
+  }));
 });
