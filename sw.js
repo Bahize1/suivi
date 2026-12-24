@@ -1,5 +1,5 @@
 /* Faysal Interconnex : fonctionne sans connexion une fois ouverte une première fois. */
-const VERSION = 'faysal-interconnex-5.0.5.1';
+const VERSION = 'faysal-interconnex-5.0.6.0';
 // Polices d'écriture : rangées à part, gardées d'une version à l'autre (avant le 17/12/2026, chaque mise à jour les effaçait
 // et le téléphone les retéléchargeait).
 const FONTS = 'faysal-interconnex-polices';
@@ -113,7 +113,7 @@ self.addEventListener('push', e => {
 self.addEventListener('notificationclick', e => {
   const u = String((e.notification.data && e.notification.data.u) || '');
   e.notification.close();
-  const url = './' + (/^(chat|ad)\.[0-9a-f-]{36}$|^notes$/.test(u) ? '#mk=' + u : '');
+  const url = './' + (/^(chat|ad|deal)\.[0-9a-f-]{36}$|^notes$/.test(u) ? '#mk=' + u : '');
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(L => {
     const c = L.filter(x => pageAppli(x.url))[0];
     if (!c) return self.clients.openWindow(url);
