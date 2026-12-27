@@ -21,7 +21,7 @@ window.FCN_WEB={
   mk:{one:true,url:"https://ltrxlnbgtkpxklmfeace.supabase.co",anon:"sb_publishable_fIkl1wPHtt60CGfGg0jjuA_A9-URcGU"},
   /* Application Android : derniere version PUBLIEE (flux « Publier l'APK » du depot faysal-calcnote). A changer seulement quand la nouvelle APK
      est en ligne : le bouton « Telecharger » l'affiche, et l'appli deja installee annonce « Nouvelle version ». */
-  apkv:"5.0.6.0",
+  apkv:"5.0.6.1",
   /* Le site s'ouvre sur le Marche ; les operations restent accessibles par le bouton du bas. */
   start:"mk"
 };
